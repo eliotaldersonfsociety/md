@@ -3,8 +3,8 @@ import CategoryPage from "@/components/category-page"
 import { allProducts } from "@/lib/products-data"
 
 export const metadata: Metadata = {
-  title: "Peluches Gigantes | Fábrica de Peluches",
-  description: "Colección de peluches gigantes de gran tamaño (1 metro, 90cm, 100cm). Perfectos para regalar en cumpleaños, aniversarios y fechas especiales. Envíos a todo Colombia y Venezuela.",
+  title: { absolute: "Peluches Gigantes de 1 Metro" },
+  description: "Peluches gigantes de 90 cm, 100 cm y más: el regalo que se recuerda. Precios al detal y al mayor, con envío a Venezuela y Colombia.",
   keywords: [
     "peluches gigantes",
     "peluches grandes",
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/peluches-gigantes",
+    url: "https://www.fabricadepeluchesmundodisney.com/peluches-gigantes",
     siteName: "Fábrica de Peluches",
     title: "Peluches Gigantes | Fábrica de Peluches",
     description: "Colección de peluches gigantes de gran tamaño (1 metro, 90cm, 100cm). Perfectos para regalar. Envíos a Colombia y Venezuela.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Peluches Gigantes - Fábrica de Peluches",
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Peluches Gigantes | Fábrica de Peluches",
     description: "Colección de peluches gigantes de gran tamaño. Perfectos para regalar.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
   canonical: "/peluches-gigantes",
 }
