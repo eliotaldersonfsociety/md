@@ -62,13 +62,13 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
       type: "website",
       locale: "es_CO",
       alternateLocale: ["es_VE"],
-      url: `https://fabricadepeluchesmundodisney.com/ciudad/${city.slug}`,
+      url: `https://www.fabricadepeluchesmundodisney.com/ciudad/${city.slug}`,
       siteName: "Fábrica de Peluches",
       title: `Peluches y Regalos Personalizados en ${city.name} | Fábrica de Peluches`,
       description: `Peluches personalizados, cojines y regalos únicos en ${city.name}, ${departmentText}, ${countryText}.`,
       images: [
         {
-          url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+          url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
           width: 1200,
           height: 630,
           alt: `Peluches y regalos personalizados en ${city.name} - Fábrica de Peluches`,
@@ -79,7 +79,7 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
       card: "summary_large_image",
       title: `Peluches y Regalos Personalizados en ${city.name} | Fábrica de Peluches`,
       description: `Peluches personalizados en ${city.name}, ${departmentText}, ${countryText}. Envíos a toda la región.`,
-      images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+      images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
     },
   }
 }
