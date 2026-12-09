@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Contacto | Fábrica de Peluches",
-  description: "Contáctanos para pedidos personalizados, regalos empresariales o información. WhatsApp y teléfono disponibles para Colombia y Venezuela.",
+  title: { absolute: "Contacto y Pedidos por WhatsApp" },
+  description: "Escríbenos por WhatsApp y te cotizamos el mismo día. Ventas al detal y al mayor, con envío a Venezuela y Colombia. También atendemos empresas.",
   canonical: "/contacto",
 }
 
