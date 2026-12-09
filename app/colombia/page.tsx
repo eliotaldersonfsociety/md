@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import ColombiaClient from "./colombia-client"
 
 export const metadata: Metadata = {
-  title: "Peluches y Regalos Personalizados en Colombia | Fábrica de Peluches",
+  title: { absolute: "Peluches y Regalos Personalizados en Colombia" },
   description: "Peluches personalizados, cojines y regalos únicos en Colombia. Envíos a Bogotá, Medellín, Cali, Barranquilla y todas las ciudades. Pedidos al por mayor y detal.",
   keywords: [
     "peluches en Colombia",
@@ -53,13 +53,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/colombia",
+    url: "https://www.fabricadepeluchesmundodisney.com/colombia",
     siteName: "Fábrica de Peluches",
     title: "Peluches y Regalos Personalizados en Colombia | Fábrica de Peluches",
     description: "Peluches personalizados, cojines y regalos únicos en Colombia. Envíos a Bogotá, Medellín, Cali, Barranquilla y todas las ciudades.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Peluches y regalos personalizados en Colombia - Fábrica de Peluches",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Peluches y Regalos Personalizados en Colombia | Fábrica de Peluches",
     description: "Peluches personalizados, cojines y regalos únicos en Colombia. Envíos a todas las ciudades.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 
