@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import ArreglosClient from "./arreglos-client"
 
 export const metadata: Metadata = {
-  title: "Arreglos en Colombia y Venezuela | Flores, Peluches y Regalos | Fábrica de Peluches",
+  title: "Arreglos en Colombia y Venezuela",
   description: "Encuentra los mejores arreglos en Colombia y Venezuela. Flores, peluches, cojines y detalles para toda ocasion. Envios a Bogota, Medellin, Cali, Caracas, Maracaibo y mas.",
   keywords: [
     "arreglos",
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/arreglos",
+    url: "https://www.fabricadepeluchesmundodisney.com/arreglos",
     siteName: "Fábrica de Peluches",
     title: "Arreglos en Colombia y Venezuela | Flores, Peluches y Regalos | Fábrica de Peluches",
     description: "Encuentra los mejores arreglos en Colombia y Venezuela. Flores, peluches, cojines y detalles para toda ocasion.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Arreglos en Colombia y Venezuela - Fábrica de Peluches",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Arreglos en Colombia y Venezuela | Fábrica de Peluches",
     description: "Encuentra los mejores arreglos en Colombia y Venezuela. Flores, peluches, cojines y detalles para toda ocasion.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 
