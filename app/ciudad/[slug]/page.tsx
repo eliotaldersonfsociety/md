@@ -20,12 +20,29 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     return { title: "Ciudad no encontrada | Fábrica de Peluches" }
   }
 
+  const overrides: Record<string, { title: string; description: string }> = {
+    caracas: {
+      title: "Peluches en Caracas con Entrega",
+      description: "Peluches gigantes, cojines y arreglos con entrega en Caracas. Precios claros en dólares y bolívares. Pide por WhatsApp y coordinamos la entrega.",
+    },
+    maracaibo: {
+      title: "Peluches en Maracaibo y el Zulia",
+      description: "Peluches gigantes, cojines y regalos con entrega en Maracaibo y el Zulia. Al detal y al mayor. Pide por WhatsApp y te decimos cuánto tarda.",
+    },
+    cucuta: {
+      title: "Peluches en Cúcuta y el Táchira",
+      description: "Fábrica de peluches en la frontera: entrega en Cúcuta, San Antonio y Rubio, y despacho a toda Venezuela y Colombia. Pide por WhatsApp.",
+    },
+  }
+  const override = overrides[city.slug]
+  const cityTitle = override?.title ?? `Peluches y Regalos en ${city.name}`
+
   const countryText = city.country === 'colombia' ? 'Colombia' : 'Venezuela'
   const departmentText = city.department || city.state || ''
 
   return {
-    title: `Peluches y Regalos Personalizados en ${city.name} | Fábrica de Peluches`,
-    description: `Peluches personalizados, cojines y regalos únicos en ${city.name}, ${departmentText}, ${countryText}. Envíos a ${city.name} y toda la región.`,
+    title: { absolute: `${cityTitle} | Fábrica de Peluches`.length <= 60 ? `${cityTitle} | Fábrica de Peluches` : cityTitle },
+    description: override?.description ?? `Peluches personalizados, cojines y regalos únicos en ${city.name}, ${departmentText}, ${countryText}. Envíos a ${city.name} y toda la región.`,
     keywords: [
       `peluches en ${city.name}`,
       `regalos personalizados en ${city.name}`,
