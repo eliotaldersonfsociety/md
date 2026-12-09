@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { notFound, redirect } from "next/navigation"
-import { getProductBySlug, getProductsWithVariantsFromDB } from "@/db/actions"
+import { getProductBySlug, getProductsWithVariantsFromDB, getVariantsByProductId } from "@/db/actions"
 import { allProducts, type Product } from "@/lib/products-data"
 import ProductPageClient from "@/components/product-page-client"
 
@@ -29,6 +29,9 @@ for (const product of allProducts) {
   }
   productByCategoryAndSlug.get(category)!.set(slug, product)
 }
+
+// El inventario viene de la base de datos; la página se regenera cada 60 s para reflejar cambios del administrador.
+export const revalidate = 60
 
 export async function generateStaticParams() {
   const params: { category: string; slug: string }[] = []
@@ -128,6 +131,27 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
     redirect(`/${categoryLower}/${canonicalSlug}`)
   }
 
+  // Inventario real: si la base de datos tiene la talla (mismo id y misma etiqueta), manda su stock.
+  // Si no la tiene o la consulta falla, se conserva el dato del catálogo.
+  let productWithStock: any = product
+  try {
+    const dbVariants = await getVariantsByProductId(product.id)
+    if (dbVariants.length > 0) {
+      const stockByLabel = new Map<string, number>()
+      for (const v of dbVariants) stockByLabel.set(String(v.label).trim(), Number(v.stock))
+      const withDb = (list?: any[]) =>
+        list?.map((v) => (stockByLabel.has(String(v.label).trim()) ? { ...v, stock: stockByLabel.get(String(v.label).trim()) } : v))
+      productWithStock = {
+        ...product,
+        variants: withDb((product as any).variants),
+        adultVariants: withDb((product as any).adultVariants),
+        childVariants: withDb((product as any).childVariants),
+      }
+    }
+  } catch {
+    productWithStock = product
+  }
+
   const relatedProducts = allProducts
     .filter((p) => p.category?.toLowerCase() === categoryLower && p.name !== product.name)
     .slice(0, 4)
@@ -139,5 +163,5 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
       category: p.category || categoryLower,
     }))
 
-  return <ProductPageClient product={product as any} relatedProducts={relatedProducts} productSlug={slug} />
+  return <ProductPageClient product={productWithStock as any} relatedProducts={relatedProducts} productSlug={slug} />
 }
