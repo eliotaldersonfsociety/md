@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import ConLogoClient from "./con-logo-client"
 
 export const metadata: Metadata = {
-  title: "Peluches con Logo Personalizados para Empresas | Fábrica de Peluches",
+  title: { absolute: "Peluches con Logo Personalizados para Empresas" },
   description: "Peluches con logo personalizado para empresas. Mascotas corporativas, material POP y regalos de marca. Pedidos desde 100 unidades.",
   keywords: [
     "peluches con logo",
@@ -42,13 +42,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/con-logo",
+    url: "https://www.fabricadepeluchesmundodisney.com/con-logo",
     siteName: "Fábrica de Peluches",
     title: "Peluches con Logo Personalizados para Empresas | Fábrica de Peluches",
     description: "Peluches con logo personalizado para empresas. Mascotas corporativas, material POP y regalos de marca.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Peluches con logo personalizado para empresas - Fábrica de Peluches",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Peluches con Logo Personalizados para Empresas | Fábrica de Peluches",
     description: "Peluches con logo personalizado para empresas. Mascotas corporativas, material POP y regalos de marca.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 
