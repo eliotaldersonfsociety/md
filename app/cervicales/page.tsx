@@ -3,8 +3,8 @@ import CategoryPage from "@/components/category-page"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
-  title: "Almohadas Cervicales | Fábrica de Peluches",
-  description: "Almohadas cervicales con diseños tiernos para viajes y descanso. Perfectas para niños y adultos. Envíos a todo Colombia y Venezuela.",
+  title: { absolute: "Cervicales con Mensaje Bordado" },
+  description: "Cervicales suaves con mensaje: el detalle útil y bonito para regalar. Al detal y al mayor, con envío a Venezuela y Colombia. Cotiza por WhatsApp.",
   canonical: "/cervicales",
 }
 
