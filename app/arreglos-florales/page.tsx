@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import ArreglosFloralesClient from "./arreglos-florales-client"
 
 export const metadata: Metadata = {
-  title: "Complementos para Arreglos Florales | Peluches y Regalos para Flores | Fábrica de Peluches",
+  title: "Complementos para Arreglos Florales",
   description: "Peluches, cojines y regalos únicos para complementar tus arreglos florales. Ideas originales para regalar junto a flores en Colombia y Venezuela.",
   keywords: [
     "complementos para arreglos florales",
@@ -45,13 +45,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/arreglos-florales",
+    url: "https://www.fabricadepeluchesmundodisney.com/arreglos-florales",
     siteName: "Fábrica de Peluches",
     title: "Complementos para Arreglos Florales | Peluches y Regalos | Fábrica de Peluches",
     description: "Peluches, cojines y regalos únicos para complementar tus arreglos florales. Ideas originales para regalar junto a flores.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Complementos para arreglos florales - Fábrica de Peluches",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Complementos para Arreglos Florales | Fábrica de Peluches",
     description: "Peluches y regalos únicos para complementar tus arreglos florales.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 
