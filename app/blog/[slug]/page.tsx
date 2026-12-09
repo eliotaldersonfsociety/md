@@ -62,14 +62,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           image: post.image,
           date: post.date,
           author: post.author,
-          url: `https://fabricadepeluchesmundodisney.com/blog/${post.slug}`,
+          url: `https://www.fabricadepeluchesmundodisney.com/blog/${post.slug}`,
         })}
       />
       <JsonLd
         data={breadcrumbSchema([
-          { name: "Inicio", item: "https://fabricadepeluchesmundodisney.com/" },
-          { name: "Blog", item: "https://fabricadepeluchesmundodisney.com/blog" },
-          { name: post.title, item: `https://fabricadepeluchesmundodisney.com/blog/${post.slug}` },
+          { name: "Inicio", item: "https://www.fabricadepeluchesmundodisney.com/" },
+          { name: "Blog", item: "https://www.fabricadepeluchesmundodisney.com/blog" },
+          { name: post.title, item: `https://www.fabricadepeluchesmundodisney.com/blog/${post.slug}` },
         ])}
       />
 
