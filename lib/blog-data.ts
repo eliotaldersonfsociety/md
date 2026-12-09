@@ -220,7 +220,7 @@ export const blogPosts: BlogPost[] = [
    author: "Fábrica de Peluches",
     relatedProducts: [
       { name: "Cojín Corazón Te Amo", href: "/cojines/cojin-corazon-te-amo" },
-      { name: "Peluche Milo Gato", href: "/peluches/milo-gato" },
+      { name: "Peluche Milo Gato", href: "/peluches/peluche-milo-gato" },
       { name: "Peluches", href: "/peluches" },
     ],
   },
@@ -399,7 +399,7 @@ export const blogPosts: BlogPost[] = [
    author: "Fábrica de Peluches",
     relatedProducts: [
       { name: "Peluches", href: "/peluches" },
-      { name: "Peluche Milo Gato", href: "/peluches/milo-gato" },
+      { name: "Peluche Milo Gato", href: "/peluches/peluche-milo-gato" },
     ],
   },
   {
