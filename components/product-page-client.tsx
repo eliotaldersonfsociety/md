@@ -179,9 +179,9 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                     {product.badge.toUpperCase()}
                   </span>
                 )}
-                {product.originalPrice && (
+                {product.originalPrice && product.originalPrice > displayPrice && (
                   <span className="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-                    -{Math.round((1 - product.price / product.originalPrice) * 100)}%
+                    -{Math.round((1 - displayPrice / product.originalPrice) * 100)}%
                   </span>
                 )}
               </div>
@@ -197,7 +197,7 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
 
               <div className="flex items-baseline gap-3 mb-6">
                 <span className="text-3xl font-bold text-primary">{formatPrice(displayPrice)}</span>
-                {product.originalPrice && (
+                {product.originalPrice && product.originalPrice > displayPrice && (
                   <span className="text-lg text-muted-foreground line-through">{formatPrice(product.originalPrice)}</span>
                 )}
               </div>
