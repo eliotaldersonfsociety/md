@@ -9,6 +9,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/checkout/", "/api/"],
       },
     ],
-    sitemap: "https://fabricadepeluchesmundodisney.com/sitemap.xml",
+    sitemap: "https://www.fabricadepeluchesmundodisney.com/sitemap.xml",
   }
 }
