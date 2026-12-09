@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import NavidadClient from "./navidad-client"
 
 export const metadata: Metadata = {
-  title: "Peluches y Regalos para Navidad | Fábrica de Peluches",
+  title: "Peluches y Regalos para Navidad",
   description: "Peluches personalizados y regalos únicos para Navidad. Los mejores peluches para regalar en esta temporada. Envíos a Colombia y Venezuela.",
   keywords: [
     "regalos para Navidad",
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/navidad",
+    url: "https://www.fabricadepeluchesmundodisney.com/navidad",
     siteName: "Fábrica de Peluches",
     title: "Peluches y Regalos para Navidad | Fábrica de Peluches",
     description: "Peluches personalizados y regalos únicos para Navidad. Los mejores peluches para regalar en esta temporada.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Peluches y regalos para Navidad - Fábrica de Peluches",
@@ -61,10 +61,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Peluches y Regalos para Navidad | Fábrica de Peluches",
     description: "Peluches personalizados y regalos únicos para Navidad. Envíos a Colombia y Venezuela.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 
 export default function NavidadPage() {
   return <NavidadClient />
-}
+  }
