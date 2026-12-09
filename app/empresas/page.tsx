@@ -6,8 +6,8 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 
 export const metadata: Metadata = {
-  title: "Peluches Personalizados para Empresas | Fábrica de Peluches",
-  description: "Desarrollos corporativos y regalos empresariales personalizados. Pedidos desde 100 unidades para empresas en Colombia y Venezuela.",
+  title: { absolute: "Peluches para Empresas con tu Logo" },
+  description: "Peluches personalizados con el logo de tu empresa para regalos corporativos, colegios y eventos. Cotización el mismo día y envío nacional.",
   canonical: "/empresas",
 }
 
