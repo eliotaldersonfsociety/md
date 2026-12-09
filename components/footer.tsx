@@ -31,9 +31,9 @@ const footerLinks = {
   ],
   soporte: [
     { name: "Preguntas Frecuentes", href: "/contacto" },
-    { name: "Envíos", href: "/contacto" },
-    { name: "Devoluciones", href: "/contacto" },
-    { name: "Términos y Condiciones", href: "/contacto" }
+    { name: "Envíos", href: "/envios" },
+    { name: "Devoluciones", href: "/devoluciones" },
+    { name: "Términos y Condiciones", href: "/terminos" }
   ]
 }
 
@@ -116,6 +116,43 @@ export function Footer() {
                   <Link href={link.href} className="text-card/60 hover:text-primary text-sm transition-colors">
                     {link.name}
                   </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Temporadas y ciudades: enlaces internos para todas las páginas */}
+        <div className="border-t border-card/10 pt-8 pb-8 grid gap-6 md:grid-cols-2">
+          <div>
+            <h4 className="font-semibold mb-3">Temporadas</h4>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              {[
+                ["San Valentín", "/san-valentin"],
+                ["Amor y Amistad", "/amor-y-amistad"],
+                ["Día de la Madre", "/dia-de-la-madre"],
+                ["Día del Niño", "/dia-del-nino"],
+                ["Cumpleaños", "/cumpleanos"],
+                ["Aniversario", "/aniversario"],
+                ["Baby Shower", "/baby-shower"],
+                ["Navidad", "/navidad"],
+              ].map(([name, href]) => (
+                <li key={href}>
+                  <Link href={href} className="text-card/60 hover:text-primary text-sm transition-colors">{name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold mb-3">Ciudades</h4>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1">
+              {[
+                ["Bogotá", "bogota"], ["Medellín", "medellin"], ["Cali", "cali"], ["Barranquilla", "barranquilla"],
+                ["Bucaramanga", "bucaramanga"], ["Cúcuta", "cucuta"], ["Caracas", "caracas"], ["Maracaibo", "maracaibo"],
+                ["Valencia", "valencia"], ["Barquisimeto", "barquisimeto"], ["Maracay", "maracay"], ["San Cristóbal", "san-cristobal"],
+              ].map(([name, slug]) => (
+                <li key={slug}>
+                  <Link href={`/ciudad/${slug}`} className="text-card/60 hover:text-primary text-sm transition-colors">{name}</Link>
                 </li>
               ))}
             </ul>

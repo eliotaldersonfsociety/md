@@ -12,6 +12,7 @@ import { useCart } from "@/context/cart-context"
 import { useGeolocation, formatPriceCurrency } from "@/lib/geolocation"
 import { RatingSection } from "@/components/rating-section"
 import { WhatsAppModal } from "@/components/whatsapp-modal"
+import { ProductExtra } from "@/components/product-extra"
 import { JsonLd, productSchema, breadcrumbSchema } from "@/components/json-ld"
 import { buildProductSlug } from "@/lib/slugify"
 import { ChevronRight, ShoppingCart, MessageCircle, Check, Minus, Plus } from "lucide-react"
@@ -133,14 +134,16 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
           price: activeVariant?.price || product.price,
           currency: "COP",
           availability: displayStock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-          brand: "Fábrica de Peluches",
+          brand: "Fábrica de Peluches Mundo Disney",
+          url: `https://www.fabricadepeluchesmundodisney.com/${product.category}/${productSlug}`,
+          variants: (product.variants || []).map((v) => ({ label: v.label, price: v.price })),
         })}
       />
       <JsonLd
         data={breadcrumbSchema([
-          { name: "Inicio", item: "https://fabricadepeluchesmundodisney.com/" },
-          { name: product.category.charAt(0).toUpperCase() + product.category.slice(1), item: `https://fabricadepeluchesmundodisney.com/${product.category}` },
-          { name: product.name, item: `https://fabricadepeluchesmundodisney.com/${product.category}/${product.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}` },
+          { name: "Inicio", item: "https://www.fabricadepeluchesmundodisney.com/" },
+          { name: product.category.charAt(0).toUpperCase() + product.category.slice(1), item: `https://www.fabricadepeluchesmundodisney.com/${product.category}` },
+          { name: product.name, item: `https://www.fabricadepeluchesmundodisney.com/${product.category}/${productSlug}` },
         ])}
       />
 
@@ -176,9 +179,9 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                     {product.badge.toUpperCase()}
                   </span>
                 )}
-                {product.originalPrice && (
+                {product.originalPrice && product.originalPrice > displayPrice && (
                   <span className="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-                    -{Math.round((1 - product.price / product.originalPrice) * 100)}%
+                    -{Math.round((1 - displayPrice / product.originalPrice) * 100)}%
                   </span>
                 )}
               </div>
@@ -194,7 +197,7 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
 
               <div className="flex items-baseline gap-3 mb-6">
                 <span className="text-3xl font-bold text-primary">{formatPrice(displayPrice)}</span>
-                {product.originalPrice && (
+                {product.originalPrice && product.originalPrice > displayPrice && (
                   <span className="text-lg text-muted-foreground line-through">{formatPrice(product.originalPrice)}</span>
                 )}
               </div>
@@ -382,6 +385,8 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
           <Link href="/contacto"><Button size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold">Solicitar cotización</Button></Link>
         </div>
       </section>
+
+      <ProductExtra name={product.name} category={product.category} description={product.description} price={product.price} variants={(product.variants || []).map((v) => ({ label: v.label, price: v.price }))} />
 
       <Footer />
       <WhatsAppModal isOpen={isWhatsAppOpen} onClose={() => setIsWhatsAppOpen(false)} message={whatsAppMessage} />

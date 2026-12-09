@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { MapPin, Phone, MessageCircle, Package, Truck, Star } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Peluches en Cúcuta | Fábrica de Peluches",
+  title: "Peluches en Cúcuta",
   description: "Fábrica de peluches y regalos personalizados en Cúcuta, Colombia. Cojines, cervicales, llaveros y más. Envíos locales y nacionales. WhatsApp disponible.",
   canonical: "/cucuta",
 }

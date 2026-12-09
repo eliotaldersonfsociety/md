@@ -8,7 +8,7 @@ import { Calendar, User, Tag, ArrowRight } from "lucide-react"
 import { getAllPosts } from "@/lib/blog-data"
 
 export const metadata: Metadata = {
-  title: "Blog de Peluches | Fábrica de Peluches",
+  title: "Blog de Peluches",
   description: "Blog de Fábrica de Peluches. Ideas de regalos, nombres para peluches, cuidado de peluches, regalos para parejas, cumpleaños y más.",
   canonical: "/blog",
 }

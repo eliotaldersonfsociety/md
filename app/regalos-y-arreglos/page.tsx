@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Gift, Star, Calendar, MessageCircle, ArrowRight } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Regalos y Arreglos con Peluches | Fábrica de Peluches",
+  title: "Regalos y Arreglos con Peluches",
   description: "Arreglos y regalos con peluches para cumpleaños, aniversarios, Baby Shower y más. Combos de peluches con accesorios. Envíos a todo Colombia y Venezuela.",
   keywords: [
     "regalos con peluches",
@@ -47,13 +47,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/regalos-y-arreglos",
+    url: "https://www.fabricadepeluchesmundodisney.com/regalos-y-arreglos",
     siteName: "Fábrica de Peluches",
     title: "Regalos y Arreglos con Peluches | Fábrica de Peluches",
     description: "Arreglos y regalos con peluches para cumpleaños, aniversarios, Baby Shower y más.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Regalos y Arreglos con Peluches - Fábrica de Peluches",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Regalos y Arreglos con Peluches | Fábrica de Peluches",
     description: "Arreglos y regalos con peluches para cumpleaños, aniversarios y Baby Shower.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
   canonical: "/regalos-y-arreglos",
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import DiaDelNinoClient from "./dia-del-nino-client"
 
 export const metadata: Metadata = {
-  title: "Regalos para el Día del Niño | Peluches Personalizados | Fábrica de Peluches",
+  title: "Regalos para el Día del Niño",
   description: "Peluches personalizados y regalos únicos para el Día del Niño. Los peluches más divertidos y tiernos para sorprender a los niños. Envíos a Colombia y Venezuela.",
   keywords: [
     "regalos para el Día del Niño",
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/dia-del-nino",
+    url: "https://www.fabricadepeluchesmundodisney.com/dia-del-nino",
     siteName: "Fábrica de Peluches",
     title: "Regalos para el Día del Niño | Peluches Personalizados | Fábrica de Peluches",
     description: "Peluches personalizados y regalos únicos para el Día del Niño. Los peluches más divertidos y tiernos para sorprender a los niños.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Regalos para el Día del Niño - Fábrica de Peluches",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Regalos para el Día del Niño | Fábrica de Peluches",
     description: "Peluches personalizados y regalos únicos para el Día del Niño. Envíos a Colombia y Venezuela.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 

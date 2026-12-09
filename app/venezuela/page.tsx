@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import VenezuelaClient from "./venezuela-client"
 
 export const metadata: Metadata = {
-  title: "Peluches y Regalos Personalizados en Venezuela | Fábrica de Peluches",
+  title: { absolute: "Peluches y Regalos Personalizados en Venezuela" },
   description: "Peluches personalizados, cojines y regalos únicos en Venezuela. Envíos a Caracas, Maracaibo, Valencia, Barquisimeto y todas las ciudades. Pedidos al por mayor y detal.",
   keywords: [
     "peluches en Venezuela",
@@ -53,13 +53,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/venezuela",
+    url: "https://www.fabricadepeluchesmundodisney.com/venezuela",
     siteName: "Fábrica de Peluches",
     title: "Peluches y Regalos Personalizados en Venezuela | Fábrica de Peluches",
     description: "Peluches personalizados, cojines y regalos únicos en Venezuela. Envíos a Caracas, Maracaibo, Valencia, Barquisimeto y todas las ciudades.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Peluches y regalos personalizados en Venezuela - Fábrica de Peluches",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Peluches y Regalos Personalizados en Venezuela | Fábrica de Peluches",
     description: "Peluches personalizados, cojines y regalos únicos en Venezuela. Envíos a todas las ciudades.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 

@@ -16,6 +16,7 @@ import { Footer } from "@/components/footer"
 import { WhatsAppModal } from "@/components/whatsapp-modal"
 import { buildProductSlug } from "@/lib/slugify"
 import { allProducts } from "@/lib/products-data"
+import { JsonLd, itemListSchema, breadcrumbSchema } from "@/components/json-ld"
 
 const fallbackCategoryById = new Map<number, string>()
 for (const product of allProducts) {
@@ -259,8 +260,24 @@ const handleAddToCart = (product: Product) => {
 
     const formatPrice = (price: number) => formatPriceCurrency(price, isColombia)
 
+  const SITE_URL = "https://www.fabricadepeluchesmundodisney.com"
+  const categorySlugForSchema = String(category || "").toLowerCase()
   return (
     <main className="min-h-screen bg-background">
+      <JsonLd
+        data={itemListSchema(
+          products.slice(0, 24).map((p) => ({
+            url: `${SITE_URL}/${(p.category || categorySlugForSchema).toLowerCase()}/${buildProductSlug(p.name)}`,
+            name: p.name,
+          })),
+        )}
+      />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Inicio", item: `${SITE_URL}/` },
+          { name: categorySlugForSchema.charAt(0).toUpperCase() + categorySlugForSchema.slice(1), item: `${SITE_URL}/${categorySlugForSchema}` },
+        ])}
+      />
       <Header />
       <section className="relative bg-gradient-to-r from-primary to-pink-400 py-16 md:py-24">
         <div className="absolute inset-0 opacity-10">

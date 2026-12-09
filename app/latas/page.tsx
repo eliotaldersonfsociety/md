@@ -3,8 +3,8 @@ import CategoryPage from "@/components/category-page"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
-  title: "Latas Decorativas | Fábrica de Peluches",
-  description: "Latas decorativas con diseños originales para guardar dulces y recuerdos. Perfectas para regalar en cumpleaños y eventos.",
+  title: { absolute: "Latas de Peluche con Sorpresa" },
+  description: "Latas de peluche con sorpresa dentro: el detalle económico que sorprende. Ideales para amigo secreto y detalles de oficina. Envío a Venezuela.",
   canonical: "/latas",
 }
 

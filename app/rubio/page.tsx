@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { MapPin, Phone, MessageCircle, Package, Truck, Star } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Peluches en Rubio | Fábrica de Peluches",
+  title: "Peluches en Rubio",
   description: "Fábrica de peluches y regalos personalizados en Rubio, Táchira, Venezuela. Cojines, cervicales, llaveros y más. Envíos locales y nacionales.",
   canonical: "/rubio",
 }

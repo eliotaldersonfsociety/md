@@ -17,14 +17,14 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   const city = getCityBySlug(citySlug)
 
   if (!city) {
-    return { title: "Ciudad no encontrada | Fábrica de Peluches" }
+    return { title: "Ciudad no encontrada" }
   }
 
   const countryText = city.country === 'colombia' ? 'Colombia' : 'Venezuela'
   const departmentText = city.department || city.state || ''
 
   return {
-    title: `Ramos Florales en ${city.name} | Flores y Regalos | Fábrica de Peluches`,
+    title: { absolute: `Ramos Florales en ${city.name}` },
     description: `Ramos florales en ${city.name}, ${departmentText}, ${countryText}. Flores, peluches, cojines y detalles para toda ocasion.`,
     keywords: [
       `ramos florales ${city.name}`,
@@ -60,13 +60,13 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
       type: "website",
       locale: "es_CO",
       alternateLocale: ["es_VE"],
-      url: `https://fabricadepeluchesmundodisney.com/ramos-florales/${city.slug}`,
+      url: `https://www.fabricadepeluchesmundodisney.com/ramos-florales/${city.slug}`,
       siteName: "Fábrica de Peluches",
       title: `Ramos Florales en ${city.name} | Flores y Regalos | Fábrica de Peluches`,
       description: `Ramos florales en ${city.name}, ${departmentText}, ${countryText}. Flores, peluches, cojines y detalles para toda ocasion.`,
       images: [
         {
-          url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+          url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
           width: 1200,
           height: 630,
           alt: `Ramos florales en ${city.name} - Fábrica de Peluches`,
@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
       card: "summary_large_image",
       title: `Ramos Florales en ${city.name} | Fábrica de Peluches`,
       description: `Ramos florales en ${city.name}, ${departmentText}, ${countryText}.`,
-      images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+      images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
     },
   }
 }

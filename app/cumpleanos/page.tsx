@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import CumpleanosClient from "./cumpleanos-client"
 
 export const metadata: Metadata = {
-  title: "Regalos para Cumpleaños | Peluches Personalizados | Fábrica de Peluches",
+  title: "Regalos para Cumpleaños",
   description: "Peluches personalizados y regalos únicos para cumpleaños. Sorprende a esa persona especial con un peluche único. Envíos a Colombia y Venezuela.",
   keywords: [
     "regalos para cumpleaños",
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/cumpleanos",
+    url: "https://www.fabricadepeluchesmundodisney.com/cumpleanos",
     siteName: "Fábrica de Peluches",
     title: "Regalos para Cumpleaños | Peluches Personalizados | Fábrica de Peluches",
     description: "Peluches personalizados y regalos únicos para cumpleaños. Sorprende a esa persona especial con un peluche único.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Regalos para cumpleaños - Fábrica de Peluches",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Regalos para Cumpleaños | Fábrica de Peluches",
     description: "Peluches personalizados y regalos únicos para cumpleaños. Envíos a Colombia y Venezuela.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 

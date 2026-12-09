@@ -3,7 +3,7 @@ import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 
 export const metadata: Metadata = {
-  title: "Política de Privacidad | Fábrica de Peluches",
+  title: "Política de Privacidad",
   description: "Política de privacidad y protección de datos personales de Fábrica de Peluches.",
   canonical: "/politica-privacidad",
 }

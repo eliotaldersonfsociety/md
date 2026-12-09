@@ -3,8 +3,8 @@ import CategoryPage from "@/components/category-page"
 import { allProducts } from "@/lib/products-data"
 
 export const metadata: Metadata = {
-  title: "Peluches Orejones | Peluches con Orejas Largas",
-  description: "Colección de peluches orejones con orejas largas. Gatos, conejos, perros y más. Perfectos para regalar. Envíos a todo Colombia y Venezuela.",
+  title: { absolute: "Peluches Orejones y Conejos Grandes" },
+  description: "Conejos y peluches orejones de orejas largas, en varios tamaños. Un regalo distinto con envío a Venezuela y Colombia. Pide por WhatsApp.",
   keywords: [
     "peluches orejones",
     "peluches orejas largas",
@@ -42,13 +42,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/peluches-orejones",
+    url: "https://www.fabricadepeluchesmundodisney.com/peluches-orejones",
     siteName: "Fábrica de Peluches",
     title: "Peluches Orejones | Peluches con Orejas Largas",
     description: "Colección de peluches orejones con orejas largas. Gatos, conejos, perros y más. Perfectos para regalar.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Peluches Orejones - Fábrica de Peluches",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Peluches Orejones | Peluches con Orejas Largas",
     description: "Colección de peluches orejones con orejas largas. Gatos, conejos, perros y más.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
   canonical: "/peluches-orejones",
 }

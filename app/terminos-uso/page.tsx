@@ -3,7 +3,7 @@ import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 
 export const metadata: Metadata = {
-  title: "Términos de Uso | Fábrica de Peluches",
+  title: "Términos de Uso",
   description: "Términos y condiciones de uso del sitio web de Fábrica de Peluches.",
   canonical: "/terminos-uso",
 }

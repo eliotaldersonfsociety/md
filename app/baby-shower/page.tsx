@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import BabyShowerClient from "./baby-shower-client"
 
 export const metadata: Metadata = {
-  title: "Regalos para Baby Shower y Nacimientos | Peluches Personalizados | Fábrica de Peluches",
+  title: "Regalos para Baby Shower y Nacimientos",
   description: "Peluches personalizados y regalos únicos para baby shower y nacimientos. Los peluches más tiernos para celebrar la llegada del bebé. Envíos a Colombia y Venezuela.",
   keywords: [
     "regalos para baby shower",
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/baby-shower",
+    url: "https://www.fabricadepeluchesmundodisney.com/baby-shower",
     siteName: "Fábrica de Peluches",
     title: "Regalos para Baby Shower y Nacimientos | Peluches Personalizados | Fábrica de Peluches",
     description: "Peluches personalizados y regalos únicos para baby shower y nacimientos. Los peluches más tiernos para celebrar la llegada del bebé.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Regalos para baby shower y nacimientos - Fábrica de Peluches",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Regalos para Baby Shower y Nacimientos | Fábrica de Peluches",
     description: "Peluches personalizados y regalos únicos para baby shower. Envíos a Colombia y Venezuela.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 

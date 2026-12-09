@@ -3,8 +3,8 @@ import CategoryPage from "@/components/category-page"
 import { getProductsWithStock, getVariantsByProductId } from "@/db/actions"
 
 export const metadata: Metadata = {
-  title: "Ropa | Fábrica de Peluches",
-  description: "Ropa tierna y cómoda para niños y adultos. Hoodies y prendas con diseños exclusivos. Envíos a Colombia y Venezuela.",
+  title: { absolute: "Ropa y Hoodies de Regalo" },
+  description: "Hoodies y prendas para acompañar el peluche y armar un regalo completo. Envíos a Venezuela y Colombia. Pide tallas y precios por WhatsApp.",
   canonical: "/ropa",
 }
 

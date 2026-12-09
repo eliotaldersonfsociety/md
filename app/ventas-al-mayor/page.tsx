@@ -8,8 +8,8 @@ import { Store, Rocket, TrendingUp, Users, Package, Truck, Shield, Clock, Messag
 import { WholesaleSection } from "@/components/wholesale-section"
 
 export const metadata: Metadata = {
-  title: "Ventas al Mayor | Fábrica de Peluches",
-  description: "Venta al por mayor de peluches, cojines, cervicales y regalos personalizados. Pedidos desde 100 unidades. Margen de ganancia hasta 200%. Cotiza ahora.",
+  title: { absolute: "Peluches al Mayor desde 100 Unidades" },
+  description: "Compra peluches al por mayor para tu tienda, floristería o empresa. Desde 100 unidades y margen de hasta 200%. Cotiza hoy por WhatsApp.",
   keywords: [
     "peluches al mayor",
     "venta al por mayor",
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/ventas-al-mayor",
+    url: "https://www.fabricadepeluchesmundodisney.com/ventas-al-mayor",
     siteName: "Fábrica de Peluches",
     title: "Ventas al Mayor | Fábrica de Peluches",
     description: "Venta al por mayor de peluches, cojines y regalos. Margen de ganancia hasta 200%. Pedidos desde 100 unidades.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Ventas al Mayor - Fábrica de Peluches",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ventas al Mayor | Fábrica de Peluches",
     description: "Venta al por mayor de peluches y regalos. Margen de ganancia hasta 200%.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
   canonical: "/ventas-al-mayor",
 }

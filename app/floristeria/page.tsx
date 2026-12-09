@@ -3,7 +3,7 @@ import CategoryPage from "@/components/category-page"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
-  title: "Floristería | Fábrica de Peluches",
+  title: "Floristería",
   description: "Arreglos florales frescos y elegantes para cada ocasión. Envíos a Cúcuta, Rubio, San Antonio del Táchira y más.",
   canonical: "/floristeria",
 }
@@ -400,7 +400,6 @@ export default async function FloristeriaPage() {
     )
   }
 }
-
 
 
 

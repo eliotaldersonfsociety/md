@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import AmorYAmistadClient from "./amor-y-amistad-client"
 
 export const metadata: Metadata = {
-  title: "Peluches y Regalos para Amor y Amistad | Fábrica de Peluches",
+  title: "Peluches y Regalos para Amor y Amistad",
   description: "Peluches personalizados y regalos únicos para el Día del Amor y la Amistad en Colombia. Ideas para parejas, amigos, familiares y compañeros. Envíos a todo el país.",
   keywords: [
     "regalos para Amor y Amistad",
@@ -48,13 +48,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/amor-y-amistad",
+    url: "https://www.fabricadepeluchesmundodisney.com/amor-y-amistad",
     siteName: "Fábrica de Peluches",
     title: "Peluches y Regalos para Amor y Amistad | Fábrica de Peluches",
     description: "Peluches personalizados y regalos únicos para el Día del Amor y la Amistad en Colombia. Ideas para parejas, amigos, familiares y compañeros.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Peluches y regalos para Amor y Amistad - Fábrica de Peluches",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Peluches y Regalos para Amor y Amistad | Fábrica de Peluches",
     description: "Peluches personalizados y regalos únicos para el Día del Amor y la Amistad en Colombia. Envíos a todo el país.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 

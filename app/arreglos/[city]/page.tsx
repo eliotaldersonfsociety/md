@@ -17,14 +17,14 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   const city = getCityBySlug(citySlug)
 
   if (!city) {
-    return { title: "Ciudad no encontrada | Fábrica de Peluches" }
+    return { title: "Ciudad no encontrada" }
   }
 
   const countryText = city.country === 'colombia' ? 'Colombia' : 'Venezuela'
   const departmentText = city.department || city.state || ''
 
   return {
-    title: `Arreglos en ${city.name} | Flores, Peluches y Regalos | Fábrica de Peluches`,
+    title: { absolute: `Arreglos en ${city.name}` },
     description: `Encuentra los mejores arreglos en ${city.name}, ${departmentText}, ${countryText}. Flores, peluches, cojines y detalles para toda ocasion.`,
     keywords: [
       `arreglos ${city.name}`,
@@ -60,13 +60,13 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
       type: "website",
       locale: "es_CO",
       alternateLocale: ["es_VE"],
-      url: `https://fabricadepeluchesmundodisney.com/arreglos/${city.slug}`,
+      url: `https://www.fabricadepeluchesmundodisney.com/arreglos/${city.slug}`,
       siteName: "Fábrica de Peluches",
       title: `Arreglos en ${city.name} | Flores, Peluches y Regalos | Fábrica de Peluches`,
       description: `Encuentra los mejores arreglos en ${city.name}, ${departmentText}, ${countryText}.`,
       images: [
         {
-          url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+          url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
           width: 1200,
           height: 630,
           alt: `Arreglos en ${city.name} - Fábrica de Peluches`,
@@ -77,7 +77,7 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
       card: "summary_large_image",
       title: `Arreglos en ${city.name} | Fábrica de Peluches`,
       description: `Encuentra los mejores arreglos en ${city.name}, ${departmentText}, ${countryText}.`,
-      images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+      images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
     },
   }
 }

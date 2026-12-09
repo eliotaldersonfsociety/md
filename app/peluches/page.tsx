@@ -3,8 +3,8 @@ import CategoryPage from "@/components/category-page"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
-  title: "Peluches Tiernos y Bonitos | Fábrica de Peluches",
-  description: "Colección de peluches tiernos, bonitos y originales. Envíos a todo Colombia y Venezuela. Perfectos para regalar en cumpleaños, aniversarios y fechas especiales.",
+  title: { absolute: "Peluches de 40 cm a 1 Metro" },
+  description: "Peluches suaves y bonitos de 40 cm a 1 metro para cumpleaños, aniversarios y San Valentín. Envíos a Venezuela y Colombia. Pide el tuyo por WhatsApp.",
   canonical: "/peluches",
 }
 
@@ -439,6 +439,5 @@ export default async function PeluchesPage() {
     )
   }
 }
-
 
 

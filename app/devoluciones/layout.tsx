@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Devoluciones | Fábrica de Peluches",
+  title: "Devoluciones",
   description: "Política de devoluciones de Fábrica de Peluches. Plazos, condiciones y proceso de reembolso.",
   canonical: "/devoluciones",
 }

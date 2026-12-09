@@ -4,8 +4,8 @@ import { allProducts } from "@/lib/products-data"
 import TiendaClient from "./tienda-client"
 
 export const metadata: Metadata = {
-  title: "Tienda de Peluches | Fábrica de Peluches",
-  description: "Tienda online de peluches gigantes, bonitos y tiernos, cojines, cervicales, llaveros y regalos. Venta al por mayor y detalle. Envíos a Colombia y Venezuela.",
+  title: { absolute: "Tienda de Peluches y Regalos" },
+  description: "Todo el catálogo en un solo lugar: peluches gigantes, cojines, cervicales, llaveros y latas, con precio y envío a Venezuela y Colombia.",
   canonical: "/tienda",
 }
 

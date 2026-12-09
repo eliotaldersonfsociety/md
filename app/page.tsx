@@ -13,8 +13,8 @@ import { FaqSection } from "@/components/faq-section"
 import { ContactSection } from "@/components/contact-section"
 
 export const metadata: Metadata = {
-  title: "Fábrica de Peluches | Peluches Gigantes, Bonitos y Ventas al Mayor",
-  description: "Fábrica de peluches gigantes, bonitos y tiernos en Colombia y Venezuela. Venta al por mayor y detalle para empresas, colegios, eventos y regalos. ¡Cotiza tu pedido!",
+  title: { absolute: "Peluches Gigantes con Envío a Venezuela" },
+  description: "Peluches gigantes, cojines y regalos personalizados con envío a toda Venezuela y Colombia. Al detal y al mayor desde 100 unidades. Cotiza por WhatsApp.",
   canonical: "/",
 }
 

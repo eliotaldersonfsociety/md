@@ -3,8 +3,8 @@ import CategoryPage from "@/components/category-page"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
-  title: "Cojines Personalizados y de Peluche | Fábrica de Peluches",
-  description: "Cojines decorativos y personalizados para regalar. Diseños únicos para cumpleaños, aniversarios y ocasiones especiales. Envíos a Colombia y Venezuela.",
+  title: { absolute: "Cojines con Mensaje Personalizado" },
+  description: "Cojines de corazón y cuadrados con el mensaje que elijas. Regalos originales para parejas, amigos y empresas. Envíos a Venezuela y Colombia.",
   canonical: "/cojines",
 }
 

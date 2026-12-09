@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import AniversarioClient from "./aniversario-client"
 
 export const metadata: Metadata = {
-  title: "Regalos para Aniversario | Peluches y Regalos Personalizados | Fábrica de Peluches",
+  title: "Regalos para Aniversario",
   description: "Peluches personalizados y regalos románticos para aniversario de pareja. Ideas únicas para celebrar tu relación. Envíos a Colombia y Venezuela.",
   keywords: [
     "regalos para aniversario",
@@ -45,13 +45,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/aniversario",
+    url: "https://www.fabricadepeluchesmundodisney.com/aniversario",
     siteName: "Fábrica de Peluches",
     title: "Regalos para Aniversario | Peluches y Regalos Personalizados | Fábrica de Peluches",
     description: "Peluches personalizados y regalos románticos para aniversario de pareja. Ideas únicas para celebrar tu relación.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Regalos para aniversario - Fábrica de Peluches",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Regalos para Aniversario | Fábrica de Peluches",
     description: "Peluches personalizados y regalos románticos para aniversario. Envíos a Colombia y Venezuela.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 
