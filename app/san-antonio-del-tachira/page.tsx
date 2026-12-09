@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { MapPin, Phone, MessageCircle, Package, Truck, Star } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Peluches en San Antonio del Táchira | Fábrica de Peluches",
+  title: "Peluches en San Antonio del Táchira",
   description: "Fábrica de peluches y regalos personalizados en San Antonio del Táchira, Venezuela. Cojines, cervicales, llaveros y más. Envíos locales y nacionales.",
   canonical: "/san-antonio-del-tachira",
 }
