@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import RamosFloralesClient from "./ramos-florales-client"
 
 export const metadata: Metadata = {
-  title: "Ramos Florales en Colombia y Venezuela | Flores y Regalos | Fábrica de Peluches",
+  title: "Ramos Florales en Colombia y Venezuela",
   description: "Ramos florales en Colombia y Venezuela. Flores, peluches, cojines y detalles para toda ocasion. Envios a Bogota, Medellin, Cali, Caracas, Maracaibo y mas.",
   keywords: [
     "ramos florales",
@@ -47,13 +47,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/ramos-florales",
+    url: "https://www.fabricadepeluchesmundodisney.com/ramos-florales",
     siteName: "Fábrica de Peluches",
     title: "Ramos Florales en Colombia y Venezuela | Flores y Regalos | Fábrica de Peluches",
     description: "Ramos florales en Colombia y Venezuela. Flores, peluches, cojines y detalles para toda ocasion.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Ramos florales en Colombia y Venezuela - Fábrica de Peluches",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ramos Florales en Colombia y Venezuela | Fábrica de Peluches",
     description: "Ramos florales en Colombia y Venezuela. Flores, peluches, cojines y detalles para toda ocasion.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 
