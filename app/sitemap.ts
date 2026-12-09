@@ -62,6 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ])
 
     for (const category of categories) {
+      if (category.slug === "ofertas") continue // /ofertas devuelve 404
       sitemap.push({
         url: `${BASE_URL}/${category.slug}`,
         changeFrequency: "daily",
