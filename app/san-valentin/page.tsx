@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import SanValentinClient from "./san-valentin-client"
 
 export const metadata: Metadata = {
-  title: "Peluches y Regalos para San Valentín | Fábrica de Peluches",
-  description: "Peluches personalizados, cojines románticos y regalos únicos para San Valentín. Envíos a Colombia y Venezuela. Ideas originales para tu pareja.",
+  title: { absolute: "Peluches para San Valentín" },
+  description: "Peluches, cojines y arreglos para el 14 de febrero, con envío a Venezuela y Colombia. Pide con tiempo y asegura la entrega ese día.",
   keywords: [
     "peluches para San Valentín",
     "regalos para San Valentín",
@@ -50,13 +50,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/san-valentin",
+    url: "https://www.fabricadepeluchesmundodisney.com/san-valentin",
     siteName: "Fábrica de Peluches",
     title: "Peluches y Regalos para San Valentín | Fábrica de Peluches",
     description: "Peluches personalizados, cojines románticos y regalos únicos para San Valentín. Envíos a Colombia y Venezuela.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Peluches y regalos románticos para San Valentín - Fábrica de Peluches",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Peluches y Regalos para San Valentín | Fábrica de Peluches",
     description: "Peluches personalizados, cojines románticos y regalos únicos para San Valentín. Envíos a Colombia y Venezuela.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 
