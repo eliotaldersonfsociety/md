@@ -1,7 +1,10 @@
+"use client"
+
 import Link from "next/link"
 import { JsonLd, faqSchema } from "@/components/json-ld"
 import { PENDIENTE, ENVIO, isPendiente } from "@/lib/site-pending"
 import { cities } from "@/lib/cities-data"
+import { useGeolocation, formatPriceCurrency } from "@/lib/geolocation"
 
 interface ProductExtraProps {
   name: string
@@ -11,20 +14,18 @@ interface ProductExtraProps {
   variants: Array<{ label: string; price: number }>
 }
 
-const fmt = (n: number) =>
-  new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(n)
-
 const topCities = ["caracas", "maracaibo", "cucuta"]
 
 export function ProductExtra({ name, category, description, price, variants }: ProductExtraProps) {
+  const { isColombia } = useGeolocation()
+  const fmt = (n: number) => formatPriceCurrency(n, isColombia)
   const categoryName = category.charAt(0).toUpperCase() + category.slice(1)
   const rows = variants.length > 0 ? variants : [{ label: "Precio", price }]
-  const from = Math.min(...rows.map((r) => r.price))
 
   const faq = [
     {
       q: `¿Cuánto cuesta ${name}?`,
-      a: `${name} tiene un precio desde ${fmt(from)} COP, según el tamaño que elijas. Los precios por talla están en la tabla de esta página.`,
+      a: `El precio de ${name} depende del tamaño que elijas. Los precios por talla están en la tabla de esta página.`,
     },
     {
       q: `¿Envían ${name} a Venezuela y Colombia?`,
@@ -56,7 +57,7 @@ export function ProductExtra({ name, category, description, price, variants }: P
               <thead className="bg-muted">
                 <tr>
                   <th className="p-3 font-semibold">Tamaño o presentación</th>
-                  <th className="p-3 font-semibold">Precio (COP)</th>
+                  <th className="p-3 font-semibold">Precio</th>
                 </tr>
               </thead>
               <tbody>
