@@ -11,6 +11,7 @@ import { useState } from "react"
 import { buildProductSlug } from "@/lib/slugify"
 import { WhatsAppModal } from "@/components/whatsapp-modal"
 import { City } from "@/lib/cities-data"
+import { CityExtra } from "@/components/city-extra"
 
 interface CityClientProps {
   city: City
@@ -374,6 +375,8 @@ export default function CityClient({ city }: CityClientProps) {
           </div>
         </div>
       </section>
+
+      <CityExtra city={city} />
 
       <Footer />
       <WhatsAppModal isOpen={isWhatsAppOpen} onClose={() => setIsWhatsAppOpen(false)} message={whatsAppMessage} />
