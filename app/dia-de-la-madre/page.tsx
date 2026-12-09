@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import DiaDeLaMadreClient from "./dia-de-la-madre-client"
 
 export const metadata: Metadata = {
-  title: "Regalos para el Día de la Madre | Peluches y Cojines Personalizados | Fábrica de Peluches",
-  description: "Peluches personalizados, cojines y regalos únicos para el Día de la Madre. Envíos a Colombia y Venezuela. Ideas originales para mamá.",
+  title: { absolute: "Peluches para el Día de la Madre" },
+  description: "Peluches y cojines con mensaje para el Día de la Madre, con envío a Venezuela y Colombia. Elige el tamaño y pide por WhatsApp.",
   keywords: [
     "regalos para el Día de la Madre",
     "peluches para el Día de la Madre",
@@ -45,13 +45,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/dia-de-la-madre",
+    url: "https://www.fabricadepeluchesmundodisney.com/dia-de-la-madre",
     siteName: "Fábrica de Peluches",
     title: "Regalos para el Día de la Madre | Peluches y Cojines Personalizados | Fábrica de Peluches",
     description: "Peluches personalizados, cojines y regalos únicos para el Día de la Madre. Envíos a Colombia y Venezuela.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Regalos para el Día de la Madre - Fábrica de Peluches",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Regalos para el Día de la Madre | Fábrica de Peluches",
     description: "Peluches personalizados, cojines y regalos únicos para el Día de la Madre. Envíos a Colombia y Venezuela.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 
