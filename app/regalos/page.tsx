@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import RegalosClient from "./regalos-client"
 
 export const metadata: Metadata = {
-  title: "Regalos Personalizados y Peluches | Fábrica de Peluches",
+  title: "Regalos Personalizados y Peluches",
   description: "Peluches personalizados, cojines, llaveros y regalos únicos para toda ocasión. Envíos a Colombia y Venezuela. Ideas originales para regalar.",
   keywords: [
     "regalos personalizados",
@@ -44,13 +44,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/regalos",
+    url: "https://www.fabricadepeluchesmundodisney.com/regalos",
     siteName: "Fábrica de Peluches",
     title: "Regalos Personalizados y Peluches | Fábrica de Peluches",
     description: "Peluches personalizados, cojines, llaveros y regalos únicos para toda ocasión. Envíos a Colombia y Venezuela.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Regalos personalizados y peluches - Fábrica de Peluches",
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Regalos Personalizados y Peluches | Fábrica de Peluches",
     description: "Peluches personalizados, cojines, llaveros y regalos únicos para toda ocasión.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 
