@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import SorpresasClient from "./sorpresas-client"
 
 export const metadata: Metadata = {
-  title: "Sorpresas en Colombia y Venezuela | Regalos y Peluches | Fábrica de Peluches",
+  title: "Sorpresas en Colombia y Venezuela",
   description: "Sorpresas en Colombia y Venezuela. Regalos, peluches, cojines y detalles para cumpleanos, aniversarios y fechas especiales. Envios a Bogota, Medellin, Cali, Caracas, Maracaibo y mas.",
   keywords: [
     "sorpresas",
@@ -47,13 +47,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com/sorpresas",
+    url: "https://www.fabricadepeluchesmundodisney.com/sorpresas",
     siteName: "Fábrica de Peluches",
     title: "Sorpresas en Colombia y Venezuela | Regalos y Peluches | Fábrica de Peluches",
     description: "Sorpresas en Colombia y Venezuela. Regalos, peluches, cojines y detalles para cumpleanos, aniversarios y fechas especiales.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Sorpresas en Colombia y Venezuela - Fábrica de Peluches",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Sorpresas en Colombia y Venezuela | Fábrica de Peluches",
     description: "Sorpresas en Colombia y Venezuela. Regalos, peluches, cojines y detalles para cumpleanos, aniversarios y fechas especiales.",
-    images: ["https://fabricadepeluchesmundodisney.com/images/logo.webp"],
+    images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
   },
 }
 
