@@ -3,8 +3,12 @@ import { getProductsWithVariantsFromDB, getAllCategories } from "@/db/actions"
 import { slugify } from "@/lib/slugify"
 import { getAllPosts } from "@/lib/blog-data"
 import { getAllCities } from "@/lib/cities-data"
+import { allProducts } from "@/lib/products-data"
+import { buildProductSlug } from "@/lib/slugify"
 
-const BASE_URL = "https://fabricadepeluchesmundodisney.com"
+const LAST_MOD = new Date()
+
+const BASE_URL = "https://www.fabricadepeluchesmundodisney.com"
 
 const STATIC_ROUTES: MetadataRoute.Sitemap[0][] = [
   { url: BASE_URL, changeFrequency: "daily", priority: 1 },
@@ -28,15 +32,26 @@ const STATIC_ROUTES: MetadataRoute.Sitemap[0][] = [
   { url: `${BASE_URL}/empresas`, changeFrequency: "monthly", priority: 0.6 },
   { url: `${BASE_URL}/contacto`, changeFrequency: "monthly", priority: 0.6 },
   { url: `${BASE_URL}/tienda`, changeFrequency: "weekly", priority: 0.7 },
-  { url: `${BASE_URL}/ofertas`, changeFrequency: "daily", priority: 0.7 },
   { url: `${BASE_URL}/cucuta`, changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE_URL}/rubio`, changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE_URL}/san-antonio-del-tachira`, changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE_URL}/blog`, changeFrequency: "weekly", priority: 0.8 },
+  { url: `${BASE_URL}/amor-y-amistad`, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${BASE_URL}/aniversario`, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${BASE_URL}/baby-shower`, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${BASE_URL}/cumpleanos`, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${BASE_URL}/dia-de-la-madre`, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${BASE_URL}/dia-del-nino`, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${BASE_URL}/navidad`, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${BASE_URL}/san-valentin`, changeFrequency: "monthly", priority: 0.7 },
+  { url: `${BASE_URL}/envios`, changeFrequency: "monthly", priority: 0.5 },
+  { url: `${BASE_URL}/devoluciones`, changeFrequency: "monthly", priority: 0.4 },
+  { url: `${BASE_URL}/terminos`, changeFrequency: "monthly", priority: 0.4 },
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sitemap: MetadataRoute.Sitemap = [...STATIC_ROUTES]
+  const seen = new Set<string>(STATIC_ROUTES.map((r) => r.url))
 
   try {
     const [categories, products, posts, cities] = await Promise.all([
@@ -57,31 +72,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const city of cities) {
       sitemap.push({
         url: `${BASE_URL}/ciudad/${city.slug}`,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      })
-      sitemap.push({
-        url: `${BASE_URL}/arreglos/${city.slug}`,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      })
-      sitemap.push({
-        url: `${BASE_URL}/arreglos-florales/${city.slug}`,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      })
-      sitemap.push({
-        url: `${BASE_URL}/ramos-florales/${city.slug}`,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      })
-      sitemap.push({
-        url: `${BASE_URL}/desayunos/${city.slug}`,
-        changeFrequency: "weekly",
-        priority: 0.7,
-      })
-      sitemap.push({
-        url: `${BASE_URL}/sorpresas/${city.slug}`,
         changeFrequency: "weekly",
         priority: 0.7,
       })
@@ -116,5 +106,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Error generating sitemap:", error)
   }
 
-  return sitemap
+  // Productos del catálogo estático (cubre los que no estén en la base de datos).
+  for (const p of allProducts) {
+    if (!p.category || !p.name) continue
+    sitemap.push({
+      url: `${BASE_URL}/${p.category.toLowerCase()}/${buildProductSlug(p.name)}`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    })
+  }
+
+  // Sin duplicados y con lastModified.
+  const out: MetadataRoute.Sitemap = []
+  for (const entry of sitemap) {
+    if (seen.has(entry.url) && !STATIC_ROUTES.includes(entry)) continue
+    seen.add(entry.url)
+    out.push({ ...entry, lastModified: LAST_MOD })
+  }
+  return out
 }
