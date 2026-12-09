@@ -4,7 +4,7 @@ import { Analytics } from '@vercel/analytics/next'
 import { CartProvider } from '@/context/cart-context'
 import { RatingProvider } from '@/context/rating-context'
 import { Toaster } from 'sonner'
-import { JsonLd, organizationSchema, webSiteSchema } from '@/components/json-ld'
+import { JsonLd, organizationSchema, webSiteSchema, storeSchema } from '@/components/json-ld'
 import { GoogleTagManager } from '@/components/google-tag-manager'
 import { HeadResources } from './head-resources'
 import './globals.css'
@@ -22,11 +22,11 @@ const quicksand = Quicksand({
 });
 
 export const metadata: Metadata = {
-  // 1. Establece el dominio preferido sin www como base de todo el sitio
-  metadataBase: new URL("https://fabricadepeluchesmundodisney.com"),
+  // 1. Dominio preferido (con www, el que sirve el sitio) como base de todo el sitio
+  metadataBase: new URL("https://www.fabricadepeluchesmundodisney.com"),
   
   title: {
-    default: "Fábrica de Peluches | Peluches Gigantes, Bonitos y Ventas al Mayor",
+    default: "Peluches Gigantes con Envío a Venezuela",
     template: "%s | Fábrica de Peluches",
   },
   description: "Fábrica de peluches gigantes, bonitos y tiernos en Colombia y Venezuela. Venta al por mayor y detalle para empresas, colegios, eventos y regalos. ¡Cotiza tu pedido!",
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "./", // Genera la URL canónica dinámica exacta para cada página interna
     languages: {
-      "es-co": "https://fabricadepeluchesmundodisney.com",
-      "es-ve": "https://fabricadepeluchesmundodisney.com?country=ve",
-      "x-default": "https://fabricadepeluchesmundodisney.com",
+      "es-co": "https://www.fabricadepeluchesmundodisney.com",
+      "es-ve": "https://www.fabricadepeluchesmundodisney.com?country=ve",
+      "x-default": "https://www.fabricadepeluchesmundodisney.com",
     },
   },
   
@@ -59,13 +59,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CO",
     alternateLocale: ["es_VE"],
-    url: "https://fabricadepeluchesmundodisney.com",
+    url: "https://www.fabricadepeluchesmundodisney.com",
     siteName: "Fábrica de Peluches",
-    title: "Fábrica de Peluches | Peluches Gigantes, Bonitos y Ventas al Mayor",
+    title: "Peluches Gigantes con Envío a Venezuela",
     description: "Fábrica de peluches gigantes, bonitos y tiernos. Envíos a todo Colombia y Venezuela. Peluches para regalar, arreglos y ventas al por mayor.",
     images: [
       {
-        url: "https://fabricadepeluchesmundodisney.com/images/logo.webp",
+        url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
         alt: "Fábrica de Peluches - Peluches y regalos personalizados",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Fábrica de Peluches | Peluches Gigantes, Bonitos y Ventas al Mayor",
+    title: "Peluches Gigantes con Envío a Venezuela",
     description: "Fábrica de peluches gigantes, bonitos y tiernos en Colombia y Venezuela. Venta al por mayor y detalle para empresas, colegios, eventos y regalos. ¡Cotiza tu pedido!",
     images: ["/images/logo.webp"],
   },
@@ -112,6 +112,7 @@ export default function RootLayout({
         <Analytics />
         <JsonLd data={organizationSchema} />
         <JsonLd data={webSiteSchema} />
+        <JsonLd data={storeSchema} />
       </body>
     </html>
   )
