@@ -10,8 +10,8 @@ export const PENDIENTE = {
   tarifaEnvio: POR_CONFIRMAR,
   // Días hábiles de entrega por ciudad.
   tiempoEntrega: POR_CONFIRMAR,
-  // Instrucciones de lavado y materiales exactos.
-  lavado: POR_CONFIRMAR,
+  // Instrucciones de lavado y materiales (palabras del dueño, 9 dic 2026).
+  lavado: "Se puede lavar a máquina o como prefieras. Todas nuestras telas son hipoalergénicas, de alta calidad y no se descolorizan.",
   // Teléfono principal (hay dos en el sitio: +57 311 281 4787 y +58 422 178 2843).
   telefonoPrincipal: POR_CONFIRMAR,
 }
