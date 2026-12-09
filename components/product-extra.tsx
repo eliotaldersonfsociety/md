@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { JsonLd, faqSchema } from "@/components/json-ld"
-import { PENDIENTE, ENVIO } from "@/lib/site-pending"
+import { PENDIENTE, ENVIO, isPendiente } from "@/lib/site-pending"
 import { cities } from "@/lib/cities-data"
 
 interface ProductExtraProps {
@@ -71,19 +71,22 @@ export function ProductExtra({ name, category, description, price, variants }: P
           </div>
         </div>
 
-        <div>
-          <h2 className="text-2xl font-bold mb-3">Materiales y cuidados</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Material suave tipo felpa. Instrucciones de lavado: {PENDIENTE.lavado}. Si vas a regalarlo a un niño pequeño, pregúntanos por WhatsApp y te confirmamos los materiales.
-          </p>
-        </div>
+        {!isPendiente(PENDIENTE.lavado) && (
+          <div>
+            <h2 className="text-2xl font-bold mb-3">Materiales y cuidados</h2>
+            <p className="text-muted-foreground leading-relaxed">{PENDIENTE.lavado}</p>
+          </div>
+        )}
 
         <div>
           <h2 className="text-2xl font-bold mb-3">Envíos a Venezuela y Colombia</h2>
           <ul className="text-muted-foreground leading-relaxed list-disc pl-5 space-y-1">
             <li>Transportadoras: {ENVIO.transportadoras}</li>
-            <li>Tiempo de entrega: {PENDIENTE.tiempoEntrega}</li>
-            <li>{ENVIO.gratisDesde} Tarifa de envío: {PENDIENTE.tarifaEnvio}</li>
+            <li>
+              {ENVIO.gratisDesde}
+              {!isPendiente(PENDIENTE.tarifaEnvio) && <> Tarifa de envío: {PENDIENTE.tarifaEnvio}</>}
+            </li>
+            {!isPendiente(PENDIENTE.tiempoEntrega) && <li>Tiempo de entrega: {PENDIENTE.tiempoEntrega}</li>}
           </ul>
           <p className="mt-3 text-muted-foreground">
             Mira cómo entregamos en{" "}
