@@ -3,8 +3,8 @@ import CategoryPage from "@/components/category-page"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
-  title: "Llaveros | Fábrica de Peluches",
-  description: "Llaveros personalizados y decorativos para mochilas y carteras. Detalles únicos para regalar. Envíos a Colombia y Venezuela.",
+  title: { absolute: "Llaveros de Peluche y Regalos" },
+  description: "Llaveros de peluche para detalles, eventos y regalos de empresa. Personalizados con tu logo. Envíos a Venezuela y Colombia desde 50 unidades.",
   canonical: "/llaveros",
 }
 
