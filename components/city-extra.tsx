@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { JsonLd, faqSchema } from "@/components/json-ld"
-import { PENDIENTE, ENVIO } from "@/lib/site-pending"
+import { PENDIENTE, ENVIO, isPendiente } from "@/lib/site-pending"
 import { allProducts } from "@/lib/products-data"
 import { buildProductSlug } from "@/lib/slugify"
 import { cities, type City } from "@/lib/cities-data"
@@ -59,8 +59,11 @@ export function CityExtra({ city }: { city: City }) {
           <h2 className="text-2xl font-bold mb-3">Cómo entregamos en {city.name}</h2>
           <ul className="text-muted-foreground list-disc pl-5 space-y-1">
             <li>Transportadoras: {carriers}.</li>
-            <li>Tiempo de entrega: {PENDIENTE.tiempoEntrega}</li>
-            <li>{ENVIO.gratisDesde} Tarifa de envío: {PENDIENTE.tarifaEnvio}</li>
+            {!isPendiente(PENDIENTE.tiempoEntrega) && <li>Tiempo de entrega: {PENDIENTE.tiempoEntrega}</li>}
+            <li>
+              {ENVIO.gratisDesde}
+              {!isPendiente(PENDIENTE.tarifaEnvio) && <> Tarifa de envío: {PENDIENTE.tarifaEnvio}</>}
+            </li>
           </ul>
           <p className="mt-3 text-sm">
             Más información en <Link href="/envios" className="text-primary underline">envíos</Link>.
