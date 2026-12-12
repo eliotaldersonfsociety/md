@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button"
 import { useCart } from "@/context/cart-context"
 import { useState } from "react"
 import { allProducts } from "@/lib/products-data"
-import { RatingSection } from "@/components/rating-section"
 import { formatPriceCurrency } from "@/lib/geolocation"
 import { useGeolocation } from "@/lib/geolocation"
 
@@ -110,7 +109,6 @@ return (
         </h3>
         
 <div className="mt-2">
-          <RatingSection productId={product.id} />
         </div>
          
         {product.features && (
