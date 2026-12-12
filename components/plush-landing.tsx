@@ -44,6 +44,7 @@ interface PlushLandingPageProps {
   related: RelatedPlush[]
   categoryLabel?: string
   routePrefix?: string
+  mercadoLibreUrl?: string
 }
 
 export default function PlushLandingPage({
@@ -51,6 +52,7 @@ export default function PlushLandingPage({
   related,
   categoryLabel = "Peluches",
   routePrefix = "peluche",
+  mercadoLibreUrl,
 }: PlushLandingPageProps) {
   const occasions = plush.occasions ?? []
   const { isColombia } = useGeolocation()
@@ -526,8 +528,24 @@ export default function PlushLandingPage({
         </div>
       </section>
 
+      {mercadoLibreUrl ? (
+        <div className="container mx-auto px-4 pt-10">
+          <p className="text-center text-sm text-muted-foreground">
+            También lo puedes conseguir en{" "}
+            <a
+              href={mercadoLibreUrl}
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              className="font-medium underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+            >
+              Mercado Libre
+            </a>
+          </p>
+        </div>
+      ) : null}
+
       {/* Cierre */}
-      <section className="bg-[#e91e8c] py-14 text-white md:py-16">
+      <section className="bg-[#1a1618] py-14 text-white md:py-16">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold md:text-4xl">Pide el {plush.shortName} hoy</h2>
           <p className="mx-auto mt-3 max-w-2xl text-white/90">
@@ -539,7 +557,7 @@ export default function PlushLandingPage({
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-[#e91e8c] transition hover:bg-white/90"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3 font-semibold text-[#1a1618] transition hover:bg-white/90"
             >
               <MessageCircle className="size-5" />
               Pedir por WhatsApp
