@@ -353,7 +353,7 @@ const handleAddToCart = (product: Product) => {
                 const activeStock = selectedVariant?.stock ?? product.stock ?? 0
 
                 return (
-                   <Link key={product.id} href={`/${(product.category || category).toLowerCase()}/${productSlug}`} className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border block">
+                   <Link key={product.id} href={`/${(product.category || category).toLowerCase()}/${productSlug}`} className="group bg-card rounded-xl overflow-hidden border border-border transition-colors hover:border-primary block">
                      <div className="relative aspect-square overflow-hidden bg-gray-50">
                        <ProductImages product={product} variantType={variantTypes[product.id] || null} />
                        <div className="absolute top-3 left-3 flex flex-col gap-2">
