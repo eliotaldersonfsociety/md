@@ -1017,7 +1017,7 @@ onClick={() => {
       </section>
 
       {/* CTA Banner */}
-      <section className="bg-gradient-to-r from-primary to-pink-400 py-16">
+      <section className="bg-[#1a1618] py-16">
         <div className="container mx-auto px-4 text-center text-white">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             ¿Buscas un peluche personalizado?
@@ -1026,7 +1026,7 @@ onClick={() => {
             Creamos productos únicos para tu marca o evento especial. Desde 200 unidades con tu diseño exclusivo.
           </p>
           <Link href="/contacto">
-            <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold">
+            <Button size="lg" className="bg-white text-[#1a1618] hover:bg-white/90 font-semibold">
               Solicitar cotización
             </Button>
           </Link>
