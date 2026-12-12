@@ -91,14 +91,14 @@ export default function RubioPage() {
             </div>
           </div>
 
-          <div className="bg-gradient-to-r from-primary to-pink-400 rounded-2xl p-8 text-center text-white">
+          <div className="bg-[#1a1618] rounded-2xl p-8 text-center text-white">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">¿Pedir por WhatsApp desde Rubio?</h2>
             <p className="text-white/90 mb-6 max-w-2xl mx-auto">
               Contáctanos para cotizar peluches, cojines y regalos personalizados. Entregas locales y envíos nacionales.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="https://wa.me/584221782843" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold gap-2">
+                <Button size="lg" className="bg-white text-[#1a1618] hover:bg-white/90 font-semibold gap-2">
                   <MessageCircle className="h-5 w-5" />
                   WhatsApp Rubio
                 </Button>
