@@ -378,11 +378,20 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
         </section>
       )}
 
-      <section className="bg-gradient-to-r from-primary to-pink-400 py-16">
-        <div className="container mx-auto px-4 text-center text-white">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">¿Buscas un producto personalizado?</h2>
-          <p className="text-lg opacity-90 mb-8 max-w-2xl mx-auto">Creamos productos únicos para tu marca o evento especial.</p>
-          <Link href="/contacto"><Button size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold">Solicitar cotización</Button></Link>
+      <section className="bg-[#1a1618] py-14 text-white md:py-16">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div>
+              <h2 className="text-2xl font-bold text-balance md:text-3xl">¿Buscas un producto personalizado?</h2>
+              <p className="mt-2 text-white/70">Creamos productos únicos para tu marca o evento especial.</p>
+            </div>
+            <Link
+              href="/contacto"
+              className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#1a1618] transition-opacity hover:opacity-90"
+            >
+              Solicitar cotización
+            </Link>
+          </div>
         </div>
       </section>
 
