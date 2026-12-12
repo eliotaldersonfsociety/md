@@ -68,3 +68,22 @@ export function formatMoney(money: Money): string {
     maximumFractionDigits: 0,
   }).format(money.amount)
 }
+
+const WHATSAPP_NUMBER = "573112814787"
+
+/**
+ * Consulta por WhatsApp del tamano de 1 metro, solo para productos con precio
+ * confirmado por el dueño. No es una opcion de carrito ni promete stock.
+ */
+export function oneMeterInquiry(productName: string, isColombia: boolean): { label: string; href: string } | null {
+  const money = ownerPrice(productName, "1 metro", isColombia ? "COP" : "USD")
+  if (!money) return null
+  const label = money.currency === "USD" ? `USD ${money.amount}` : `${formatMoney(money)} COP`
+  const text = `Hola, quiero pedir el ${productName} de 1 metro. Precio: ${label}`
+  return { label, href: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}` }
+}
+
+/** Productos cuya publicación de Mercado Libre abre otro producto (ver lib/mercadolibre.ts). */
+export function hasWrongMercadoLibreListing(productName: string): boolean {
+  return normalize(productName) === "peluche mimi gata"
+}
