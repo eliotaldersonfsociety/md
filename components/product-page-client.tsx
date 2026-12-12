@@ -18,6 +18,7 @@ import { ChevronRight, ShoppingCart, MessageCircle, Check, Minus, Plus } from "l
 import { cn } from "@/lib/utils"
 
 interface ProductPageClientProps {
+  mercadoLibreUrl?: string
   product: {
     id: number
     name: string
@@ -64,7 +65,7 @@ interface ProductPageClientProps {
   productSlug: string
 }
 
-export default function ProductPageClient({ product, relatedProducts, productSlug }: ProductPageClientProps) {
+export default function ProductPageClient({ product, relatedProducts, productSlug, mercadoLibreUrl }: ProductPageClientProps) {
   const { addToCart } = useCart()
   const { isColombia } = useGeolocation()
   const [selectedVariant, setSelectedVariant] = useState<string>("")
@@ -178,11 +179,6 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                     {product.badge.toUpperCase()}
                   </span>
                 )}
-                {product.originalPrice && product.originalPrice > displayPrice && (
-                  <span className="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
-                    -{Math.round((1 - displayPrice / product.originalPrice) * 100)}%
-                  </span>
-                )}
               </div>
             </div>
 
@@ -195,9 +191,6 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
 
               <div className="flex items-baseline gap-3 mb-6">
                 <span className="text-3xl font-bold text-foreground">{formatPrice(displayPrice)}</span>
-                {product.originalPrice && product.originalPrice > displayPrice && (
-                  <span className="text-lg text-muted-foreground line-through">{formatPrice(product.originalPrice)}</span>
-                )}
               </div>
 
               <p className="text-muted-foreground mb-6">
@@ -298,7 +291,7 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
               <div className="flex flex-col sm:flex-row gap-3 mb-8">
                 <Button
                   size="lg"
-                  className={cn("flex-1 gap-2", added ? "bg-green-500 hover:bg-green-600" : "bg-primary hover:bg-primary/90")}
+                  className={cn("flex-1 gap-2", added ? "bg-green-500 hover:bg-green-600" : "bg-[#1a1618] hover:bg-[#1a1618]/90")}
                   onClick={handleAddToCart}
                   disabled={displayStock === 0}
                 >
@@ -314,16 +307,15 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                   <MessageCircle className="h-5 w-5" />
                   WhatsApp
                 </Button>
-                <Button
-                  size="lg"
-                  className="flex-1 gap-1 bg-[#FFE600] text-black hover:bg-[#FFE600]/90"
-                  onClick={() => {
-                    const url = product.mercadolibre_url || `https://www.mercadolibre.com.co/jm/search?as_word=${encodeURIComponent(product.name)}`
-                    window.open(url, '_blank')
-                  }}
-                >
-                  MercadoLibre
-                </Button>
+                {mercadoLibreUrl ? (
+                  <Button
+                    size="lg"
+                    className="flex-1 gap-1 bg-[#FFE600] text-black hover:bg-[#FFE600]/90"
+                    onClick={() => window.open(mercadoLibreUrl, '_blank', 'noopener,noreferrer')}
+                  >
+                    MercadoLibre
+                  </Button>
+                ) : null}
               </div>
 
               <div className="border-t pt-6 space-y-3">
