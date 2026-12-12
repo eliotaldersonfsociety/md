@@ -2,6 +2,7 @@ export interface PlushSize {
   label: string
   cm: number
   price: number
+  usd?: number
   originalPrice?: number
 }
 
@@ -16,6 +17,7 @@ export interface PlushLanding {
   productSlug: string
   name: string
   shortName: string
+  noun?: string
   badge?: string
   tagline: string
   exclusive: { headline: string; text: string; points: { title: string; text: string }[] }
@@ -28,7 +30,7 @@ export interface PlushLanding {
   includes: { title: string; text: string; icon: "gift" | "package" | "sparkles" | "heart" }[]
   materials: { title: string; text: string }[]
   lifestyle: PlushLifestyleImage[]
-  workshop: { src: string; alt: string }
+  workshop?: { src: string; alt: string }
   lifestyleNote: string
   forWhom: { title: string; text: string; href: string }[]
   care: string[]
@@ -70,16 +72,17 @@ export const plushLandings: PlushLanding[] = [
     intro: [
       "La Mimi es un personaje nuestro. No es un peluche licenciado ni una copia de una marca conocida: lo diseñamos y lo fabricamos nosotros, y no lo vas a encontrar en otras tiendas.",
       "Es una gatita de felpa verde limón, con ojos grandes, pestañas largas, moño lila en la oreja y hocico bordado. Viene vestida con camisa estampada, pantalón y zapaticos rosados, igual que en las fotos.",
-      "La hacemos en dos tamaños: 40 cm para llevar de regalo y 60 cm para abrazar. Es de las que más se piden para cumpleaños, para sorprender a la pareja y para regalar a una niña.",
+      "La hacemos en tres tamaños: 40 cm para llevar de regalo, 60 cm para abrazar y 1 metro para el regalo grande. Es de las que más se piden para cumpleaños, para sorprender a la pareja y para regalar a una niña.",
     ],
     sizes: [
-      { label: "40 cm", cm: 40, price: 60000, originalPrice: 72000 },
-      { label: "60 cm", cm: 60, price: 120000 },
+      { label: "40 cm", cm: 40, price: 60000, usd: 12 },
+      { label: "60 cm", cm: 60, price: 120000, usd: 18 },
+      { label: "1 metro", cm: 100, price: 85000, usd: 30 },
     ],
     sizeNote:
-      "El precio cambia con el tamaño. En Colombia se muestra en pesos; si entras desde Venezuela verás el valor en dólares.",
+      "Precios en dólares: 40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp.",
     sizeHelp:
-      "Si es para un niño pequeño, el de 40 cm es el que mejor se carga. Si es para abrazar en la cama o para una pareja, el de 60 cm se siente como un peluche de verdad.",
+      "El de 40 cm es el que mejor carga un niño. El de 60 cm es para abrazar en la cama. El de 1 metro es el regalo grande, el que se ve apenas se abre la puerta.",
     includes: [
       {
         title: "El peluche",
@@ -173,11 +176,11 @@ export const plushLandings: PlushLanding[] = [
       },
       {
         q: "¿Cuánto cuesta el Peluche Mimi Gata?",
-        a: "Depende del tamaño: 40 cm por $60.000 y 60 cm por $120.000 pesos colombianos. Si estás en Venezuela te lo cotizamos en dólares por WhatsApp.",
+        a: "40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp; el metro son 85.000 pesos.",
       },
       {
         q: "¿Qué tamaño elijo, 40 cm o 60 cm?",
-        a: "El de 40 cm es el más cómodo para un niño pequeño y para llevar de regalo. El de 60 cm es el que se abraza completo, ideal para la cama o para una pareja.",
+        a: "El de 40 cm es el más cómodo para un niño pequeño y para llevar de regalo. El de 60 cm se abraza completo. El de 1 metro es el regalo grande, para una ocasión que se recuerde.",
       },
       {
         q: "¿De qué está hecha la Mimi?",
@@ -239,16 +242,17 @@ export const plushLandings: PlushLanding[] = [
     intro: [
       "El Milo es un personaje nuestro. No es un peluche licenciado ni una copia de una marca conocida: lo diseñamos y lo fabricamos nosotros, y no lo vas a encontrar en otras tiendas.",
       "Es un gato de felpa lila, con ojos grandes y pestañas, camisa estampada con gatitos, pantalón rosado y zapatillas lilas con suela rosada. Es el mismo que aparece en la foto, con la ropa puesta.",
-      "Lo hacemos en 40 cm y en 60 cm. Por el color y por la ropa, es de los que más se piden para regalar a un niño y para acompañar una sorpresa de pareja.",
+      "Lo hacemos en 40 cm, en 60 cm y en 1 metro. Por el color y por la ropa, es de los que más se piden para regalar a un niño y para acompañar una sorpresa de pareja.",
     ],
     sizes: [
-      { label: "40 cm", cm: 40, price: 60000, originalPrice: 84000 },
-      { label: "60 cm", cm: 60, price: 120000 },
+      { label: "40 cm", cm: 40, price: 60000, usd: 12 },
+      { label: "60 cm", cm: 60, price: 120000, usd: 18 },
+      { label: "1 metro", cm: 100, price: 85000, usd: 30 },
     ],
     sizeNote:
-      "El precio cambia con el tamaño. En Colombia se muestra en pesos; si entras desde Venezuela verás el valor en dólares.",
+      "Precios en dólares: 40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp.",
     sizeHelp:
-      "El de 40 cm queda perfecto en las manos de un niño. El de 60 cm es el que se lleva abrazado y el que más se pide para regalar a la pareja.",
+      "El de 40 cm queda perfecto en las manos de un niño. El de 60 cm es el que se lleva abrazado. El de 1 metro es el que impresiona al abrir el regalo.",
     includes: [
       {
         title: "El peluche",
@@ -342,11 +346,11 @@ export const plushLandings: PlushLanding[] = [
       },
       {
         q: "¿Cuánto cuesta el Peluche Milo Gato?",
-        a: "Depende del tamaño: 40 cm por $60.000 y 60 cm por $120.000 pesos colombianos. Si estás en Venezuela te lo cotizamos en dólares por WhatsApp.",
+        a: "40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp; el metro son 85.000 pesos.",
       },
       {
         q: "¿Qué tamaño elijo, 40 cm o 60 cm?",
-        a: "El de 40 cm es el que un niño puede cargar solo. El de 60 cm es para abrazar completo, en la cama o en el sofá.",
+        a: "El de 40 cm es el que un niño puede cargar solo. El de 60 cm es para abrazar completo. El de 1 metro es el que se ve apenas se abre el regalo.",
       },
       {
         q: "¿De qué está hecho el Milo?",
@@ -408,16 +412,17 @@ export const plushLandings: PlushLanding[] = [
     intro: [
       "El Bubu es un personaje nuestro. No es un peluche licenciado ni una copia de una marca conocida: lo diseñamos y lo fabricamos nosotros, y no lo vas a encontrar en otras tiendas.",
       "Es un personaje de felpa con ojos grandes, pelo rubio con mechones, hocico en tela suave, camisa morada de lunares, pantalón amarillo y zapatos morados y amarillos. Es el que más se sale de lo común, y por eso gusta tanto.",
-      "Está en 40 cm y en 60 cm. Funciona para un niño, para una pareja que quiere algo distinto y para el que ya tiene osos y conejos en casa.",
+      "Está en 40 cm, en 60 cm y en 1 metro. Funciona para un niño, para una pareja que quiere algo distinto y para el que ya tiene osos y conejos en casa.",
     ],
     sizes: [
-      { label: "40 cm", cm: 40, price: 60000, originalPrice: 85000 },
-      { label: "60 cm", cm: 60, price: 120000 },
+      { label: "40 cm", cm: 40, price: 60000, usd: 12 },
+      { label: "60 cm", cm: 60, price: 120000, usd: 18 },
+      { label: "1 metro", cm: 100, price: 85000, usd: 30 },
     ],
     sizeNote:
-      "El precio cambia con el tamaño. En Colombia se muestra en pesos; si entras desde Venezuela verás el valor en dólares.",
+      "Precios en dólares: 40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp.",
     sizeHelp:
-      "Para un niño de 4 a 8 años, el de 40 cm es el que puede cargar. El de 60 cm es para dejarlo sentado en la cama o en el sofá.",
+      "Para un niño de 4 a 8 años, el de 40 cm es el que puede cargar. El de 60 cm es para dejarlo sentado en la cama. El de 1 metro ocupa una silla completa.",
     includes: [
       {
         title: "El peluche",
@@ -511,11 +516,11 @@ export const plushLandings: PlushLanding[] = [
       },
       {
         q: "¿Cuánto cuesta el Peluche Bubu Mono?",
-        a: "Depende del tamaño: 40 cm por $60.000 y 60 cm por $120.000 pesos colombianos. Si estás en Venezuela te lo cotizamos en dólares por WhatsApp.",
+        a: "40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp; el metro son 85.000 pesos.",
       },
       {
         q: "¿Qué tamaño elijo, 40 cm o 60 cm?",
-        a: "El de 40 cm es el que un niño de 4 a 8 años puede cargar. El de 60 cm es para dejarlo sentado en la cama o en el sofá.",
+        a: "El de 40 cm es el que un niño de 4 a 8 años puede cargar. El de 60 cm es para dejarlo sentado en la cama. El de 1 metro ocupa una silla completa.",
       },
       {
         q: "¿De qué está hecho el Bubu?",
