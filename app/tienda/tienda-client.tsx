@@ -598,7 +598,7 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                                 ? 'bg-green-500 hover:bg-green-600'
                                 : purchaseMode === "wholesale"
                                   ? 'bg-green-600 hover:bg-green-700'
-                                  : 'bg-primary hover:bg-primary/90'
+                                  : 'bg-[#1a1618] hover:bg-[#1a1618]/90'
                             )}
                             size="icon"
                             onClick={() => handleAddToCart(product)}
