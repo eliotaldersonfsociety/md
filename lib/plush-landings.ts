@@ -28,6 +28,7 @@ export interface PlushLanding {
   includes: { title: string; text: string; icon: "gift" | "package" | "sparkles" | "heart" }[]
   materials: { title: string; text: string }[]
   lifestyle: PlushLifestyleImage[]
+  workshop: { src: string; alt: string }
   lifestyleNote: string
   forWhom: { title: string; text: string; href: string }[]
   care: string[]
@@ -123,6 +124,7 @@ export const plushLandings: PlushLanding[] = [
         text: "Se puede lavar a máquina; las telas son hipoalergénicas y no se destiñen.",
       },
     ],
+    workshop: { src: "/images/peluches/landing/mimi-gata-taller.webp", alt: "Taller de confección con peluches Mimi Gata" },
     lifestyle: [
       {
         src: "/images/peluches/landing/mimi-gata-ella.webp",
@@ -291,6 +293,7 @@ export const plushLandings: PlushLanding[] = [
         text: "Se puede lavar a máquina; la tela es hipoalergénica y no se destiñe.",
       },
     ],
+    workshop: { src: "/images/peluches/landing/milo-gato-taller.webp", alt: "Taller de confección con peluches Milo Gato" },
     lifestyle: [
       {
         src: "/images/peluches/landing/milo-gato-ella.webp",
@@ -459,6 +462,7 @@ export const plushLandings: PlushLanding[] = [
         text: "Se puede lavar a máquina; las telas son hipoalergénicas y no se destiñen.",
       },
     ],
+    workshop: { src: "/images/peluches/landing/bubu-mono-taller.webp", alt: "Taller de confección con peluches Bubu Mono" },
     lifestyle: [
       {
         src: "/images/peluches/landing/bubu-mono-ella.webp",
