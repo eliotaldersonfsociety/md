@@ -77,14 +77,13 @@ export function ContactSection() {
           <div className="space-y-6 md:space-y-8">
             {/* CAMBIO: space-y-6 en móvil */}
             <div>
-              <span className="inline-block px-3 py-1 md:px-4 md:py-1.5 rounded-full bg-primary/10 text-primary text-xs md:text-sm font-medium mb-3 md:mb-4">
-                {/* CAMBIO: text-xs y padding reducido en móvil */}
+              <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
                 Contacto
-              </span>
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3 md:mb-4 text-balance">
-                Contáctanos y Cotiza tu Pedido
+              </p>
+              <h2 className="text-2xl font-bold text-foreground text-balance md:text-3xl">
+                Contáctanos y cotiza tu pedido
               </h2>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
+              <p className="mt-3 text-muted-foreground">
                 {/* CAMBIO: text-sm en móvil */}
                 Estamos aquí para ayudarte. Contáctanos y te responderemos lo antes posible.
                 Ya sea para pedidos, cotizaciones o cualquier consulta.
