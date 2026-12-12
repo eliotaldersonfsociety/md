@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils"
 import { useCart } from "@/context/cart-context"
 import { allProducts } from "@/lib/products-data"
 import { Product as ProductType, ProductVariant } from "@/components/category-page"
-import { RatingSection } from "@/components/rating-section"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { useGeolocation, formatPriceCurrency } from "@/lib/geolocation"
@@ -23,7 +22,6 @@ const sortOptions = [
   { value: "newest", label: "Más nuevos" },
   { value: "price-asc", label: "Precio: menor a mayor" },
   { value: "price-desc", label: "Precio: mayor a menor" },
-  { value: "rating", label: "Mejor valorados" },
 ]
 
 const FEATURES_FALLBACK = ["Suavidad", "Relleno antialérgico", "Durabilidad", "Fácil lavado"]
@@ -133,8 +131,6 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
       badge: p.badge,
       badgeColor: p.badge_color,
       variants: variants.length > 0 ? variants : undefined,
-      rating: p.rating,
-      reviews: p.reviews ?? p.rating_count ?? 0,
       category: p.category,
       adultVariants: adultVariants.length > 0 ? adultVariants : undefined,
       childVariants: childVariants.length > 0 ? childVariants : undefined,
@@ -206,8 +202,6 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
       case "price-desc":
         filtered.sort((a, b) => b.price - a.price)
         break
-      case "rating":
-        filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0))
         break
     }
 
@@ -638,7 +632,6 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
 
                       {/* Rating */}
                       <div className="mt-2">
-                        <RatingSection productId={product.id} />
                       </div>
 
                       {/* Features */}
