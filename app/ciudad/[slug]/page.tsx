@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import CityClient from "./city-client"
 import { getCityBySlug } from "@/lib/cities-data"
 import { getCityContent } from "@/lib/cities-content"
+import { extraCityContent } from "@/lib/cities-content-extra"
 import { JsonLd, breadcrumbSchema, storeSchema } from "@/components/json-ld"
 
 const SITE = "https://www.fabricadepeluchesmundodisney.com"
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     }
   }
 
-  const content = getCityContent(slug)
+  const content = getCityContent(slug) ?? extraCityContent[slug]
   const countryText = city.country === "colombia" ? "Colombia" : city.country === "estados-unidos" ? "Estados Unidos" : "Venezuela"
   const departmentText = city.department || city.state || ""
 
@@ -111,7 +112,7 @@ export default async function CityPage({ params }: CityPageProps) {
     )
   }
 
-  const content = getCityContent(slug)
+  const content = getCityContent(slug) ?? extraCityContent[slug]
 
   const cityStore = {
     ...storeSchema,
