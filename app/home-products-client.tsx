@@ -619,6 +619,8 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                           <div className="mt-1">
                           </div>
 
+                          {purchaseMode === "wholesale" && (
+                          <>
                           {product.adultVariants && product.childVariants && (
                             <div className="mt-1.5">
                               <div className="flex gap-1">
@@ -667,6 +669,9 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                             </div>
                           )}
 
+                          </>
+                          )}
+
                           <div className="flex items-center justify-between gap-1 mt-2 flex-wrap">
                             <div className="flex items-center gap-2">
                               <span className={cn(
@@ -684,21 +689,6 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                             )}
                           </div>
 
-                          {purchaseMode !== "wholesale" && (() => {
-                            const meter = oneMeterInquiry(product.name, isColombia)
-                            if (!meter) return null
-                            return (
-                              <a
-                                href={meter.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                                className="mt-1 flex min-h-9 items-center text-[11px] leading-tight text-muted-foreground underline-offset-2 hover:underline"
-                              >
-                                <span><span className="font-medium text-foreground">1 m: {meter.label}</span><span className="hidden sm:inline"> · </span><span className="block sm:inline">Cotizar por WhatsApp</span></span>
-                              </a>
-                            )
-                          })()}
 
                           {purchaseMode === "wholesale" && (
                             <div className="flex items-center justify-center gap-1.5 mt-2">
@@ -725,6 +715,8 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                             </div>
                           )}
 
+                          {purchaseMode === "wholesale" ? (
+                          <>
                           <div className="mt-2 flex items-center gap-2">
                             <Button
                               aria-label={addedProducts[product.id] ? 'Producto agregado' : 'Agregar al carrito'}
@@ -762,6 +754,16 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                             >
                               Ver en Mercado Libre
                             </button>
+                          )}
+                          </>
+                          ) : (
+                            <Link
+                              href={productHref}
+                              onClick={(e) => e.stopPropagation()}
+                              className="mt-2 flex h-11 w-full items-center justify-center rounded-md bg-[#1a1618] text-sm font-medium text-white transition-colors hover:bg-[#1a1618]/90"
+                            >
+                              Ver
+                            </Link>
                           )}
                         </div>
                       </div>
