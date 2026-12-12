@@ -33,7 +33,7 @@ export default function DiaDeLaMadreClient() {
       <Header />
 
       <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/90 to-primary/80" />
+        <div className="absolute inset-0 bg-[#1a1618]" />
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-10 left-10 text-6xl">💝</div>
           <div className="absolute top-20 right-20 text-4xl">🌹</div>
@@ -45,13 +45,13 @@ export default function DiaDeLaMadreClient() {
             ✨ Segundo Domingo de Mayo
           </span>
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-balance leading-tight">
-            Regalos para el <span className="text-pink-300">Día de la Madre</span>
+            Regalos para el <span className="text-white/70">Día de la Madre</span>
           </h1>
           <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
             Sorprende a mamá con peluches personalizados, cojines únicos y detalles llenos de amor. Envíos a Colombia y Venezuela.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="rounded-full px-8 bg-white text-primary hover:bg-white/90 font-semibold">
+            <Button asChild size="lg" className="rounded-full px-8 bg-white text-[#1a1618] hover:bg-white/90 font-semibold">
               <Link href="#productos">Ver Regalos <ArrowRight className="ml-2 h-5 w-5" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="rounded-full px-8 border-white/30 text-white hover:bg-white/10 font-semibold">
@@ -78,7 +78,7 @@ export default function DiaDeLaMadreClient() {
                     <Image src={product.image} alt={product.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform">
-                      <Button className="w-full bg-white text-primary hover:bg-white/90" size="sm" onClick={(e) => { e.preventDefault(); openWhatsApp(product.name) }}>
+                      <Button className="w-full bg-white text-[#1a1618] hover:bg-white/90" size="sm" onClick={(e) => { e.preventDefault(); openWhatsApp(product.name) }}>
                         <MessageCircle className="h-4 w-4 mr-2" /> Consultar
                       </Button>
                     </div>
@@ -143,12 +143,12 @@ export default function DiaDeLaMadreClient() {
         </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-br from-primary to-primary/80">
+      <section className="py-20 bg-[#1a1618]">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">¿Listo para sorprender a mamá?</h2>
           <p className="text-white/90 text-lg mb-8 max-w-2xl mx-auto">Contáctanos ahora y te ayudamos a crear el regalo perfecto para el Día de la Madre.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="rounded-full px-8 bg-white text-primary hover:bg-white/90 font-semibold">
+            <Button asChild size="lg" className="rounded-full px-8 bg-white text-[#1a1618] hover:bg-white/90 font-semibold">
               <Link href="/contacto">Solicitar Cotización <ArrowRight className="ml-2 h-5 w-5" /></Link>
             </Button>
             <Button size="lg" variant="outline" className="rounded-full px-8 border-white/30 text-white hover:bg-white/10 font-semibold" onClick={() => openWhatsApp("Cotización Día de la Madre")}>
