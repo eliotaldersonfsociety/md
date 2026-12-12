@@ -693,7 +693,7 @@ onClick={() => {
                 return (
                   <div
                     key={product.id}
-                    className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border"
+                    className="group bg-card rounded-xl overflow-hidden border border-border transition-colors hover:border-primary"
                   >
                     {/* Image Container */}
                     <div className="relative aspect-square overflow-hidden bg-gray-50">
