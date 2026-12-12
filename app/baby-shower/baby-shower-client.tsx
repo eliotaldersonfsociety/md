@@ -72,7 +72,7 @@ export default function BabyShowerClient() {
               const productSlug = buildProductSlug(product.name)
               const productHref = `/${(product.category || "peluches").toLowerCase()}/${productSlug}`
               return (
-                <div key={product.id} className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border">
+                <div key={product.id} className="group bg-card rounded-xl overflow-hidden border border-border transition-colors hover:border-primary">
                   <Link href={productHref} className="block relative aspect-[3/4] overflow-hidden bg-gray-50">
                     <Image src={product.image} alt={product.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
