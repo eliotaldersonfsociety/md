@@ -9,6 +9,7 @@ import { CojinesCervicalesSection } from "@/components/cojines-cervicales-sectio
 import { CorporateSection } from "@/components/corporate-section"
 import { WholesaleSection } from "@/components/wholesale-section"
 import { ShippingSection } from "@/components/shipping-section"
+import { BlogTeaser } from "@/components/blog-teaser"
 import { FaqSection } from "@/components/faq-section"
 import { ContactSection } from "@/components/contact-section"
 
@@ -32,6 +33,7 @@ export default async function HomePage() {
       <CorporateSection />
       <WholesaleSection />
       <ShippingSection />
+      <BlogTeaser />
       <FaqSection />
       <ContactSection />
       <Footer />
