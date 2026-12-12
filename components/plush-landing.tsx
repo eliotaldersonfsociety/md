@@ -7,6 +7,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { useGeolocation, formatPriceCurrency } from "@/lib/geolocation"
 import type { PlushLanding } from "@/lib/plush-landings"
+import type { Occasion } from "@/lib/line-landings"
 import { cn } from "@/lib/utils"
 import {
   ChevronRight,
@@ -39,18 +40,29 @@ interface RelatedPlush {
 }
 
 interface PlushLandingPageProps {
-  plush: PlushLanding
+  plush: PlushLanding & { occasions?: Occasion[] }
   related: RelatedPlush[]
+  categoryLabel?: string
+  routePrefix?: string
 }
 
-export default function PlushLandingPage({ plush, related }: PlushLandingPageProps) {
+export default function PlushLandingPage({
+  plush,
+  related,
+  categoryLabel = "Peluches",
+  routePrefix = "peluche",
+}: PlushLandingPageProps) {
+  const occasions = plush.occasions ?? []
   const { isColombia } = useGeolocation()
   const [activeSize, setActiveSize] = useState(0)
   const [activeImage, setActiveImage] = useState(0)
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   const price = (value: number) => formatPriceCurrency(value, isColombia)
+  const usd = (value: number) =>
+    new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value)
   const size = plush.sizes[activeSize]
+  const sizePrice = (option: { price: number; usd?: number }) => (option.usd ? usd(option.usd) : price(option.price))
 
   const gallery = [
     { src: plush.heroImage, alt: plush.heroImageAlt },
@@ -78,8 +90,8 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
               Inicio
             </Link>
             <ChevronRight className="size-3.5" />
-            <Link href="/peluches" className="hover:text-primary">
-              Peluches
+            <Link href={`/${categoryLabel.toLowerCase()}`} className="hover:text-primary">
+              {categoryLabel}
             </Link>
             <ChevronRight className="size-3.5" />
             <span className="text-foreground">{plush.shortName}</span>
@@ -125,7 +137,7 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
 
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
-                Personaje exclusivo · diseño propio
+                Diseño propio · no licenciado
               </p>
               <h1 className="mt-3 text-3xl font-bold leading-tight text-foreground md:text-4xl">{plush.name}</h1>
               <p className="mt-2 text-lg text-muted-foreground">{plush.tagline}</p>
@@ -136,11 +148,14 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
               )}
 
               <div className="mt-6 flex flex-wrap items-end gap-3">
-                <span className="text-3xl font-bold text-primary">{price(size.price)}</span>
-                {size.originalPrice ? (
+                <span className="text-3xl font-bold text-primary">{sizePrice(size)}</span>
+                {!size.usd && size.originalPrice ? (
                   <span className="pb-1 text-lg text-muted-foreground line-through">{price(size.originalPrice)}</span>
                 ) : null}
-                <span className="pb-1 text-sm text-muted-foreground">Tamaño {size.label}</span>
+                <span className="pb-1 text-sm text-muted-foreground">
+                  Tamaño {size.label}
+                  {size.usd ? " · precio en dólares" : ""}
+                </span>
               </div>
 
               <div className="mt-6">
@@ -159,7 +174,7 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
                       )}
                     >
                       <span className="block text-sm font-semibold text-foreground">{option.label}</span>
-                      <span className="mt-1 block text-sm text-muted-foreground">{price(option.price)}</span>
+                      <span className="mt-1 block text-sm text-muted-foreground">{sizePrice(option)}</span>
                     </button>
                   ))}
                 </div>
@@ -199,11 +214,11 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="size-4 text-primary" />
-                  Felpa hipoalergénica, lavable
+                  Tela hipoalergénica, lavable
                 </li>
                 <li className="flex items-center gap-2">
                   <Check className="size-4 text-primary" />
-                  Presentación de regalo con globo
+                  Se puede personalizar con mensaje
                 </li>
               </ul>
             </div>
@@ -214,7 +229,12 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
       {/* Diseño propio: el argumento principal */}
       <section id="diseno-propio" className="py-12 md:py-16">
         <div className="container mx-auto px-4">
-          <div className="grid gap-8 rounded-3xl border border-border bg-card p-6 md:p-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+          <div
+            className={cn(
+              "grid gap-8 rounded-3xl border border-border bg-card p-6 md:p-10 lg:items-center",
+              plush.workshop ? "lg:grid-cols-[1.15fr_0.85fr]" : "lg:grid-cols-1",
+            )}
+          >
             <div>
               <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
                 Diseño propio
@@ -230,18 +250,58 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
                 ))}
               </div>
             </div>
-            <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-muted">
-              <Image
-                src={plush.workshop.src}
-                alt={plush.workshop.alt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover"
-              />
-            </div>
+            {plush.workshop && (
+              <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-muted">
+                <Image
+                  src={plush.workshop.src}
+                  alt={plush.workshop.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  className="object-cover"
+                />
+              </div>
+            )}
           </div>
         </div>
       </section>
+
+      {/* Ocasión */}
+      {occasions.length > 0 && (
+        <section id="ocasiones" className="pb-12 md:pb-16">
+          <div className="container mx-auto px-4">
+            <div className="mb-8 text-center">
+              <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
+                El momento
+              </span>
+              <h2 className="mt-4 text-2xl font-bold text-foreground md:text-3xl">Para qué ocasión se compra</h2>
+              <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
+                El mismo {plush.noun ?? "producto"}, en el momento en que se entrega.
+              </p>
+            </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              {occasions.map((occasion) => (
+                <figure key={occasion.title} className="overflow-hidden rounded-2xl border border-border bg-card">
+                  {occasion.src && (
+                    <div className="relative aspect-[4/5] w-full bg-white">
+                      <Image
+                        src={occasion.src}
+                        alt={occasion.alt ?? occasion.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
+                  <figcaption className="p-5">
+                    <h3 className="text-base font-semibold text-foreground">{occasion.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{occasion.text}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Descripción */}
       <section className="py-12 md:py-16">
@@ -296,7 +356,7 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
               </span>
               <h2 className="mt-4 text-3xl font-bold text-foreground md:text-4xl">Materiales y detalles</h2>
               <p className="mt-3 text-muted-foreground">
-                Lo que ves en la foto es lo que recibes: la misma felpa, el mismo relleno y la misma ropa del peluche.
+                Lo que ves en la foto es lo que recibes: la misma tela, el mismo relleno y el mismo diseño.
               </p>
               <div className="mt-6 rounded-2xl border border-border bg-secondary/40 p-5">
                 <p className="flex items-center gap-2 text-sm font-medium text-foreground">
@@ -378,8 +438,8 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
                   <span className="text-sm">Alto {option.cm} cm</span>
                 </div>
                 <p className="mt-3 text-2xl font-bold text-foreground">{option.label}</p>
-                <p className="mt-1 text-lg font-semibold text-primary">{price(option.price)}</p>
-                {option.originalPrice ? (
+                <p className="mt-1 text-lg font-semibold text-primary">{sizePrice(option)}</p>
+                {!option.usd && option.originalPrice ? (
                   <p className="text-sm text-muted-foreground line-through">{price(option.originalPrice)}</p>
                 ) : null}
               </div>
@@ -506,7 +566,7 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
               {related.map((item) => (
                 <Link
                   key={item.slug}
-                  href={`/peluche/${item.slug}`}
+                  href={`/${routePrefix}/${item.slug}`}
                   className="group overflow-hidden rounded-2xl border border-border bg-card transition hover:border-primary hover:shadow-md"
                 >
                   <div className="relative aspect-[4/5] w-full bg-white">
