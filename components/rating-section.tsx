@@ -8,22 +8,6 @@ import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Textarea } from "@/components/ui/textarea"
 
-const LATIN_NAMES = [
-  "Ana García", "Luis Martínez", "María López", "Carlos Rodríguez", "Sofía Hernández",
-  "Miguel Sánchez", "Elena Fernández", "José Torres", "Laura Jiménez", "David Ramírez",
-  "Isabel Morales", "Antonio Ortiz", "Patricia Ruiz", "Jorge Castro", "Marta Vásquez",
-  "Francisco Ríos", "Carmen Silva", "Juan Vargas", "Rosa Méndez", "Diego Aguirre",
-  "Lucía Romero", "Roberto Navarro", "Silvia Delgado", "Fernando Herrera", "Claudia Campos"
-]
-
-const getRandomUserAvatar = (id: number) => {
-  const gender = id % 2 === 0 ? "women" : "men"
-  const imageId = ((id * 17 + Math.floor(id / 100)) % 90) + 1
-  return `https://randomuser.me/api/portraits/${gender}/${imageId}.jpg`
-}
-
-const getNameFromId = (id: number) => LATIN_NAMES[id % LATIN_NAMES.length]
-
 interface RatingSectionProps {
   productId: number
   showWriteReview?: boolean
@@ -65,9 +49,10 @@ export function RatingSection({ productId, showWriteReview = true, initialRating
   const handleRatingSubmit = () => {
     if (selectedRating === 0) return
 
-    const currentUsername = username || getNameFromId(productId)
-    const currentComment = comment || "Excelente producto"
-    const currentAvatar = getRandomUserAvatar(productId)
+    const currentUsername = username.trim()
+    const currentComment = comment.trim()
+    const currentAvatar = ""
+    if (!currentUsername || !currentComment) return
 
     startTransition(async () => {
       const result = await rateProduct(productId, selectedRating, currentComment, currentUsername, currentAvatar)
