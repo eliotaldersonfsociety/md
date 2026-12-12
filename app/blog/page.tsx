@@ -14,7 +14,10 @@ export const metadata: Metadata = {
 }
 
 export default function BlogPage() {
-  const posts = getAllPosts()
+  // Más recientes primero.
+  const posts = [...getAllPosts()].sort(
+    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
+  )
 
   return (
     <main className="min-h-screen bg-background">
