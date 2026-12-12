@@ -28,7 +28,7 @@ export function HeroSection() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="#productos"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1a1618] px-7 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
               >
                 Ver productos
                 <ArrowRight className="h-4 w-4" />
