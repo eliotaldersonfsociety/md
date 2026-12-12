@@ -27,6 +27,7 @@ const footerLinks = {
     { name: "Ventas al Mayor", href: "/ventas-al-mayor" },
     { name: "Regalos y Arreglos", href: "/regalos-y-arreglos" },
     { name: "Corporativo", href: "/empresas" },
+    { name: "Blog", href: "/blog" },
     { name: "Contacto", href: "/contacto" },
   ],
   soporte: [
@@ -60,7 +61,7 @@ export function Footer() {
                   className="object-cover"
                 />
               </div>
-              <span className="text-l font-bold">Fábrica de Peluches</span>
+              <span className="text-l font-bold">Fábrica de Peluches Mundo Disney</span>
             </Link>
             <p className="text-card/60 text-sm mb-4 leading-relaxed">
               Fábrica de peluches de alta calidad. Creamos sonrisas y momentos especiales desde hace más de 15 años.
@@ -165,7 +166,7 @@ export function Footer() {
         <div className="border-t border-card/10 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <p className="text-card/40 text-sm">
-              © 2026 Fábrica de Peluches. Todos los derechos reservados.
+              © 2026 Fábrica de Peluches Mundo Disney. Todos los derechos reservados.
             </p>
             <div className="flex gap-6">
               <Link href="/politicas" className="text-card/40 hover:text-card text-sm transition-colors">
