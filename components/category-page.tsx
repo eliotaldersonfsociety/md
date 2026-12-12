@@ -449,7 +449,7 @@ const handleAddToCart = (product: Product) => {
                        <div className="flex items-center gap-2 mb-3 flex-wrap">
                          <div className="flex items-center gap-2">
                            <span className="text-xl font-bold text-primary">{formatPrice(currentPrice)}</span>
-                           <span className="text-sm text-muted-foreground line-through">{formatPrice(Math.round(currentPrice * 1.4))}</span>
+                           
                          </div>
                        </div>
                       
