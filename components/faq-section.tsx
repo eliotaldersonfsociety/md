@@ -36,19 +36,19 @@ export function FaqSection() {
   return (
     <section id="faq" className="py-16 md:py-20 bg-background">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+        <div className="mb-10 max-w-2xl">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             Soporte
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Preguntas Frecuentes
+          </p>
+          <h2 className="text-2xl font-bold text-foreground md:text-3xl">
+            Preguntas frecuentes
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-3 text-muted-foreground">
             Resolvemos las dudas más comunes sobre nuestros productos y servicios.
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-3">
+        <div className="max-w-3xl space-y-3">
           {faqs.map((faq, index) => (
             <div
               key={index}
