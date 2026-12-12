@@ -196,7 +196,7 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
               </div>
 
               <div className="flex items-baseline gap-3 mb-6">
-                <span className="text-3xl font-bold text-primary">{formatPrice(displayPrice)}</span>
+                <span className="text-3xl font-bold text-foreground">{formatPrice(displayPrice)}</span>
                 {product.originalPrice && product.originalPrice > displayPrice && (
                   <span className="text-lg text-muted-foreground line-through">{formatPrice(product.originalPrice)}</span>
                 )}
@@ -369,7 +369,7 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                     <h3 className="font-semibold text-sm mt-1 group-hover:text-primary transition-colors line-clamp-2">
                       {related.name}
                     </h3>
-                    <p className="text-sm font-bold text-primary mt-2">{formatPrice(related.price)}</p>
+                    <p className="text-sm font-bold text-foreground mt-2">{formatPrice(related.price)}</p>
                   </div>
                 </Link>
               ))}
