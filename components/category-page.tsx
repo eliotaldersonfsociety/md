@@ -361,7 +361,7 @@ const handleAddToCart = (product: Product) => {
                          {product.originalPrice && <span className="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">-{Math.round((1 - product.price / product.originalPrice) * 100)}%</span>}
                        </div>
                         <div className="absolute top-3 left-3">
-                            <Button aria-label={addedProducts[product.id] ? 'Producto agregado' : 'Agregar al carrito'} className={`shrink-0 h-8 w-8 md:h-8 md:w-auto md:px-3 md:text-xs transition-all ${addedProducts[product.id] ? 'bg-green-500 hover:bg-green-600' : 'bg-white hover:bg-white/90 text-primary'}`} size="icon" onClick={(e) => { e.stopPropagation(); handleAddToCart(product); }}>
+                            <Button aria-label={addedProducts[product.id] ? 'Producto agregado' : 'Agregar al carrito'} className={`shrink-0 h-8 w-8 md:h-8 md:w-auto md:px-3 md:text-xs transition-all ${addedProducts[product.id] ? 'bg-green-500 hover:bg-green-600' : 'bg-white hover:bg-white/90 text-[#1a1618]'}`} size="icon" onClick={(e) => { e.stopPropagation(); handleAddToCart(product); }}>
                               {addedProducts[product.id] ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
                               <span className="hidden md:inline ml-1 text-xs">Agregar</span>
                              </Button>
