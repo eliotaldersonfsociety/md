@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import PlushLandingPage from "@/components/plush-landing"
 import { JsonLd, breadcrumbSchema, faqSchema, productSchema } from "@/components/json-ld"
 import { getLineLanding, getLineLandings, type LineLanding } from "@/lib/line-landings"
+import { getMercadoLibreUrl } from "@/lib/mercadolibre"
 
 const SITE = "https://www.fabricadepeluchesmundodisney.com"
 
@@ -113,6 +114,7 @@ export function renderLineLanding(category: "cojines" | "cervicales", item: Line
         related={related}
         categoryLabel={CATEGORY_LABEL[category]}
         routePrefix={route}
+        mercadoLibreUrl={getMercadoLibreUrl(item.name)}
       />
     </>
   )
