@@ -14,6 +14,7 @@ import { WhatsAppModal } from "@/components/whatsapp-modal"
 import { ProductExtra } from "@/components/product-extra"
 import { JsonLd, productSchema, breadcrumbSchema } from "@/components/json-ld"
 import { buildProductSlug } from "@/lib/slugify"
+import { oneMeterInquiry } from "@/lib/pricing"
 import { ChevronRight, ShoppingCart, MessageCircle, Check, Minus, Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -261,6 +262,22 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                   )}
                 </div>
               )}
+
+              {(() => {
+                const meter = oneMeterInquiry(product.name, isColombia)
+                if (!meter) return null
+                return (
+                  <a
+                    href={meter.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mb-6 block max-w-xs rounded-lg border border-border px-4 py-3 text-sm hover:bg-muted/50"
+                  >
+                    <span className="font-medium">1 metro: {meter.label}</span>
+                    <span className="block text-muted-foreground">Cotizar por WhatsApp</span>
+                  </a>
+                )
+              })()}
 
               <div className="flex items-center gap-4 mb-6">
                 <div className="flex items-center border border-border rounded-lg">
