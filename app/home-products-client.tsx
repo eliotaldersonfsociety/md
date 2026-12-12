@@ -366,17 +366,17 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
             </div>
           ) : (
             <>
-              <div className="text-center mb-8">
-                <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-3">
-                  Nuestra Tienda
-                </span>
-                <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground mb-3">
-                  Peluches Personalizados para Cada Ocasión
-                </h2>
-                <p className="text-muted-foreground max-w-2xl mx-auto text-sm md:text-base">
-                  Explora nuestra colección completa de peluches, cojines, cervicales, llaveros y más.
+              <div className="mb-8 max-w-2xl">
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                  Los más pedidos
                 </p>
-                <div className="mt-4 flex flex-col items-center gap-2">
+                <h2 className="text-2xl font-bold text-foreground md:text-3xl">
+                  Peluches que se van rápido
+                </h2>
+                <p className="mt-3 text-muted-foreground">
+                  Explora la colección completa de peluches, cojines, cervicales, llaveros y más.
+                </p>
+                <div className="mt-5 flex flex-col gap-2">
                   <p className="text-sm font-medium text-foreground">
                     ¿Quieres descargar todo el catálogo en PDF al por mayor?
                   </p>
