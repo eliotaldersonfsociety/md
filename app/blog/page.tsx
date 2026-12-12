@@ -25,14 +25,14 @@ export default function BlogPage() {
 
       <section className="py-16">
         <div className="container mx-auto px-4 max-w-6xl">
-          <div className="text-center mb-12">
-            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-3">
+          <div className="mb-10 max-w-2xl">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
               Blog
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+            </p>
+            <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               Ideas, guías y consejos para regalar
             </h1>
-            <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
+            <p className="mt-3 text-muted-foreground">
               Descubre artículos sobre peluches, regalos personalizados, cumpleaños y cómo elegir el detalle perfecto.
             </p>
           </div>
