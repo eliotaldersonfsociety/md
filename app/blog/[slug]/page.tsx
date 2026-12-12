@@ -138,14 +138,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           )}
 
-          <div className="bg-gradient-to-r from-primary to-pink-400 rounded-2xl p-8 text-center text-white">
+          <div className="bg-[#1a1618] rounded-2xl p-8 text-center text-white">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">¿Te gustó este artículo?</h2>
             <p className="text-white/90 mb-6 max-w-2xl mx-auto">
               Descubre nuestros productos y encuentra el regalo perfecto para esa persona especial.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/peluches">
-                <Button size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold">
+                <Button size="lg" className="bg-white text-[#1a1618] hover:bg-white/90 font-semibold">
                   Ver Peluches
                 </Button>
               </Link>
