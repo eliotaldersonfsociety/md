@@ -7,7 +7,6 @@ import Link from "next/link"
 import { Search, Heart, ShoppingCart, Check, X, MessageCircle, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { RatingSection } from "@/components/rating-section"
 import { useCart } from "@/context/cart-context"
 import { allProducts } from "@/lib/products-data"
 import { cn } from "@/lib/utils"
@@ -662,7 +661,6 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                           </h3>
 
                           <div className="mt-1">
-                            <RatingSection productId={product.id} />
                           </div>
 
                           {product.adultVariants && product.childVariants && (
