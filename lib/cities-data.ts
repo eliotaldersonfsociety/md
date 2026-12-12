@@ -1,7 +1,7 @@
 export interface City {
   name: string
   slug: string
-  country: 'colombia' | 'venezuela'
+  country: 'colombia' | 'venezuela' | 'estados-unidos'
   department?: string
   state?: string
 }
@@ -39,6 +39,7 @@ export const cities: City[] = [
   { name: 'Providencia', slug: 'providencia', country: 'colombia', department: 'San Andrés' },
 
   { name: 'Caracas', slug: 'caracas', country: 'venezuela', state: 'Distrito Capital' },
+  { name: 'Margarita', slug: 'margarita', country: 'venezuela', state: 'Nueva Esparta' },
   { name: 'Maracaibo', slug: 'maracaibo', country: 'venezuela', state: 'Zulia' },
   { name: 'Valencia', slug: 'valencia', country: 'venezuela', state: 'Carabobo' },
   { name: 'Barquisimeto', slug: 'barquisimeto', country: 'venezuela', state: 'Lara' },
@@ -47,6 +48,7 @@ export const cities: City[] = [
   { name: 'Ciudad Guayana', slug: 'ciudad-guayana', country: 'venezuela', state: 'Bolívar' },
   { name: 'San Cristóbal', slug: 'san-cristobal', country: 'venezuela', state: 'Táchira' },
   { name: 'Mérida', slug: 'merida', country: 'venezuela', state: 'Mérida' },
+  { name: 'Trujillo', slug: 'trujillo', country: 'venezuela', state: 'Trujillo' },
   { name: 'Barinas', slug: 'barinas', country: 'venezuela', state: 'Barinas' },
   { name: 'Maturín', slug: 'maturin', country: 'venezuela', state: 'Monagas' },
   { name: 'Coro', slug: 'coro', country: 'venezuela', state: 'Falcón' },
@@ -56,13 +58,29 @@ export const cities: City[] = [
   { name: 'Puerto Ayacucho', slug: 'puerto-ayacucho', country: 'venezuela', state: 'Amazonas' },
   { name: 'San Antonio del Táchira', slug: 'san-antonio-del-tachira', country: 'venezuela', state: 'Táchira' },
   { name: 'Rubio', slug: 'rubio', country: 'venezuela', state: 'Táchira' },
+
+  // Estados Unidos: compradores de la diáspora que envían el regalo a Venezuela.
+  { name: 'Miami', slug: 'miami', country: 'estados-unidos', state: 'Florida' },
+  { name: 'Nueva York', slug: 'nueva-york', country: 'estados-unidos', state: 'Nueva York' },
+  { name: 'Denver', slug: 'denver', country: 'estados-unidos', state: 'Colorado' },
+  { name: 'Houston', slug: 'houston', country: 'estados-unidos', state: 'Texas' },
+  { name: 'Dallas', slug: 'dallas', country: 'estados-unidos', state: 'Texas' },
+  { name: 'Austin', slug: 'austin', country: 'estados-unidos', state: 'Texas' },
 ]
+
+export function countryName(city: City) {
+  return city.country === 'colombia'
+    ? 'Colombia'
+    : city.country === 'estados-unidos'
+      ? 'Estados Unidos'
+      : 'Venezuela'
+}
 
 export function getCityBySlug(slug: string) {
   return cities.find((city) => city.slug === slug)
 }
 
-export function getCitiesByCountry(country: 'colombia' | 'venezuela') {
+export function getCitiesByCountry(country: 'colombia' | 'venezuela' | 'estados-unidos') {
   return cities.filter((city) => city.country === country)
 }
 
