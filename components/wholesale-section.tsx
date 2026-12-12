@@ -1,106 +1,82 @@
 import Image from "next/image"
-import { Button } from "@/components/ui/button"
-import { Store, Rocket, TrendingUp, Users, ArrowRight } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Store, Rocket, TrendingUp, Users } from "lucide-react"
 
 const benefits = [
   {
     icon: Store,
-    title: "Surte Tu Negocio",
-    description: "Una marca reconocida unida a tu negocio genera excelentes ganancias y beneficios para tus clientes."
+    title: "Surte tu negocio",
+    text: "Una marca reconocida unida a tu negocio genera buenas ganancias para tus clientes.",
   },
   {
     icon: Rocket,
-    title: "Inicia Tu Emprendimiento",
-    description: "Somos la mejor opción para iniciar tu negocio con productos de alta calidad y demanda constante."
+    title: "Inicia tu emprendimiento",
+    text: "Somos la mejor opción para empezar, con productos de alta calidad y demanda constante.",
   },
   {
     icon: TrendingUp,
-    title: "Rentabilidad Garantizada",
-    description: "Márgenes de ganancia atractivos y productos que se venden solos por su calidad y ternura."
+    title: "Rentabilidad",
+    text: "Márgenes atractivos y productos que se venden por su calidad y su ternura.",
   },
   {
     icon: Users,
-    title: "Soporte Continuo",
-    description: "Te acompañamos en cada paso con asesoría personalizada y material de apoyo para tu negocio."
-  }
+    title: "Soporte continuo",
+    text: "Te acompañamos con asesoría y material de apoyo para tu negocio.",
+  },
 ]
 
 export function WholesaleSection() {
   return (
-    <section id="mayoreo" className="py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5">
+    <section id="mayoreo" className="py-16 md:py-24">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Image */}
-          <div className="relative">
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl">
-              <Image
-                src="/images/fondo/4.webp"
-                alt="Fábrica de peluches"
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-foreground/60 to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6">
-                <p className="text-card text-2xl font-bold">
-                  +15 años de experiencia
-                </p>
-                <p className="text-card/80">
-                  Fabricando sonrisas y momentos especiales
-                </p>
-              </div>
-            </div>
-            
-            {/* Floating Card */}
-            <div className="absolute -right-4 -bottom-4 bg-card rounded-2xl p-4 shadow-xl border border-border">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <p className="font-bold text-foreground">+200%</p>
-                  <p className="text-xs text-muted-foreground">Margen de ganancia</p>
-                </div>
-              </div>
-            </div>
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-muted">
+            <Image
+              src="/images/fondo/4.webp"
+              alt="Taller de la fábrica de peluches"
+              fill
+              className="object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
           </div>
 
-          {/* Content */}
-          <div className="space-y-8">
-            <div>
-              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-                Emprende Con Nosotros
-              </span>
-               <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 text-balance">
-                ¿Por Qué Elegir Fábrica de Peluches?
-              </h2>
-              <p className="text-muted-foreground leading-relaxed">
-                Vender nuestros productos es una manera de emprendimiento rentable. 
-                Únete a nuestra red de distribuidores y haz crecer tu negocio con productos 
-                que enamoran a primera vista.
-              </p>
-            </div>
+          <div>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+              Al por mayor
+            </p>
+            <h2 className="text-2xl font-bold text-foreground text-balance md:text-3xl">
+              ¿Por qué elegir Fábrica de Peluches?
+            </h2>
+            <p className="mt-3 text-muted-foreground">
+              Vender nuestros productos es un emprendimiento rentable. Únete a nuestra red de
+              distribuidores y haz crecer tu negocio con productos que enamoran a primera vista.
+            </p>
 
-            {/* Benefits Grid */}
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {benefits.map((benefit) => (
-                <div
-                  key={benefit.title}
-                  className="p-4 rounded-xl bg-card border border-border hover:border-primary hover:shadow-md transition-all group"
-                >
-                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors">
-                    <benefit.icon className="w-5 h-5 text-primary" />
-                  </div>
-                  <h3 className="font-semibold text-foreground mb-1">{benefit.title}</h3>
-                  <p className="text-sm text-muted-foreground">{benefit.description}</p>
+                <div key={benefit.title}>
+                  <benefit.icon className="h-5 w-5 text-primary" />
+                  <h3 className="mt-3 text-base font-semibold text-foreground">{benefit.title}</h3>
+                  <p className="mt-1 text-sm text-muted-foreground">{benefit.text}</p>
                 </div>
               ))}
             </div>
 
-            {/* CTA */}
-            <Button size="lg" className="rounded-full px-8 bg-primary hover:bg-primary/90 text-primary-foreground">
-              Recibir Asesoría
-              <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href="https://wa.me/573112814787"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1a1618] px-7 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+              >
+                Pedir la lista de precios
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <Link
+                href="/ventas-al-mayor"
+                className="inline-flex items-center justify-center rounded-full border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                Cómo funciona
+              </Link>
+            </div>
           </div>
         </div>
       </div>
