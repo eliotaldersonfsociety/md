@@ -1183,6 +1183,19 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
     }
   }
 
+  // Correcciones de catalogo comprobadas contra la foto publicada (solo nombre e imagen).
+  // No tocan precios, stock, variantes ni slugs.
+  const CATALOG_DISPLAY_FIXES: Record<number, { name?: string; image?: string }> = {
+    410: { name: "Cervical Te Extraño" },
+    420: { image: "/images/cervicales/19.webp" },
+  }
+  for (const product of productMap.values()) {
+    const fix = CATALOG_DISPLAY_FIXES[product.id]
+    if (!fix) continue
+    if (fix.name) product.name = fix.name
+    if (fix.image) product.image = fix.image
+  }
+
   return Array.from(productMap.values())
 }
 
@@ -2094,4 +2107,3 @@ export async function getAllCategories() {
 
   return (result as any).rows as { id: number; name: string; slug: string }[]
 }
-
