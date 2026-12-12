@@ -31,28 +31,36 @@ export default function AniversarioClient() {
   return (
     <main className="min-h-screen bg-background">
       <Header />
-      <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/95 via-primary/90 to-primary/80" />
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 text-6xl">💖</div>
-          <div className="absolute top-20 right-20 text-4xl">💍</div>
-          <div className="absolute bottom-20 left-1/4 text-5xl">🌹</div>
-          <div className="absolute bottom-10 right-1/3 text-4xl">💝</div>
-        </div>
-        <div className="relative z-10 text-center px-4 py-20 max-w-4xl mx-auto">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-white/20 text-white text-sm font-medium mb-6 backdrop-blur-sm">✨ Celebra tu amor</span>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-balance leading-tight">
-            Regalos para <span className="text-pink-300">Aniversario</span>
+            <section className="bg-background pt-10 pb-8 md:pt-14">
+        <div className="container mx-auto px-4">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            Celebra tu amor
+          </p>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl lg:text-5xl">
+            Regalos para Aniversario
           </h1>
-          <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">Peluches personalizados y regalos románticos para celebrar tu relación. Envíos a Colombia y Venezuela.</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="rounded-full px-8 bg-white text-primary hover:bg-white/90 font-semibold"><Link href="#productos">Ver Regalos <ArrowRight className="ml-2 h-5 w-5" /></Link></Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full px-8 border-white/30 text-white hover:bg-white/10 font-semibold"><Link href="/contacto">Cotizar Personalizado</Link></Button>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Peluches personalizados y regalos románticos para celebrar tu relación. Envíos a Colombia y Venezuela.
+          </p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="#productos"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1a1618] px-7 py-3.5 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              Ver productos
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/contacto"
+              className="inline-flex items-center justify-center rounded-full border border-border px-7 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              Cotizar personalizado
+            </Link>
           </div>
         </div>
       </section>
 
-      <section id="productos" className="py-20 bg-background">
+<section id="productos" className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">Nuestros Productos</span>
@@ -69,7 +77,7 @@ export default function AniversarioClient() {
                     <Image src={product.image} alt={product.name} fill className="object-cover group-hover:scale-105 transition-transform duration-500" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                     <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform">
-                      <Button className="w-full bg-white text-primary hover:bg-white/90" size="sm" onClick={(e) => { e.preventDefault(); openWhatsApp(product.name) }}><MessageCircle className="h-4 w-4 mr-2" /> Consultar</Button>
+                      <Button className="w-full bg-white text-[#1a1618] hover:bg-white/90" size="sm" onClick={(e) => { e.preventDefault(); openWhatsApp(product.name) }}><MessageCircle className="h-4 w-4 mr-2" /> Consultar</Button>
                     </div>
                   </Link>
                   <div className="p-4">
@@ -124,12 +132,12 @@ export default function AniversarioClient() {
         </div>
       </section>
 
-      <section className="py-20 bg-gradient-to-br from-primary to-primary/80">
+      <section className="py-20 bg-[#1a1618]">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">¿Listo para celebrar tu aniversario?</h2>
           <p className="text-white/90 text-lg mb-8 max-w-2xl mx-auto">Contáctanos ahora y te ayudamos a crear el regalo perfecto para celebrar tu amor.</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="rounded-full px-8 bg-white text-primary hover:bg-white/90 font-semibold"><Link href="/contacto">Solicitar Cotización <ArrowRight className="ml-2 h-5 w-5" /></Link></Button>
+            <Button asChild size="lg" className="rounded-full px-8 bg-white text-[#1a1618] hover:bg-white/90 font-semibold"><Link href="/contacto">Solicitar Cotización <ArrowRight className="ml-2 h-5 w-5" /></Link></Button>
             <Button size="lg" variant="outline" className="rounded-full px-8 border-white/30 text-white hover:bg-white/10 font-semibold" onClick={() => openWhatsApp("Cotización Aniversario")}><MessageCircle className="mr-2 h-5 w-5" /> WhatsApp</Button>
           </div>
         </div>
