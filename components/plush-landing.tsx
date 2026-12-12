@@ -151,9 +151,7 @@ export default function PlushLandingPage({
 
               <div className="mt-6 flex flex-wrap items-end gap-3">
                 <span className="text-3xl font-bold text-foreground">{sizePrice(size)}</span>
-                {!size.usd && size.originalPrice ? (
-                  <span className="pb-1 text-lg text-muted-foreground line-through">{price(size.originalPrice)}</span>
-                ) : null}
+
                 <span className="pb-1 text-sm text-muted-foreground">
                   Tamaño {size.label}
                   {size.usd ? " · precio en dólares" : ""}
@@ -429,9 +427,7 @@ export default function PlushLandingPage({
                 </div>
                 <p className="mt-3 text-2xl font-bold text-foreground">{option.label}</p>
                 <p className="mt-1 text-lg font-semibold text-primary">{sizePrice(option)}</p>
-                {!option.usd && option.originalPrice ? (
-                  <p className="text-sm text-muted-foreground line-through">{price(option.originalPrice)}</p>
-                ) : null}
+
               </div>
             ))}
           </div>
