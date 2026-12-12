@@ -56,6 +56,7 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
     { src: plush.heroImage, alt: plush.heroImageAlt },
     ...plush.lifestyle.map((image) => ({ src: image.src, alt: image.alt })),
   ]
+  const hasLifestyle = plush.lifestyle.length > 0
 
   const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     `Hola, quiero pedir el ${plush.name} de ${size.label}. Precio: ${price(size.price)}`,
@@ -231,8 +232,8 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
             </div>
             <div className="relative aspect-square overflow-hidden rounded-2xl border border-border bg-muted">
               <Image
-                src="/images/fabrica.jpg"
-                alt="Taller de confección de peluches"
+                src={plush.workshop.src}
+                alt={plush.workshop.alt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
@@ -320,6 +321,7 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
       </section>
 
       {/* Galería de catálogo */}
+      {hasLifestyle && (
       <section id="galeria" className="bg-muted/30 py-14 md:py-20">
         <div className="container mx-auto px-4">
           <div className="mb-10 text-center">
@@ -350,6 +352,7 @@ export default function PlushLandingPage({ plush, related }: PlushLandingPagePro
           <p className="mx-auto mt-6 max-w-3xl text-center text-xs text-muted-foreground">{plush.lifestyleNote}</p>
         </div>
       </section>
+      )}
 
       {/* Tamaños */}
       <section id="tamanos" className="py-14 md:py-20">
