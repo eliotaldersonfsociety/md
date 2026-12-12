@@ -27,7 +27,8 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   return {
-    title: `${post.title} | Blog | Fábrica de Peluches`,
+    // El layout raíz agrega "| Fábrica de Peluches"; con absolute evitamos el título duplicado.
+    title: { absolute: `${post.title} | Blog | Fábrica de Peluches` },
     description: post.description,
     canonical: `/blog/${post.slug}`,
     openGraph: {
