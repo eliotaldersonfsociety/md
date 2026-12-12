@@ -528,22 +528,6 @@ export default function PlushLandingPage({
         </div>
       </section>
 
-      {mercadoLibreUrl ? (
-        <div className="container mx-auto px-4 pt-10">
-          <p className="text-center text-sm text-muted-foreground">
-            También lo puedes conseguir en{" "}
-            <a
-              href={mercadoLibreUrl}
-              target="_blank"
-              rel="noopener noreferrer nofollow"
-              className="font-medium underline decoration-border underline-offset-4 transition-colors hover:text-primary"
-            >
-              Mercado Libre
-            </a>
-          </p>
-        </div>
-      ) : null}
-
       {/* Cierre */}
       <section className="bg-[#1a1618] py-14 text-white md:py-16">
         <div className="container mx-auto px-4 text-center">
@@ -572,6 +556,20 @@ export default function PlushLandingPage({
               Cotizar al por mayor
             </a>
           </div>
+
+          {mercadoLibreUrl ? (
+            <p className="mt-8 text-sm text-white/70">
+              También lo puedes conseguir en{" "}
+              <a
+                href={mercadoLibreUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="font-medium text-white/90 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white"
+              >
+                Mercado Libre
+              </a>
+            </p>
+          ) : null}
         </div>
       </section>
 
