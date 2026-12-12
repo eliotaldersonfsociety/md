@@ -1,3 +1,5 @@
+import fs from "node:fs"
+import path from "node:path"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import PlushLandingPage from "@/components/plush-landing"
@@ -5,6 +7,16 @@ import { JsonLd, breadcrumbSchema, faqSchema, productSchema } from "@/components
 import { getOtherPlushLandings, getPlushLanding, plushLandings } from "@/lib/plush-landings"
 
 const SITE = "https://www.fabricadepeluchesmundodisney.com"
+
+// Las fotos de catálogo se agregan al repo por separado. Si todavía no están,
+// la página se arma solo con las fotos reales del producto en vez de mostrar imágenes rotas.
+function publicFileExists(publicPath: string): boolean {
+  try {
+    return fs.existsSync(path.join(process.cwd(), "public", publicPath))
+  } catch {
+    return false
+  }
+}
 
 interface PlushPageProps {
   params: Promise<{ slug: string }>
@@ -101,6 +113,11 @@ export default async function PlushPage({ params }: PlushPageProps) {
     { name: plush.name, item: `${SITE}/peluche/${plush.slug}` },
   ])
 
+  const lifestyle = plush.lifestyle.filter((image) => publicFileExists(image.src))
+  const workshop = publicFileExists(plush.workshop.src)
+    ? plush.workshop
+    : { src: plush.heroImage, alt: plush.heroImageAlt }
+
   const related = getOtherPlushLandings(plush.slug).map((other) => ({
     slug: other.slug,
     name: other.name,
@@ -113,7 +130,7 @@ export default async function PlushPage({ params }: PlushPageProps) {
       <JsonLd data={product} />
       <JsonLd data={faq} />
       <JsonLd data={breadcrumbs} />
-      <PlushLandingPage plush={plush} related={related} />
+      <PlushLandingPage plush={{ ...plush, lifestyle, workshop }} related={related} />
     </>
   )
 }
