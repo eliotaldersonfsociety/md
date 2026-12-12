@@ -1,6 +1,10 @@
 import type { Metadata } from "next"
 import CityClient from "./city-client"
 import { getCityBySlug } from "@/lib/cities-data"
+import { getCityContent } from "@/lib/cities-content"
+import { JsonLd, breadcrumbSchema, storeSchema } from "@/components/json-ld"
+
+const SITE = "https://www.fabricadepeluchesmundodisney.com"
 
 interface CityPageProps {
   params: Promise<{ slug: string }>
@@ -17,41 +21,37 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
   const city = getCityBySlug(slug)
 
   if (!city) {
-    return { title: "Ciudad no encontrada | Fábrica de Peluches" }
+    return {
+      title: "Ciudad no encontrada | Fábrica de Peluches",
+      robots: { index: false, follow: true },
+    }
   }
 
-  const overrides: Record<string, { title: string; description: string }> = {
-    caracas: {
-      title: "Peluches en Caracas con Entrega",
-      description: "Peluches gigantes, cojines y arreglos con entrega en Caracas. Precios claros en dólares y bolívares. Pide por WhatsApp y coordinamos la entrega.",
-    },
-    maracaibo: {
-      title: "Peluches en Maracaibo y el Zulia",
-      description: "Peluches gigantes, cojines y regalos con entrega en Maracaibo y el Zulia. Al detal y al mayor. Pide por WhatsApp y te decimos cuánto tarda.",
-    },
-    cucuta: {
-      title: "Peluches en Cúcuta y el Táchira",
-      description: "Fábrica de peluches en la frontera: entrega en Cúcuta, San Antonio y Rubio, y despacho a toda Venezuela y Colombia. Pide por WhatsApp.",
-    },
-  }
-  const override = overrides[city.slug]
-  const cityTitle = override?.title ?? `Peluches y Regalos en ${city.name}`
+  const content = getCityContent(slug)
+  const countryText = city.country === "colombia" ? "Colombia" : city.country === "estados-unidos" ? "Estados Unidos" : "Venezuela"
+  const departmentText = city.department || city.state || ""
 
-  const countryText = city.country === 'colombia' ? 'Colombia' : 'Venezuela'
-  const departmentText = city.department || city.state || ''
+  // Ciudades con contenido propio: título y descripción escritos para esa plaza.
+  const title = content?.title ?? `Peluches y Regalos en ${city.name}`
+  const description =
+    content?.description ??
+    `Peluches personalizados, cojines y regalos únicos en ${city.name}, ${departmentText}, ${countryText}. Envíos a ${city.name} y toda la región.`
+
+  // Las ciudades con contenido propio ya traen un título redactado (con marca incluida).
+  // Las demás usan el patrón anterior.
+  const absoluteTitle = content ? title : `${title} | Fábrica de Peluches`
 
   return {
-    title: { absolute: `${cityTitle} | Fábrica de Peluches`.length <= 60 ? `${cityTitle} | Fábrica de Peluches` : cityTitle },
-    description: override?.description ?? `Peluches personalizados, cojines y regalos únicos en ${city.name}, ${departmentText}, ${countryText}. Envíos a ${city.name} y toda la región.`,
+    title: { absolute: absoluteTitle },
+    description,
     keywords: [
       `peluches en ${city.name}`,
+      `peluches gigantes en ${city.name}`,
       `regalos personalizados en ${city.name}`,
       `cojines en ${city.name}`,
-      `peluches personalizados en ${city.name}`,
-      `regalos en ${city.name}`,
-      `envío a ${city.name}`,
+      `peluches al por mayor ${city.name}`,
+      `envío de peluches a ${city.name}`,
       `peluches ${countryText}`,
-      `regalos ${countryText}`,
     ],
     authors: [{ name: "Fábrica de Peluches" }],
     creator: "Fábrica de Peluches",
@@ -69,23 +69,18 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     },
     alternates: {
       canonical: `/ciudad/${city.slug}`,
-      languages: {
-        "es-co": `/ciudad/${city.slug}`,
-        "es-ve": `/ciudad/${city.slug}?country=ve`,
-        "x-default": `/ciudad/${city.slug}`,
-      },
     },
     openGraph: {
       type: "website",
-      locale: "es_CO",
-      alternateLocale: ["es_VE"],
-      url: `https://www.fabricadepeluchesmundodisney.com/ciudad/${city.slug}`,
+      locale: city.country === "colombia" ? "es_CO" : city.country === "estados-unidos" ? "es_US" : "es_VE",
+      alternateLocale: city.country === "colombia" ? ["es_VE"] : city.country === "estados-unidos" ? ["es_VE"] : ["es_CO"],
+      url: `${SITE}/ciudad/${city.slug}`,
       siteName: "Fábrica de Peluches",
-      title: `Peluches y Regalos Personalizados en ${city.name} | Fábrica de Peluches`,
-      description: `Peluches personalizados, cojines y regalos únicos en ${city.name}, ${departmentText}, ${countryText}.`,
+      title: `${title} | Fábrica de Peluches`,
+      description,
       images: [
         {
-          url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
+          url: `${SITE}/images/logo.webp`,
           width: 1200,
           height: 630,
           alt: `Peluches y regalos personalizados en ${city.name} - Fábrica de Peluches`,
@@ -94,9 +89,9 @@ export async function generateMetadata({ params }: CityPageProps): Promise<Metad
     },
     twitter: {
       card: "summary_large_image",
-      title: `Peluches y Regalos Personalizados en ${city.name} | Fábrica de Peluches`,
-      description: `Peluches personalizados en ${city.name}, ${departmentText}, ${countryText}. Envíos a toda la región.`,
-      images: ["https://www.fabricadepeluchesmundodisney.com/images/logo.webp"],
+      title: `${title} | Fábrica de Peluches`,
+      description,
+      images: [`${SITE}/images/logo.webp`],
     },
   }
 }
@@ -116,5 +111,31 @@ export default async function CityPage({ params }: CityPageProps) {
     )
   }
 
-  return <CityClient city={city} />
+  const content = getCityContent(slug)
+
+  const cityStore = {
+    ...storeSchema,
+    "@id": `${SITE}/ciudad/${city.slug}#store`,
+    url: `${SITE}/ciudad/${city.slug}`,
+    description:
+      content?.description ??
+      `Peluches, cojines y regalos personalizados con envío a ${city.name}.`,
+    areaServed: [
+      { "@type": "City", name: city.name },
+      { "@type": "Country", name: city.country === "colombia" ? "Colombia" : city.country === "estados-unidos" ? "Venezuela" : "Venezuela" },
+    ],
+  }
+
+  const breadcrumbs = breadcrumbSchema([
+    { name: "Inicio", item: SITE },
+    { name: `Peluches en ${city.name}`, item: `${SITE}/ciudad/${city.slug}` },
+  ])
+
+  return (
+    <>
+      <JsonLd data={cityStore} />
+      <JsonLd data={breadcrumbs} />
+      <CityClient city={city} content={content} />
+    </>
+  )
 }
