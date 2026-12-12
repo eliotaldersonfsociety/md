@@ -5,6 +5,7 @@ import { notFound } from "next/navigation"
 import PlushLandingPage from "@/components/plush-landing"
 import { JsonLd, breadcrumbSchema, faqSchema, productSchema } from "@/components/json-ld"
 import { getOtherPlushLandings, getPlushLanding, plushLandings } from "@/lib/plush-landings"
+import { plushOccasions } from "@/lib/line-landings"
 
 const SITE = "https://www.fabricadepeluchesmundodisney.com"
 
@@ -92,6 +93,8 @@ export default async function PlushPage({ params }: PlushPageProps) {
 
   if (!plush) notFound()
 
+  const allInUsd = plush.sizes.every((size) => typeof size.usd === "number")
+  const offerPrice = (size: { price: number; usd?: number }) => (allInUsd ? (size.usd as number) : size.price)
   const cheapest = plush.sizes.reduce((min, size) => (size.price < min.price ? size : min), plush.sizes[0])
 
   const product = productSchema({
@@ -99,10 +102,10 @@ export default async function PlushPage({ params }: PlushPageProps) {
     image: plush.heroImage,
     images: plush.lifestyle.map((image) => image.src),
     description: plush.seo.description,
-    price: cheapest.price,
-    currency: "COP",
+    price: offerPrice(cheapest),
+    currency: allInUsd ? "USD" : "COP",
     url: `${SITE}/peluche/${plush.slug}`,
-    variants: plush.sizes.map((size) => ({ label: size.label, price: size.price })),
+    variants: plush.sizes.map((size) => ({ label: size.label, price: offerPrice(size) })),
   })
 
   const faq = faqSchema(plush.faq.map((item) => ({ q: item.q, a: item.a })))
@@ -114,9 +117,11 @@ export default async function PlushPage({ params }: PlushPageProps) {
   ])
 
   const lifestyle = plush.lifestyle.filter((image) => publicFileExists(image.src))
-  const workshop = publicFileExists(plush.workshop.src)
-    ? plush.workshop
-    : { src: plush.heroImage, alt: plush.heroImageAlt }
+  const workshop = plush.workshop && publicFileExists(plush.workshop.src) ? plush.workshop : undefined
+
+  const occasions = (plushOccasions[plush.slug] ?? [])
+    .filter((occasion) => !occasion.src || publicFileExists(occasion.src))
+    .map((occasion) => ({ ...occasion, src: occasion.src && publicFileExists(occasion.src) ? occasion.src : undefined }))
 
   const related = getOtherPlushLandings(plush.slug).map((other) => ({
     slug: other.slug,
@@ -130,7 +135,7 @@ export default async function PlushPage({ params }: PlushPageProps) {
       <JsonLd data={product} />
       <JsonLd data={faq} />
       <JsonLd data={breadcrumbs} />
-      <PlushLandingPage plush={{ ...plush, lifestyle, workshop }} related={related} />
+      <PlushLandingPage plush={{ ...plush, lifestyle, occasions, workshop }} related={related} />
     </>
   )
 }
