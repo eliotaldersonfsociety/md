@@ -10,7 +10,6 @@ import { Input } from "@/components/ui/input"
 import { useCart } from "@/context/cart-context"
 import { cn } from "@/lib/utils"
 import { formatPriceCurrency, useGeolocation } from "@/lib/geolocation"
-import { RatingSection } from "@/components/rating-section"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppModal } from "@/components/whatsapp-modal"
@@ -400,7 +399,6 @@ const handleAddToCart = (product: Product) => {
                     <div className="p-4">
                       <span className="text-xs text-primary font-medium uppercase tracking-wide">{product.category}</span>
                       <h3 className="font-semibold text-lg mt-1 group-hover:text-primary transition-colors">{product.name}</h3>
-                      <div className="mt-2"><RatingSection productId={product.id} initialRating={product.rating} initialReviews={product.reviews} /></div>
                       {product.features && <div className="flex flex-wrap gap-1 mt-2">{product.features.map((feature, idx) => <span key={idx} className="text-xs bg-muted/50 text-muted-foreground px-2 py-0.5 rounded">{feature}</span>)}</div>}
                       
                       {/* CORRECCIÓN: Renderizar el stock de la variante activa dinámicamente */}
