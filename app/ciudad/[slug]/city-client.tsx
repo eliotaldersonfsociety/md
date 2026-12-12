@@ -11,21 +11,23 @@ import { useState } from "react"
 import { buildProductSlug } from "@/lib/slugify"
 import { WhatsAppModal } from "@/components/whatsapp-modal"
 import { City } from "@/lib/cities-data"
+import type { CityContent } from "@/lib/cities-content"
 import { CityExtra } from "@/components/city-extra"
 
 interface CityClientProps {
   city: City
+  content?: CityContent
 }
 
 const cityProducts = allProducts
   .filter(p => p.category === "peluches" || p.category === "cojines" || p.category === "llaveros")
   .slice(0, 8)
 
-export default function CityClient({ city }: CityClientProps) {
+export default function CityClient({ city, content }: CityClientProps) {
   const [isWhatsAppOpen, setIsWhatsAppOpen] = useState(false)
   const [whatsAppMessage, setWhatsAppMessage] = useState("")
 
-  const countryText = city.country === 'colombia' ? 'Colombia' : 'Venezuela'
+  const countryText = city.country === 'colombia' ? 'Colombia' : city.country === 'estados-unidos' ? 'Estados Unidos' : 'Venezuela'
   const departmentText = city.department || city.state || ''
 
   const openWhatsApp = (productName: string) => {
@@ -53,17 +55,25 @@ export default function CityClient({ city }: CityClientProps) {
           <span className="inline-block px-4 py-1.5 rounded-full bg-white/20 text-white text-sm font-medium mb-6 backdrop-blur-sm">
             ✨ Envíos a {city.name}
           </span>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-balance leading-tight">
-            Peluches y Regalos en <span className="text-pink-300">{city.name}</span>
-          </h1>
+          {content ? (
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-balance leading-tight">
+              {content.h1}
+            </h1>
+          ) : (
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 text-balance leading-tight">
+              Peluches y Regalos en <span className="text-pink-300">{city.name}</span>
+            </h1>
+          )}
           <p className="text-lg md:text-xl text-white/90 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Los mejores peluches personalizados, cojines y regalos únicos en {city.name}, {departmentText}, {countryText}. Envíos rápidos y seguros.
+            {content
+              ? content.lead
+              : `Los mejores peluches personalizados, cojines y regalos únicos en ${city.name}, ${departmentText}, ${countryText}. Envíos rápidos y seguros.`}
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button asChild size="lg" className="rounded-full px-8 bg-white text-primary hover:bg-white/90 font-semibold">
               <Link href="#productos">Ver Regalos <ArrowRight className="ml-2 h-5 w-5" /></Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-full px-8 border-white/30 text-white hover:bg-white/10 font-semibold">
+            <Button asChild size="lg" variant="outline" className="rounded-full px-8 border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white font-semibold">
               <Link href="/contacto">Cotizar Personalizado</Link>
             </Button>
           </div>
@@ -162,6 +172,10 @@ export default function CityClient({ city }: CityClientProps) {
         </div>
       </section>
 
+      {content && <CityLocal city={city} content={content} />}
+
+      {!content && (
+      <>
       <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
@@ -266,6 +280,9 @@ export default function CityClient({ city }: CityClientProps) {
         </div>
       </section>
 
+      </>
+      )}
+
       <section className="py-20 bg-gradient-to-br from-primary to-primary/80">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
@@ -283,7 +300,7 @@ export default function CityClient({ city }: CityClientProps) {
             <Button
               size="lg"
               variant="outline"
-              className="rounded-full px-8 border-white/30 text-white hover:bg-white/10 font-semibold"
+              className="rounded-full px-8 border-white/60 bg-transparent text-white hover:bg-white/10 hover:text-white font-semibold"
               onClick={() => openWhatsApp(`Cotización ${city.name}`)}
             >
               <MessageCircle className="mr-2 h-5 w-5" />
@@ -305,7 +322,9 @@ export default function CityClient({ city }: CityClientProps) {
           </div>
 
           <div className="max-w-3xl mx-auto space-y-4">
-            {[
+            {(content
+              ? content.faqs.map((f) => ({ question: f.q, answer: f.a }))
+              : [
               {
                 question: `¿Hacen envíos a ${city.name}?`,
                 answer: `Sí, realizamos envíos a ${city.name} y toda la región de ${departmentText}. El envío es gratis a partir de $500.000 pesos.`
@@ -326,7 +345,7 @@ export default function CityClient({ city }: CityClientProps) {
                 question: "¿Cuál es el pedido mínimo?",
                 answer: "Para regalos personalizados al detal no hay pedido mínimo. Para pedidos empresariales, el mínimo es de 100 unidades."
               }
-            ].map((faq, index) => (
+            ]).map((faq, index) => (
               <details
                 key={index}
                 className="group bg-white rounded-xl border border-border overflow-hidden"
@@ -376,10 +395,103 @@ export default function CityClient({ city }: CityClientProps) {
         </div>
       </section>
 
-      <CityExtra city={city} />
+      <CityExtra city={city} content={content} />
 
       <Footer />
       <WhatsAppModal isOpen={isWhatsAppOpen} onClose={() => setIsWhatsAppOpen(false)} message={whatsAppMessage} />
     </main>
+  )
+}
+
+export function CityLocal({ city, content }: { city: City; content: CityContent }) {
+  return (
+    <>
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
+            Comprar peluches en {city.name}: cómo trabajamos
+          </h2>
+          <div className="space-y-4 text-lg text-muted-foreground leading-relaxed">
+            {content.intro.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-muted/30">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="bg-white rounded-2xl p-8 border border-border">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                <MapPin className="w-6 h-6 text-primary" />
+              </div>
+              <h2 className="text-2xl font-bold text-foreground mb-4">{content.zones.title}</h2>
+              <ul className="flex flex-wrap gap-2 mb-4">
+                {content.zones.items.map((zone) => (
+                  <li
+                    key={zone}
+                    className="px-3 py-1.5 rounded-full bg-primary/5 text-sm text-foreground border border-border"
+                  >
+                    {zone}
+                  </li>
+                ))}
+              </ul>
+              {content.zones.note && (
+                <p className="text-sm text-muted-foreground">{content.zones.note}</p>
+              )}
+            </div>
+
+            <div className="bg-white rounded-2xl p-8 border border-border">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                <Truck className="w-6 h-6 text-primary" />
+              </div>
+              <h2 className="text-2xl font-bold text-foreground mb-4">{content.delivery.title}</h2>
+              <ul className="list-disc pl-5 space-y-2 text-muted-foreground">
+                {content.delivery.points.map((point) => (
+                  <li key={point}>{point}</li>
+                ))}
+              </ul>
+              {content.delivery.note && (
+                <p className="text-sm text-muted-foreground mt-4">{content.delivery.note}</p>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 bg-background">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8 text-center">
+            Lo que más nos piden en {city.name}
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {content.angles.map((angle) => (
+              <div
+                key={angle.title}
+                className="bg-white rounded-2xl p-8 border border-border flex flex-col"
+              >
+                <h3 className="text-xl font-bold text-foreground mb-3">{angle.title}</h3>
+                <p className="text-muted-foreground mb-6 flex-1">{angle.text}</p>
+                <Button asChild className="w-full rounded-full bg-primary hover:bg-primary/90">
+                  <Link href={angle.href}>
+                    {angle.cta} <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <Button asChild size="lg" variant="outline" className="rounded-full px-8">
+              <Link href="/contacto">
+                <MessageCircle className="mr-2 h-5 w-5" />
+                Preguntar por un pedido en {city.name}
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
