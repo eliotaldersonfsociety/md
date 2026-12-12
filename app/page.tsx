@@ -9,6 +9,9 @@ import { CojinesCervicalesSection } from "@/components/cojines-cervicales-sectio
 import { CorporateSection } from "@/components/corporate-section"
 import { WholesaleSection } from "@/components/wholesale-section"
 import { ShippingSection } from "@/components/shipping-section"
+import { CategoriesSection } from "@/components/categories-section"
+import { PathsSection } from "@/components/paths-section"
+import { QuoteBand } from "@/components/quote-band"
 import { BlogTeaser } from "@/components/blog-teaser"
 import { FaqSection } from "@/components/faq-section"
 import { ContactSection } from "@/components/contact-section"
@@ -28,7 +31,9 @@ export default async function HomePage() {
     <main className="min-h-screen bg-background pt-0 pb-16 md:pt-0 lg:pb-0">
       <Header />
       <HeroSection />
+      <CategoriesSection />
       <HomeProductsClient initialProducts={dbProducts} vercelCountry={vercelCountry} />
+      <PathsSection />
       <CojinesCervicalesSection />
       <CorporateSection />
       <WholesaleSection />
@@ -36,6 +41,7 @@ export default async function HomePage() {
       <BlogTeaser />
       <FaqSection />
       <ContactSection />
+      <QuoteBand />
       <Footer />
     </main>
   )
