@@ -733,7 +733,7 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                           <span className={`text-xl font-bold ${purchaseMode === "wholesale" ? "text-green-600" : "text-primary"}`}>
                             {formatPriceCurrency(currentPrice, isColombia)}
                           </span>
-                          <span className="text-sm text-muted-foreground line-through">{formatPriceCurrency(Math.round(currentPrice * 1.4), isColombia)}</span>
+                          
                         </div>
                         {purchaseMode === "wholesale" && (
                           <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">
