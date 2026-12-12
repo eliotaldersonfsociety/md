@@ -134,7 +134,7 @@ export default function DesayunosCityClient({ city }: DesayunosCityClientProps) 
                       </div>
                     </div>
                     <Button
-                      className="w-full mt-3 rounded-full bg-primary hover:bg-primary/90"
+                      className="w-full mt-3 rounded-full bg-[#1a1618] hover:bg-[#1a1618]/90"
                       onClick={() => openWhatsApp(product.name)}
                     >
                       <MessageCircle className="h-4 w-4 mr-2" />
@@ -147,7 +147,7 @@ export default function DesayunosCityClient({ city }: DesayunosCityClientProps) 
           </div>
 
           <div className="text-center mt-12">
-            <Button asChild size="lg" className="rounded-full px-8 bg-primary hover:bg-primary/90">
+            <Button asChild size="lg" className="rounded-full px-8 bg-[#1a1618] hover:bg-[#1a1618]/90">
               <Link href="/peluches">
                 Ver Todos los Productos <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
@@ -179,7 +179,7 @@ export default function DesayunosCityClient({ city }: DesayunosCityClientProps) 
               <p className="text-muted-foreground mb-4">
                 Desayunos romanticos con peluches y cojines para sorprender a tu persona especial en {city.name}.
               </p>
-              <Button asChild className="w-full rounded-full bg-primary hover:bg-primary/90">
+              <Button asChild className="w-full rounded-full bg-[#1a1618] hover:bg-[#1a1618]/90">
                 <Link href="/san-valentin">Ver opciones <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
@@ -192,7 +192,7 @@ export default function DesayunosCityClient({ city }: DesayunosCityClientProps) 
               <p className="text-muted-foreground mb-4">
                 Desayunos inolvidables con peluches personalizados y detalles unicos en {city.name}.
               </p>
-              <Button asChild className="w-full rounded-full bg-primary hover:bg-primary/90">
+              <Button asChild className="w-full rounded-full bg-[#1a1618] hover:bg-[#1a1618]/90">
                 <Link href="/cumpleanos">Ver opciones <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
@@ -205,7 +205,7 @@ export default function DesayunosCityClient({ city }: DesayunosCityClientProps) 
               <p className="text-muted-foreground mb-4">
                 Desayunos corporativos y regalos personalizados para tus colaboradores en {city.name}.
               </p>
-              <Button asChild className="w-full rounded-full bg-primary hover:bg-primary/90">
+              <Button asChild className="w-full rounded-full bg-[#1a1618] hover:bg-[#1a1618]/90">
                 <Link href="/empresas">Ver opciones <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
