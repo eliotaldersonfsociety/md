@@ -84,7 +84,6 @@ export default function NavidadClient() {
                   <div className="p-4">
                     <span className="text-xs text-primary font-medium uppercase tracking-wide">{product.category === "peluches" ? "Peluche" : "Arreglo"}</span>
                     <h3 className="font-semibold text-lg mt-1 group-hover:text-primary transition-colors line-clamp-2">{product.name}</h3>
-                    <div className="flex items-center gap-1 mt-2"><Star className="h-4 w-4 fill-yellow-400 text-yellow-400" /><span className="text-sm font-medium">{product.rating}</span><span className="text-sm text-muted-foreground">({product.reviews})</span></div>
                     <div className="flex items-center justify-between mt-3">
                       <div>
                         <span className="text-xl font-bold text-primary">${product.price.toLocaleString("es-CO")}</span>
