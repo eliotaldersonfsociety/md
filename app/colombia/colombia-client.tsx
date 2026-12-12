@@ -118,15 +118,10 @@ export default function ColombiaClient() {
                         <span className="text-xl font-bold text-primary">
                           ${product.price.toLocaleString("es-CO")}
                         </span>
-                        {product.originalPrice && (
-                          <span className="text-sm text-muted-foreground line-through ml-2">
-                            ${product.originalPrice.toLocaleString("es-CO")}
-                          </span>
-                        )}
                       </div>
                     </div>
                     <Button
-                      className="w-full mt-3 rounded-full bg-primary hover:bg-primary/90"
+                      className="w-full mt-3 rounded-full bg-[#1a1618] hover:bg-[#1a1618]/90"
                       onClick={() => openWhatsApp(product.name)}
                     >
                       <MessageCircle className="h-4 w-4 mr-2" />
@@ -139,7 +134,7 @@ export default function ColombiaClient() {
           </div>
 
           <div className="text-center mt-12">
-            <Button asChild size="lg" className="rounded-full px-8 bg-primary hover:bg-primary/90">
+            <Button asChild size="lg" className="rounded-full px-8 bg-[#1a1618] hover:bg-[#1a1618]/90">
               <Link href="/peluches">
                 Ver Todos los Peluches <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
@@ -227,7 +222,7 @@ export default function ColombiaClient() {
           </div>
 
           <div className="text-center">
-            <Button asChild size="lg" className="rounded-full px-8 bg-primary hover:bg-primary/90">
+            <Button asChild size="lg" className="rounded-full px-8 bg-[#1a1618] hover:bg-[#1a1618]/90">
               <Link href="/ciudad">
                 Ver Todas las Ciudades <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
