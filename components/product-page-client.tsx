@@ -10,7 +10,6 @@ import { Badge } from "@/components/ui/badge"
 import { Select } from "@/components/ui/select"
 import { useCart } from "@/context/cart-context"
 import { useGeolocation, formatPriceCurrency } from "@/lib/geolocation"
-import { RatingSection } from "@/components/rating-section"
 import { WhatsAppModal } from "@/components/whatsapp-modal"
 import { ProductExtra } from "@/components/product-extra"
 import { JsonLd, productSchema, breadcrumbSchema } from "@/components/json-ld"
@@ -192,7 +191,6 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
               <h1 className="text-3xl md:text-4xl font-bold text-foreground mt-2 mb-4">{product.name}</h1>
 
               <div className="mb-4">
-                <RatingSection productId={product.id} initialRating={4.5} initialReviews={0} />
               </div>
 
               <div className="flex items-baseline gap-3 mb-6">
