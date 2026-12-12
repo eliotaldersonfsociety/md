@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Poppins, Quicksand } from 'next/font/google'
+import { Inter, Plus_Jakarta_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { CartProvider } from '@/context/cart-context'
 import { RatingProvider } from '@/context/rating-context'
@@ -9,16 +9,16 @@ import { GoogleTagManager } from '@/components/google-tag-manager'
 import { HeadResources } from './head-resources'
 import './globals.css'
 
-const poppins = Poppins({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-sans'
+  weight: ['400', '500', '600'],
+  variable: '--font-inter'
 });
 
-const quicksand = Quicksand({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-display'
+  weight: ['600', '700'],
+  variable: '--font-jakarta'
 });
 
 export const metadata: Metadata = {
@@ -27,12 +27,12 @@ export const metadata: Metadata = {
   
   title: {
     default: "Peluches Gigantes con Envío a Venezuela",
-    template: "%s | Fábrica de Peluches",
+    template: "%s | Fábrica de Peluches Mundo Disney",
   },
   description: "Fábrica de peluches gigantes, bonitos y tiernos en Colombia y Venezuela. Venta al por mayor y detalle para empresas, colegios, eventos y regalos. ¡Cotiza tu pedido!",
-  authors: [{ name: "Fábrica de Peluches" }],
-  creator: "Fábrica de Peluches",
-  publisher: "Fábrica de Peluches",
+  authors: [{ name: "Fábrica de Peluches Mundo Disney" }],
+  creator: "Fábrica de Peluches Mundo Disney",
+  publisher: "Fábrica de Peluches Mundo Disney",
   robots: {
     index: true,
     follow: true,
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     locale: "es_CO",
     alternateLocale: ["es_VE"],
     url: "https://www.fabricadepeluchesmundodisney.com",
-    siteName: "Fábrica de Peluches",
+    siteName: "Fábrica de Peluches Mundo Disney",
     title: "Peluches Gigantes con Envío a Venezuela",
     description: "Fábrica de peluches gigantes, bonitos y tiernos. Envíos a todo Colombia y Venezuela. Peluches para regalar, arreglos y ventas al por mayor.",
     images: [
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
         url: "https://www.fabricadepeluchesmundodisney.com/images/logo.webp",
         width: 1200,
         height: 630,
-        alt: "Fábrica de Peluches - Peluches y regalos personalizados",
+        alt: "Fábrica de Peluches Mundo Disney - Peluches y regalos personalizados",
       },
     ],
   },
@@ -88,7 +88,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#e8a4b8',
+  themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
 }
@@ -100,7 +100,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className={`${poppins.variable} ${quicksand.variable} antialiased`}>
+      <body className={`${inter.variable} ${jakarta.variable} antialiased`}>
         <GoogleTagManager />
         <HeadResources />
         <CartProvider>
