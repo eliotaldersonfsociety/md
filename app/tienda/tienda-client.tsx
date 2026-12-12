@@ -14,7 +14,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { useGeolocation, formatPriceCurrency } from "@/lib/geolocation"
 import { WhatsAppModal } from "@/components/whatsapp-modal"
-import { oneMeterInquiry } from "@/lib/pricing"
+import { buildProductSlug } from "@/lib/slugify"
 
 const categories = ["Todos", "llaveros", "peluches", "cojines", "latas", "cervicales", "ropa", "floristeria"]
 
@@ -532,7 +532,7 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                 return (
                   <div
                     key={product.id}
-                    className="group bg-card rounded-xl overflow-hidden border border-border transition-colors hover:border-primary"
+                    className="group flex flex-col bg-card rounded-xl overflow-hidden border border-border transition-colors hover:border-primary"
                   >
                     {/* Image Container */}
                     <div className="relative aspect-square overflow-hidden bg-gray-50">
@@ -586,7 +586,7 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                     </div>
 
                     {/* Content */}
-                    <div className="p-3 md:p-4">
+                    <div className="flex flex-1 flex-col p-3 md:p-4">
                       <span className="text-[11px] text-primary font-medium uppercase tracking-wide">
                         {product.category}
                       </span>
@@ -599,6 +599,8 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                       </div>
 
 
+                      {purchaseMode === "wholesale" && (
+                      <>
                       {/* Stock indicator */}
                       {selectedVariant?.stock !== undefined && selectedVariant.stock < 10 ? (
                         <div className="text-xs text-orange-600 mt-2">
@@ -678,6 +680,9 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                             </div>
                           )}
 
+                      </>
+                      )}
+
                       <div className="flex items-center gap-2 mb-3 flex-wrap">
                         <div className="flex items-center gap-2">
                           <span className={`text-lg md:text-xl font-semibold ${purchaseMode === "wholesale" ? "text-green-600" : "text-foreground"}`}>
@@ -718,21 +723,7 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                         </div>
                       )}
 
-                      {purchaseMode !== "wholesale" && (() => {
-                        const meter = oneMeterInquiry(product.name, isColombia)
-                        if (!meter) return null
-                        return (
-                          <a
-                            href={meter.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="mb-3 flex min-h-9 items-center text-xs text-muted-foreground underline-offset-2 hover:underline"
-                          >
-                            <span><span className="font-medium text-foreground">1 m: {meter.label}</span><span className="hidden sm:inline"> · </span><span className="block sm:inline">Cotizar por WhatsApp</span></span>
-                          </a>
-                        )
-                      })()}
-
+                      {purchaseMode === "wholesale" ? (
                       <div className="flex items-center gap-2">
                         <Button
                           aria-label={addedProducts[product.id] ? 'Producto agregado' : 'Agregar al carrito'}
@@ -763,6 +754,14 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                           <MessageCircle className="h-5 w-5" />
                         </Button>
                       </div>
+                      ) : (
+                        <Link
+                          href={`/${(product.category || "").toLowerCase()}/${buildProductSlug(product.name)}`}
+                          className="mt-auto flex h-11 w-full items-center justify-center rounded-md bg-[#1a1618] text-sm font-medium text-white transition-colors hover:bg-[#1a1618]/90"
+                        >
+                          Ver
+                        </Link>
+                      )}
                     </div>
                   </div>
                 )
@@ -802,4 +801,4 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
       <WhatsAppModal isOpen={isWhatsAppOpen} onClose={() => setIsWhatsAppOpen(false)} message={whatsAppMessage} />
     </main>
   )
-}
+                          }
