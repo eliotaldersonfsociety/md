@@ -15,6 +15,86 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "cojines-mensaje-navidad-bogota",
+    title: "Cojines con Mensaje para Navidad en Bogotá: Guía y Precios",
+    description: "Cojines de corazón y cuadrados con mensaje desde $10.000: tamaños, ideas de texto y entrega en Bogotá en 3 a 5 días hábiles. Pide por WhatsApp.",
+    content: `
+      <p>En diciembre todo el mundo busca un regalo que no sea otra taza. Un cojín con mensaje resuelve eso: cuesta menos que un ramo, se personaliza y se queda en la casa o en la oficina todo el año. En Bogotá es uno de los pedidos que más se repiten en esta temporada, sobre todo para compañeros de trabajo y para sorpresas de última hora. Aquí van los precios reales, los tamaños, las ideas de mensaje y cuánto tarda en llegar.</p>
+
+      <h2>Qué es un cojín con mensaje</h2>
+      <p>Es un cojín de corazón o cuadrado con una frase estampada: Te amo, TQM, Feliz cumpleaños, Lo lograste, Felicitaciones. Lo hacemos en dos tamaños, mediano de 25 cm y grande de 35 cm, con relleno antialérgico y funda suave. No es un adorno delicado: está pensado para usarse.</p>
+
+      <h2>Precios reales en diciembre</h2>
+      <table style="width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.95rem">
+        <thead>
+          <tr><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Modelo</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Medida</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Precio</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Cojín corazón con mensaje</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Mediano 25 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$10.000</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Cojín corazón con mensaje</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Grande 35 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$22.000</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Cojín cuadrado de país</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Grande 35 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$22.000</td></tr>
+        </tbody>
+      </table>
+      <p>Son precios en pesos colombianos y pueden cambiar según disponibilidad. Algunos modelos salen con descuento, como el <a href="/cojines/cojin-corazon-lo-lograstes">cojín Lo Lograste</a>, que es el que más se regala cuando alguien se gradúa o cierra un año difícil.</p>
+
+      <h2>Qué mensaje elegir según la persona</h2>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para tu pareja</h3>
+      <p>El <a href="/cojines/cojin-corazon-te-amo">corazón Te Amo</a> o el TQM. Si quieres algo menos obvio, Eres mi felicidad funciona mejor que un te amo repetido.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para un compañero de trabajo</h3>
+      <p>Felicitaciones o Lo lograste. Es el regalo de oficina que no incomoda a nadie y se puede dejar sobre el escritorio sin dar explicaciones.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para una mamá o una abuela</h3>
+      <p>Feliz Día Mamá, aunque sea diciembre: en muchas casas el cojín se queda en la sala y el mensaje sigue teniendo sentido todo el año.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para un amigo hincha</h3>
+      <p>Los cuadrados de país, como el <a href="/cojines/cojin-cuadrado-colombia">cojín cuadrado Colombia</a>. También hay de Argentina, Brasil y Portugal.</p>
+
+      <h2>Corazón o cuadrado: cuál pedir</h2>
+      <p>El corazón es para afecto: pareja, mamá, amiga. El cuadrado es más neutro y aguanta un mensaje corto o una bandera; va mejor para oficinas, equipos y regalos entre hombres. Si dudas, el corazón grande de 35 cm es el que menos se equivoca.</p>
+
+      <h2>Cuándo pedir para que llegue antes de Navidad</h2>
+      <p>Despachamos desde Cúcuta. A Bogotá llega con Interrapidísimo y Servientrega en 3 a 5 días hábiles, y el envío es gratis desde $500.000. Si el pedido es para el 24, conviene hacerlo con una semana de margen: en la última semana del año las transportadoras se saturan y la entrega puede correrse.</p>
+      <p>Los detalles de cobertura y tiempos están en <a href="/envios">envíos y transportadoras</a>, y la información de entrega en Bogotá en la página de <a href="/ciudad/bogota">peluches y regalos en Bogotá</a>.</p>
+
+      <h2>Para empresas y oficinas en Bogotá</h2>
+      <p>Si el regalo es para todo el equipo, hacemos cojines con el mensaje o el logo de la empresa. Los pedidos corporativos arrancan en 200 unidades y los de mayoreo en 100, con precio de fábrica. Mira <a href="/empresas">regalos corporativos</a> y <a href="/ventas-al-mayor">ventas al mayor</a>.</p>
+
+      <h2>25 cm o 35 cm: cuál se ve mejor</h2>
+      <p>El mediano de 25 cm cabe en un escritorio, en una repisa o dentro de una caja de regalo. El grande de 35 cm es el que se ve en una cama o en un sofá y el que la gente abraza mientras ve televisión. Si el regalo va para una oficina, el de 25; si va para una casa, el de 35. La diferencia de precio son $12.000, y se nota en la foto que la persona publica.</p>
+
+      <h2>Tres combinaciones que funcionan</h2>
+      <ul style="list-style:disc;padding-left:1.5rem;margin:1rem 0">
+        <li style="margin:0.4rem 0">Cojín de 35 cm + peluche mediano: el regalo completo para una pareja, sin llegar al precio de un peluche gigante.</li>
+        <li style="margin:0.4rem 0">Cojín de 25 cm + llavero: el detalle de oficina para varios compañeros sin gastar de más.</li>
+        <li style="margin:0.4rem 0">Cojín de país solo: el regalo para el amigo que no espera nada y que igual lo va a poner en el sofá.</li>
+      </ul>
+
+      <h2>Errores que se ven seguido</h2>
+      <p>Pedir un mensaje larguísimo: en un cojín de 25 cm solo caben cuatro o cinco palabras legibles. Elegir el tamaño por precio y no por dónde va a quedar. Y dejar la dirección incompleta: en Bogotá, sin torre, apartamento y punto de referencia, la transportadora devuelve el pedido y toca pagar el envío dos veces.</p>
+
+      <h2>Cómo cuidar el cojín para que no se arrugue el mensaje</h2>
+      <p>Limpia con un paño húmedo y jabón neutro, sin tallar la frase. Si lo lavas, hazlo a mano en agua fría y sécalo a la sombra: el sol directo y la secadora son los que opacan el estampado. Para el relleno, dale golpes suaves para devolverle la forma.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Se puede elegir el mensaje?</h3>
+      <p>Tenemos mensajes de catálogo (Te amo, TQM, Feliz cumpleaños, Felicitaciones, Lo lograste y más). Si quieres otro texto, escríbenos y te decimos si se puede hacer y en cuánto tiempo.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Cuánto cuesta el envío a Bogotá?</h3>
+      <p>Gratis en pedidos desde $500.000. Por debajo de ese monto se cotiza según el peso y la ciudad.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Se puede enviar directo a quien recibe?</h3>
+      <p>Sí. Dinos la dirección y el nombre de quien recibe y despachamos allá. Te confirmamos el despacho para que avises.</p>
+
+      <h2>Para cerrar</h2>
+      <p>Un cojín con mensaje es el regalo que se abre y se queda: no se guarda en un cajón ni se olvida en la oficina. Mira todos los <a href="/cojines">cojines con mensaje</a> y, si quieres acompañarlo con algo más grande, revisa los <a href="/peluches">peluches</a>. Escríbenos por WhatsApp al +57 321 343 8063 o al +58 422 178 2843 y te ayudamos a escoger el mensaje.</p>
+    `,
+    image: "/images/cojines/20.webp",
+    category: "Cojines",
+    date: "2026-12-12",
+    author: "Fábrica de Peluches",
+    relatedProducts: [
+      { name: "Cojines con mensaje", href: "/cojines" },
+      { name: "Regalos en Bogotá", href: "/ciudad/bogota" },
+      { name: "Envíos y transportadoras", href: "/envios" },
+    ],
+  },
+  {
     slug: "peluches-gigantes-caracas-guia-tamanos-envio",
     title: "Peluches Gigantes en Caracas: Guía de Tamaños, Precios y Envío",
     description: "Qué peluche gigante elegir en Caracas: 40, 60, 90 y 100 cm, precios de referencia y cómo llega tu pedido desde Cúcuta. Pide por WhatsApp.",
