@@ -118,15 +118,10 @@ export default function ConLogoClient() {
                         <span className="text-xl font-bold text-primary">
                           ${product.price.toLocaleString("es-CO")}
                         </span>
-                        {product.originalPrice && (
-                          <span className="text-sm text-muted-foreground line-through ml-2">
-                            ${product.originalPrice.toLocaleString("es-CO")}
-                          </span>
-                        )}
                       </div>
                     </div>
                     <Button
-                      className="w-full mt-3 rounded-full bg-primary hover:bg-primary/90"
+                      className="w-full mt-3 rounded-full bg-[#1a1618] hover:bg-[#1a1618]/90"
                       onClick={() => openWhatsApp(product.name)}
                     >
                       <MessageCircle className="h-4 w-4 mr-2" />
@@ -139,7 +134,7 @@ export default function ConLogoClient() {
           </div>
 
           <div className="text-center mt-12">
-            <Button asChild size="lg" className="rounded-full px-8 bg-primary hover:bg-primary/90">
+            <Button asChild size="lg" className="rounded-full px-8 bg-[#1a1618] hover:bg-[#1a1618]/90">
               <Link href="/empresas">
                 Ver Todos los Productos Empresariales <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
