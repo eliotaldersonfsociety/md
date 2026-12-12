@@ -128,7 +128,7 @@ export const allProducts: Product[] = [
   { id: 417, name: "Cervical Te Amo", price: 18000, rating: 4.7, reviews: 88, features: FEATURES, image: "/images/cervicales/17.webp", category: "cervicales", variants: [{ id: "sin", label: "Sin Antifaz", price: 20000, wholesalePrice: 15000 }, { id: "con", label: "Con Antifaz", price: 25000, wholesalePrice: 18000 }], stock: 46 },
   { id: 418, name: "Cervical Futbol Barcelona", price: 15000, originalPrice: 58000, rating: 4.4, reviews: 51, features: FEATURES, image: "/images/cervicales/18.webp", category: "cervicales", variants: [{ id: "sin", label: "Sin Antifaz", price: 20000, wholesalePrice: 15000 }], stock: 28 },
   { id: 419, name: "Cervical Eres Tu", price: 18000, rating: 4.5, reviews: 65, features: FEATURES, image: "/images/cervicales/20.webp", category: "cervicales", variants: [{ id: "sin", label: "Sin Antifaz", price: 20000, wholesalePrice: 15000 }, { id: "con", label: "Con Antifaz", price: 25000, wholesalePrice: 18000 }], stock: 48 },
-  { id: 420, name: "Cervical Mi Felicidad", price: 18000, rating: 4.7, reviews: 82, features: FEATURES, image: "/images/cojines/19.webp", category: "cervicales", variants: [{ id: "sin", label: "Sin Antifaz", price: 20000, wholesalePrice: 15000 }, { id: "con", label: "Con Antifaz", price: 25000, wholesalePrice: 18000 }], stock: 55 },
+  { id: 420, name: "Cervical Mi Felicidad", price: 18000, rating: 4.7, reviews: 82, features: FEATURES, image: "/images/cervicales/19.webp", category: "cervicales", variants: [{ id: "sin", label: "Sin Antifaz", price: 20000, wholesalePrice: 15000 }, { id: "con", label: "Con Antifaz", price: 25000, wholesalePrice: 18000 }], stock: 55 },
   // Ropa
   {
     id: 701,
@@ -160,7 +160,6 @@ export const allProducts: Product[] = [
     stock: 35
   }
 ]
-
 
 
 
