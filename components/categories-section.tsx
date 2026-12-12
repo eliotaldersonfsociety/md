@@ -1,69 +1,45 @@
-"use client"
-
 import Image from "next/image"
 import Link from "next/link"
 
 const categories = [
-  {
-    name: "Peluches",
-    image: "/images/categorias/1.webp",
-    description: "Tiernos y suaves",
-    slug: "/peluches"
-  },
-  {
-    name: "Cojines",
-    image: "/images/categorias/2.webp",
-    description: "Comodidad única",
-    slug: "/cojines"
-  },
-  {
-    name: "Latas",
-    image: "/images/categorias/4.webp",
-    description: "Diseños originales",
-    slug: "/latas"
-  },
-  {
-    name: "Cervicales",
-    image: "/images/categorias/3.webp",
-    description: "Descanso perfecto",
-    slug: "/cervicales"
-  },
-  {
-    name: "Llaveros",
-    image: "/images/categorias/5.webp",
-    description: "Lleva tu favorito",
-    slug: "/llaveros"
-  },
-  {
-    name: "Ropa",
-    image: "/images/categorias/6.webp",
-    description: "Exclusivos",
-    slug: "/ropa"
-  }
+  { name: "Peluches", note: "40 y 60 cm", image: "/images/categorias/1.webp", slug: "/peluches" },
+  { name: "Cojines", note: "Con mensaje", image: "/images/categorias/2.webp", slug: "/cojines" },
+  { name: "Cervicales", note: "Para viaje", image: "/images/categorias/3.webp", slug: "/cervicales" },
+  { name: "Latas", note: "Sorpresa", image: "/images/categorias/4.webp", slug: "/latas" },
+  { name: "Llaveros", note: "Por paquete", image: "/images/categorias/5.webp", slug: "/llaveros" },
+  { name: "Ropa", note: "Para el peluche", image: "/images/categorias/6.webp", slug: "/ropa" },
 ]
 
 export function CategoriesSection() {
   return (
-    <section className="py-16 bg-muted/30">
+    <section className="bg-muted/30 py-16 md:py-24">
       <div className="container mx-auto px-4">
-        <div className="flex overflow-x-auto gap-6 pb-4 scrollbar-hide justify-center flex-wrap">
+        <div className="mb-10 max-w-2xl">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            Categorías
+          </p>
+          <h2 className="text-2xl font-bold text-foreground md:text-3xl">Qué estás buscando</h2>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
           {categories.map((category) => (
             <Link
               key={category.name}
               href={category.slug}
-              className="flex flex-col items-center gap-3 min-w-[140px] p-3 rounded-2xl bg-card border border-border hover:border-primary hover:shadow-lg transition-all duration-300 group"
+              className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary"
             >
-              <div className="w-24 h-32 rounded-xl overflow-hidden relative">
+              <div className="relative aspect-[3/4] bg-muted">
                 <Image
                   src={category.image}
                   alt={category.name}
                   fill
-                  className="object-cover group-hover:scale-110 transition-transform duration-300"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
                 />
               </div>
-              <div className="text-center">
-                <p className="font-semibold text-foreground">{category.name}</p>
-                <p className="text-xs text-muted-foreground">{category.description}</p>
+              <div className="px-3 py-3">
+                <p className="text-sm font-semibold text-foreground">{category.name}</p>
+                <p className="text-xs text-muted-foreground">{category.note}</p>
               </div>
             </Link>
           ))}
