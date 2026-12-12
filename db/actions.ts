@@ -29,13 +29,6 @@ async function requireAdmin(): Promise<boolean> {
   return true
 }
 
-const LATIN_NAMES = [
-  "Ana García", "Luis Martínez", "María López", "Carlos Rodríguez", "Sofía Hernández",
-  "Miguel Sánchez", "Elena Fernández", "José Torres", "Laura Jiménez", "David Ramírez",
-  "Isabel Morales", "Antonio Ortiz", "Patricia Ruiz", "Jorge Castro", "Marta Vásquez",
-  "Francisco Ríos", "Carmen Silva", "Juan Vargas", "Rosa Méndez", "Diego Aguirre",
-  "Lucía Romero", "Roberto Navarro", "Silvia Delgado", "Fernando Herrera", "Claudia Campos"
-]
 
 let initialized = false
 let cachedData: { ratings: Record<number, { avg: number; count: number }>; reviews: Record<number, any[]> } | null = null
@@ -452,76 +445,6 @@ export async function getAllRatingsAndReviews() {
     }
   }
 
-  // Also get product names for sample reviews
-  const productNames: Record<number, string> = {}
-  const allProductsRows = (allProductsResult as any).rows
-  for (const row of allProductsRows) {
-    productNames[row.id] = row.name
-  }
-
-  const getRandomUserAvatar = (id: number) => {
-    const gender = id % 2 === 0 ? "women" : "men"
-    const imageId = ((id * 17 + Math.floor(id / 100)) % 90) + 1
-    return `https://randomuser.me/api/portraits/${gender}/${imageId}.jpg`
-  }
-
-  const LATIN_COMMENTS: Record<string, string[]> = {
-    peluche: [
-      "¡Muy tierno y suave! Mi hija lo adora.",
-      "Calidad excelente, llegó en perfectas condiciones.",
-      "Ideal para regalar, superó mis expectativas."
-    ],
-    cervical: [
-      "Perfecta para viajes largos, muy cómoda.",
-      "Excelente calidad del relleno antialérgico.",
-      "Mejor de lo esperado, muy práctica."
-    ],
-    cojin: [
-      "Hermoso diseño, llena perfecto mi salón.",
-      "Muy suave y decorativa, llegó rápido.",
-      "Calidad premium, vale cada peso invertido."
-    ],
-    lata: [
-      "Diseño original y muy divertido.",
-      "Ideal para guardar dulces, muy útil.",
-      "Perfecta decoración para mi cuarto."
-    ],
-    llavero: [
-      "Muy práctico y bonito, gran detalle.",
-      "Calidad excelente para su pequeño tamaño.",
-      "Perfecto para agarradera de mochila."
-    ],
-    default: [
-      "Excelente producto, muy recomendable.",
-      "Calidad superior, llegó rápido.",
-      "Perfecto, exactamente lo que esperaba."
-    ]
-  }
-
-  const getSampleReviews = (productId: number, avgRating: number, count: number): any[] => {
-    const productName = productNames[productId] || "Producto"
-    const category = productName.toLowerCase().includes("peluche") ? "peluche" :
-                    productName.toLowerCase().includes("cervical") ? "cervical" :
-                    productName.toLowerCase().includes("cojin") ? "cojin" :
-                    productName.toLowerCase().includes("lata") ? "lata" :
-                    productName.toLowerCase().includes("llavero") ? "llavero" : "default"
-    
-    const comments = LATIN_COMMENTS[category]
-    const commentIndex = (Math.abs(productId) * 7 + productName.length * 3) % comments.length
-    const nameIndex = (Math.abs(productId) * 5 + productId.toString().charCodeAt(0) || 0) % LATIN_NAMES.length
-    const imageId = ((productId * 17 + Math.floor(Math.abs(productId) / 100)) % 90) + 1
-    const gender = productId % 2 === 0 ? "women" : "men"
-    
-    return [{
-      id: -Math.abs(productId),
-      rating: Math.max(1, Math.min(5, Math.round(avgRating))),
-      comment: comments[commentIndex],
-      avatar: `https://randomuser.me/api/portraits/${gender}/${imageId}.jpg`,
-      username: LATIN_NAMES[nameIndex],
-      created_at: new Date(now).toISOString()
-    }]
-  }
-
   const reviewsByProduct: Record<number, any[]> = {}
   const reviewRows = (reviewsResult as any).rows
   
@@ -533,24 +456,10 @@ export async function getAllRatingsAndReviews() {
       id: row.id,
       rating: row.rating,
       comment: row.comment,
-      avatar: row.avatar || getRandomUserAvatar(row.id),
-      username: row.username || LATIN_NAMES[row.id % LATIN_NAMES.length],
+      avatar: row.avatar || null,
+      username: row.username || "Cliente",
       created_at: row.created_at
     })
-  }
-
-  // Add sample reviews for ALL products that have no reviews
-  for (const row of allProductsRows) {
-    if (!reviewsByProduct[row.id] || reviewsByProduct[row.id].length === 0) {
-      const avgRating = ratings[row.id]?.avg || 4.5
-      const count = ratings[row.id]?.count || 50
-      reviewsByProduct[row.id] = getSampleReviews(row.id, avgRating, count)
-      
-      // Add to ratings if not exists
-      if (!ratings[row.id]) {
-        ratings[row.id] = { avg: avgRating, count }
-      }
-    }
   }
 
   cachedData = { ratings, reviews: reviewsByProduct }
@@ -2185,5 +2094,4 @@ export async function getAllCategories() {
 
   return (result as any).rows as { id: number; name: string; slug: string }[]
 }
-
 
