@@ -1,61 +1,50 @@
-"use client"
-
-import Image from "next/image"
-import { Truck, Shield, Clock, Package } from "lucide-react"
-
-const features = [
-  {
-    icon: Truck,
-    title: "Envíos a Todo Colombia",
-    description: "Entregas seguras a todas las ciudades y municipios del país."
-  },
-  {
-    icon: Package,
-    title: "Envíos a Venezuela",
-    description: "Cobertura en las principales ciudades de Venezuela."
-  },
-  {
-    icon: Shield,
-    title: "Embalaje Seguro",
-    description: "Protegemos cada pedido para que llegue en perfectas condiciones."
-  },
-  {
-    icon: Clock,
-    title: "Tiempos de Entrega",
-    description: "Entrega estimada de 2 a 5 días hábiles según la zona."
-  }
-]
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
 
 export function ShippingSection() {
   return (
-    <section id="envios" className="py-16 md:py-20 bg-muted/30">
+    <section id="envios" className="py-16 md:py-24">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+        <div className="mb-10 max-w-2xl">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             Envíos
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            Envíos a Todo Colombia y Venezuela
+          </p>
+          <h2 className="text-2xl font-bold text-foreground md:text-3xl">
+            De Cúcuta a donde estés
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            Envío gratis a partir de $500.000 pesos. Realizamos envíos a toda Colombia y Venezuela con las mejores transportadoras.
+          <p className="mt-3 text-muted-foreground">
+            Envío gratis desde $500.000 en compras al detal.
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="p-6 rounded-2xl bg-card border border-border hover:border-primary hover:shadow-md transition-all text-center"
-            >
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
-                <feature.icon className="w-6 h-6 text-primary" />
-              </div>
-              <h3 className="font-semibold text-foreground mb-2">{feature.title}</h3>
-              <p className="text-sm text-muted-foreground">{feature.description}</p>
-            </div>
-          ))}
+        <div className="grid gap-6 md:grid-cols-3">
+          <div className="rounded-xl border border-border bg-card p-6">
+            <h3 className="text-base font-semibold text-foreground">Colombia</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Interrapidísimo, Servientrega, Envía y MRW.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-6">
+            <h3 className="text-base font-semibold text-foreground">Venezuela</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Zoom y MRW a las principales ciudades.
+            </p>
+          </div>
+          <div className="rounded-xl border border-border bg-card p-6">
+            <h3 className="text-base font-semibold text-foreground">Empaque</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+              Cada pedido va protegido y listo para regalar.
+            </p>
+          </div>
         </div>
+
+        <Link
+          href="/envios"
+          className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+        >
+          Ver tiempos y cobertura
+          <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </section>
   )
