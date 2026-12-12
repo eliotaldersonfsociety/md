@@ -91,7 +91,7 @@ function ProductCard({ product }: { product: typeof allProducts[0] }) {
     : 0
 
 return (
-    <div className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border">
+    <div className="group bg-card rounded-xl overflow-hidden border border-border transition-colors hover:border-primary">
       <div className="relative aspect-[2/3] overflow-hidden bg-gray-50">
         <Image
           src={product.image}
