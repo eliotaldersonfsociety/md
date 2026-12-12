@@ -15,6 +15,98 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "peluches-gigantes-caracas-guia-tamanos-envio",
+    title: "Peluches Gigantes en Caracas: Guía de Tamaños, Precios y Envío",
+    description: "Qué peluche gigante elegir en Caracas: 40, 60, 90 y 100 cm, precios de referencia y cómo llega tu pedido desde Cúcuta. Pide por WhatsApp.",
+    content: `
+      <p>Un peluche de un metro no se guarda en un cajón. Se sienta en la cama, viaja en el asiento del carro y sale en todas las fotos del cumpleaños. En Caracas es de los pedidos que más nos llegan, y casi siempre con la misma duda: qué tamaño pedir y cómo llega hasta allá. Aquí van las dos respuestas con datos concretos: medidas, precios de referencia y tiempos de envío desde nuestra fábrica en Cúcuta.</p>
+
+      <h2>Los cuatro tamaños y para qué sirve cada uno</h2>
+      <p>Fabricamos peluches desde 40 cm hasta 1 metro. La medida cambia el precio, el peso y, sobre todo, la persona a la que le queda bien.</p>
+      <table style="width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.95rem">
+        <thead>
+          <tr><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Medida</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Precio de referencia</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Para quién funciona</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$50.000 a $60.000</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Niños de 3 a 6 años, que lo cargan solos. También para acompañar un ramo o un arreglo.</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$100.000 a $120.000</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Cumpleaños, baby shower, sala. El tamaño que cabe en cualquier casa.</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">90 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$150.000</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Pareja y aniversario. Es el abrazo completo.</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">100 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$150.000</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">El regalo protagonista: fotos, vitrina de tienda, sorpresa grande.</td></tr>
+        </tbody>
+      </table>
+      <p>Los precios están en pesos colombianos y son de referencia: cambian según el modelo y la disponibilidad. Cuando cotizas te confirmamos el valor exacto del que elijas.</p>
+
+      <h2>Cómo elegir según la persona</h2>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para un niño pequeño</h3>
+      <p>Entre 40 y 60 cm. Un peluche de un metro pesa y estorba cuando el niño quiere llevarlo de un lado a otro, y termina arrumado en un rincón. El de 40 cm es el que se abraza para dormir.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para tu pareja</h3>
+      <p>90 cm o 1 metro. Es el tamaño de las fotos y de los aniversarios. Si quieres sumar algo, un cojín con mensaje o una tarjeta escrita a mano funcionan mejor que un segundo peluche.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para una abuela, una tía o un amigo</h3>
+      <p>60 cm. Es grande sin ser incómodo y se acomoda en una sala sin quitar espacio.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para una tienda o una floristería en Caracas</h3>
+      <p>Los gigantes de 90 cm y 1 metro son los que se ven desde la calle. Si vas a revender, revisa la sección de <a href="/ventas-al-mayor">ventas al mayor</a>: trabajamos desde 100 unidades con precio de fábrica.</p>
+
+      <h2>Los gigantes que tenemos hoy</h2>
+      <ul style="list-style:disc;padding-left:1.5rem;margin:1rem 0">
+        <li style="margin:0.4rem 0"><a href="/peluches/peluche-drini-dragon">Peluche Drini Dragón</a>: 40, 60 y 100 cm. El de un metro es el más pedido para cumpleaños de niños.</li>
+        <li style="margin:0.4rem 0"><a href="/peluches/peluche-mia-la-osa">Peluche Mia la Osa</a>: 40, 60 y 90 cm. La osa de cara dulce, la favorita para aniversarios.</li>
+        <li style="margin:0.4rem 0"><a href="/peluches/peluche-sam-el-oso">Peluche Sam el Oso</a>: 40, 60 y 90 cm. El clásico que nunca falla en un baby shower.</li>
+      </ul>
+      <p>La disponibilidad se mueve rápido en diciembre y en San Valentín. Si el modelo que quieres aparece agotado, escríbenos: te decimos qué hay esta semana y te avisamos cuando llegue el que buscas.</p>
+
+      <h2>Cómo llega un peluche gigante a Caracas</h2>
+      <p>Todos los pedidos salen de Cúcuta. Dentro de Colombia despachamos con Interrapidísimo y Servientrega; para Venezuela trabajamos con MRW y Zoom.</p>
+      <ul style="list-style:disc;padding-left:1.5rem;margin:1rem 0">
+        <li style="margin:0.4rem 0">Tiempo de entrega a Venezuela: 5 a 10 días hábiles, según la transportadora y la ciudad.</li>
+        <li style="margin:0.4rem 0">Envío gratis desde $500.000 pesos.</li>
+        <li style="margin:0.4rem 0">Por debajo de ese monto, el flete se cotiza según el peso y la ciudad.</li>
+      </ul>
+      <p>Antes de despachar confirmamos contigo la dirección completa: municipio, urbanización y punto de referencia. Un dato mal escrito retrasa la entrega. También nos dices si prefieres entrega a domicilio o retiro en la agencia de la transportadora, según lo que cubra tu zona.</p>
+
+      <h2>Cómo pedir en tres pasos</h2>
+      <ol style="list-style:decimal;padding-left:1.5rem;margin:1rem 0">
+        <li style="margin:0.4rem 0">Elige modelo y tamaño en la página de <a href="/peluches-gigantes">peluches gigantes</a>.</li>
+        <li style="margin:0.4rem 0">Escríbenos por WhatsApp con el modelo, la medida y el nombre o mensaje si quieres personalizarlo. Te confirmamos precio y disponibilidad.</li>
+        <li style="margin:0.4rem 0">Confirma la dirección en Caracas y la forma de pago. Te avisamos cuando el pedido sale de la fábrica.</li>
+      </ol>
+
+      <h2>Cuatro cosas que revisar antes de comprar un peluche gigante</h2>
+      <ul style="list-style:disc;padding-left:1.5rem;margin:1rem 0">
+        <li style="margin:0.4rem 0">Costuras en patas y orejas. Por ahí se abre primero un peluche barato.</li>
+        <li style="margin:0.4rem 0">Relleno antialérgico, sobre todo si el regalo es para un bebé o para un niño con alergias.</li>
+        <li style="margin:0.4rem 0">Que se pueda lavar. Un peluche de un metro que no se lava termina guardado en el clóset.</li>
+        <li style="margin:0.4rem 0">La medida real en centímetros, no la foto. Una imagen con un niño abrazado engaña: pregunta siempre la medida exacta.</li>
+      </ul>
+      <p>En cada ficha de producto publicamos la medida y las características: suavidad, relleno antialérgico, durabilidad y fácil lavado.</p>
+
+      <h2>Cómo cuidarlo para que dure años</h2>
+      <p>Un gigante se ensucia menos de lo que parece, pero junta polvo. Cepíllalo una vez por semana en la dirección del pelo, lávalo a mano con jabón neutro y sécalo a la sombra, nunca al sol directo. El paso a paso está en <a href="/blog/como-cuidar-lavar-peluche">cómo cuidar y lavar un peluche</a>.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Hacen envíos a Caracas?</h3>
+      <p>Sí. Despachamos a Caracas y al resto de Venezuela desde Cúcuta, con entrega estimada de 5 a 10 días hábiles según la transportadora.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Cuánto cuesta el envío?</h3>
+      <p>Gratis en pedidos desde $500.000 pesos. Por debajo de ese monto se cotiza según peso y ciudad. Los detalles están en <a href="/envios">envíos y transportadoras</a>.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Puedo personalizarlo?</h3>
+      <p>Sí, con nombre o mensaje. Dinos el texto exacto al hacer el pedido y confirma cómo se escribe, con tildes y mayúsculas.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Venden al por mayor en Caracas?</h3>
+      <p>Sí. Desde 100 unidades, con precio de fábrica y margen de hasta 200% para tu negocio. Mira <a href="/ventas-al-mayor">peluches al mayor</a>.</p>
+
+      <h2>Para cerrar</h2>
+      <p>Un peluche gigante se recuerda porque ocupa espacio: en la cama, en el sofá, en la foto. Elige la medida pensando en quién lo va a cargar y dónde va a vivir, no solo en el precio. Si te queda la duda, escríbenos por WhatsApp al +57 321 343 8063 o al +58 422 178 2843 y te ayudamos a escoger. También puedes ver todos los <a href="/peluches">peluches</a>, los <a href="/cojines">cojines</a> y la página de <a href="/ciudad/caracas">peluches en Caracas</a>.
+      </p>
+    `,
+    image: "/images/arreglos/peluches/21.webp",
+    category: "Peluches",
+    date: "2026-12-11",
+    author: "Fábrica de Peluches",
+    relatedProducts: [
+      { name: "Peluches Gigantes", href: "/peluches-gigantes" },
+      { name: "Peluches en Caracas", href: "/ciudad/caracas" },
+      { name: "Envíos y transportadoras", href: "/envios" },
+    ],
+  },
+  {
     slug: "nombres-para-peluches-tiernos",
     title: "50 Nombres para Peluches Tiernos y Bonitos: Guía Completa",
     description: "Descubre 50 nombres perfectos para tu peluche. Nombres de oso, gato, conejo, perro y muchos más. Ideal para regalar y consentir.",
