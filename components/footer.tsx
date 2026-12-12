@@ -147,9 +147,11 @@ export function Footer() {
             <h4 className="font-semibold mb-3">Ciudades</h4>
             <ul className="flex flex-wrap gap-x-4 gap-y-1">
               {[
-                ["Bogotá", "bogota"], ["Medellín", "medellin"], ["Cali", "cali"], ["Barranquilla", "barranquilla"],
-                ["Bucaramanga", "bucaramanga"], ["Cúcuta", "cucuta"], ["Caracas", "caracas"], ["Maracaibo", "maracaibo"],
-                ["Valencia", "valencia"], ["Barquisimeto", "barquisimeto"], ["Maracay", "maracay"], ["San Cristóbal", "san-cristobal"],
+                ["Bogotá", "bogota"], ["Medellín", "medellin"], ["Cali", "cali"], ["Cartagena", "cartagena"],
+                ["Barranquilla", "barranquilla"], ["Bucaramanga", "bucaramanga"], ["Cúcuta", "cucuta"],
+                ["Caracas", "caracas"], ["Maracaibo", "maracaibo"], ["Valencia", "valencia"],
+                ["Maracay", "maracay"], ["Margarita", "margarita"], ["Mérida", "merida"],
+                ["San Cristóbal", "san-cristobal"], ["Rubio", "rubio"], ["Trujillo", "trujillo"],
               ].map(([name, slug]) => (
                 <li key={slug}>
                   <Link href={`/ciudad/${slug}`} className="text-card/60 hover:text-primary text-sm transition-colors">{name}</Link>
