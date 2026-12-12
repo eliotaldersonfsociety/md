@@ -150,7 +150,7 @@ export default function PlushLandingPage({
               )}
 
               <div className="mt-6 flex flex-wrap items-end gap-3">
-                <span className="text-3xl font-bold text-primary">{sizePrice(size)}</span>
+                <span className="text-3xl font-bold text-foreground">{sizePrice(size)}</span>
                 {!size.usd && size.originalPrice ? (
                   <span className="pb-1 text-lg text-muted-foreground line-through">{price(size.originalPrice)}</span>
                 ) : null}
@@ -238,9 +238,7 @@ export default function PlushLandingPage({
             )}
           >
             <div>
-              <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-                Diseño propio
-              </span>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Diseño propio</p>
               <h2 className="mt-4 text-2xl font-bold text-foreground md:text-3xl">{plush.exclusive.headline}</h2>
               <p className="mt-3 leading-relaxed text-muted-foreground">{plush.exclusive.text}</p>
               <div className="mt-6 grid gap-4 sm:grid-cols-3">
@@ -272,9 +270,7 @@ export default function PlushLandingPage({
         <section id="ocasiones" className="pb-12 md:pb-16">
           <div className="container mx-auto px-4">
             <div className="mb-8 text-center">
-              <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-                El momento
-              </span>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">El momento</p>
               <h2 className="mt-4 text-2xl font-bold text-foreground md:text-3xl">Para qué ocasión se compra</h2>
               <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
                 El mismo {plush.noun ?? "producto"}, en el momento en que se entrega.
@@ -323,9 +319,7 @@ export default function PlushLandingPage({
       <section id="incluye" className="bg-muted/30 py-14 md:py-20">
         <div className="container mx-auto px-4">
           <div className="mb-10 text-center">
-            <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-              Qué incluye
-            </span>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Qué incluye</p>
             <h2 className="mt-4 text-3xl font-bold text-foreground md:text-4xl">Lo que llega cuando lo pides</h2>
             <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
               Tal como sale en las fotos: el peluche, su presentación y lo que le quieras agregar.
@@ -353,9 +347,7 @@ export default function PlushLandingPage({
         <div className="container mx-auto px-4">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
-              <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-                De qué está hecho
-              </span>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">De qué está hecho</p>
               <h2 className="mt-4 text-3xl font-bold text-foreground md:text-4xl">Materiales y detalles</h2>
               <p className="mt-3 text-muted-foreground">
                 Lo que ves en la foto es lo que recibes: la misma tela, el mismo relleno y el mismo diseño.
@@ -387,9 +379,7 @@ export default function PlushLandingPage({
       <section id="galeria" className="bg-muted/30 py-14 md:py-20">
         <div className="container mx-auto px-4">
           <div className="mb-10 text-center">
-            <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-              Galería
-            </span>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Galería</p>
             <h2 className="mt-4 text-3xl font-bold text-foreground md:text-4xl">Así se ve en la vida diaria</h2>
             <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
               Para ella, en pareja y para los niños: tres formas de entregarlo.
@@ -420,9 +410,7 @@ export default function PlushLandingPage({
       <section id="tamanos" className="py-14 md:py-20">
         <div className="container mx-auto px-4">
           <div className="mb-10 text-center">
-            <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-              Tamaños
-            </span>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Tamaños</p>
             <h2 className="mt-4 text-3xl font-bold text-foreground md:text-4xl">Cuánto mide y cuánto cuesta</h2>
             <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">{plush.sizeNote}</p>
           </div>
@@ -454,9 +442,7 @@ export default function PlushLandingPage({
       <section className="bg-muted/30 py-14 md:py-20">
         <div className="container mx-auto px-4">
           <div className="mb-10 text-center">
-            <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-              Para quién es
-            </span>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Para quién es</p>
             <h2 className="mt-4 text-3xl font-bold text-foreground md:text-4xl">Ocasiones en las que funciona</h2>
           </div>
           <div className="grid gap-5 md:grid-cols-3">
@@ -499,9 +485,7 @@ export default function PlushLandingPage({
       <section id="faq" className="bg-muted/30 py-14 md:py-20">
         <div className="container mx-auto px-4">
           <div className="mb-10 text-center">
-            <span className="inline-block rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
-              Preguntas
-            </span>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Preguntas</p>
             <h2 className="mt-4 text-3xl font-bold text-foreground md:text-4xl">Lo que más nos preguntan</h2>
           </div>
           <div className="mx-auto max-w-3xl space-y-3">
