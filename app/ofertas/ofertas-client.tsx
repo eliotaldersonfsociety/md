@@ -795,7 +795,7 @@ onClick={() => {
                       <div className="absolute bottom-0 left-0 right-0 p-1.5 bg-gradient-to-t from-black/70 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                         <div className="flex items-center gap-1">
                           <Button
-                            className={`shrink-0 h-8 w-8 md:h-8 md:w-auto md:px-3 md:text-xs transition-all ${addedProducts[product.id] ? 'bg-green-500 hover:bg-green-600' : purchaseMode === "wholesale" ? 'bg-green-600 hover:bg-green-700' : 'bg-primary hover:bg-primary/90'}`}
+                            className={`shrink-0 h-8 w-8 md:h-8 md:w-auto md:px-3 md:text-xs transition-all ${addedProducts[product.id] ? 'bg-green-500 hover:bg-green-600' : purchaseMode === "wholesale" ? 'bg-green-600 hover:bg-green-700' : 'bg-[#1a1618] hover:bg-[#1a1618]/90'}`}
                             size="icon"
                             onClick={() => handleAddToCart(product)}
                             disabled={getStockDisabled(product)}
@@ -1038,5 +1038,4 @@ onClick={() => {
     </main>
   )
 }
-
 
