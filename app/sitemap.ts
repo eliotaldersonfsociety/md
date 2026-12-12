@@ -5,6 +5,8 @@ import { getAllPosts } from "@/lib/blog-data"
 import { getAllCities } from "@/lib/cities-data"
 import { allProducts } from "@/lib/products-data"
 import { buildProductSlug } from "@/lib/slugify"
+import { plushLandings } from "@/lib/plush-landings"
+import { getLineLandings } from "@/lib/line-landings"
 
 const LAST_MOD = new Date()
 
@@ -112,6 +114,29 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!p.category || !p.name) continue
     sitemap.push({
       url: `${BASE_URL}/${p.category.toLowerCase()}/${buildProductSlug(p.name)}`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    })
+  }
+
+  // Landings de producto (peluches, cojines y cervicales).
+  for (const plush of plushLandings) {
+    sitemap.push({
+      url: `${BASE_URL}/peluche/${plush.slug}`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    })
+  }
+  for (const item of getLineLandings("cojines")) {
+    sitemap.push({
+      url: `${BASE_URL}/cojin/${item.slug}`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    })
+  }
+  for (const item of getLineLandings("cervicales")) {
+    sitemap.push({
+      url: `${BASE_URL}/cervical/${item.slug}`,
       changeFrequency: "weekly",
       priority: 0.8,
     })
