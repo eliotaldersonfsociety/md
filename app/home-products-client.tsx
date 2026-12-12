@@ -587,31 +587,12 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                             )}
                           </div>
 
-                          <div className="absolute top-2 left-2">
-                            <Button
-                              aria-label={addedProducts[product.id] ? 'Producto agregado' : 'Agregar al carrito'}
-                              className={cn(
-                                "shrink-0 h-7 w-7 md:h-8 md:w-8 transition-all",
-                                addedProducts[product.id]
-                                  ? 'bg-green-500 hover:bg-green-600'
-                                  : 'bg-white text-black hover:bg-white/90'
-                              )}
-                              size="icon"
-                              onClick={(e) => { e.stopPropagation(); handleAddToCart(product) }}
-                            >
-                              {addedProducts[product.id] ? (
-                                <Check className="h-3.5 w-3.5" />
-                              ) : (
-                                <ShoppingCart className="h-3.5 w-3.5" />
-                              )}
-                            </Button>
-                          </div>
 
                           <button
                             aria-label={favorites.includes(product.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'}
                             onClick={(e) => { e.stopPropagation(); toggleFavorite(product.id) }}
                             className={cn(
-                              "absolute top-2 right-2 p-1.5 rounded-full transition-all opacity-80 hover:opacity-100",
+                              "absolute top-1.5 right-1.5 p-2.5 rounded-full transition-all opacity-90 hover:opacity-100",
                               favorites.includes(product.id)
                                 ? "bg-primary text-white"
                                 : "bg-white/80 hover:bg-white text-gray-600"
@@ -619,47 +600,19 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                           >
                             <Heart
                               className={cn(
-                                "h-3.5 w-3.5",
+                                "h-4 w-4",
                                 favorites.includes(product.id) && "fill-current"
                               )}
                             />
                           </button>
 
-                          <div className="absolute bottom-0 left-0 right-0 p-1.5 bg-gradient-to-t from-black/70 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-                            <div className="flex items-center justify-end gap-1">
-                              <Button
-                                className="h-7 md:h-9 px-2 md:px-4 text-white bg-green-600 hover:bg-green-700 transition-all text-[10px] md:text-sm shrink-0"
-                                size="sm"
-                                onClick={(e) => {
-                                  e.stopPropagation()
-                                  setWhatsAppMessage(buildWhatsAppMessage(product, selectedVariant, currentPrice, purchaseMode, getQuantity(product.id), isColombia))
-                                  setIsWhatsAppOpen(true)
-                                }}
-                              >
-                                <span className="truncate">WhatsApp</span>
-                              </Button>
-                              {!hasWrongMercadoLibreListing(product.name) && (
-                              <Button
-                                className="h-7 md:h-9 px-2 md:px-4 text-black bg-[#FFE600] hover:bg-[#FFE600]/90 transition-all text-[10px] md:text-sm shrink-0"
-                                size="sm"
-                                onClick={(e) => {
-                                  e.stopPropagation()
-                                  const url = product.mercadolibre_url || `https://www.mercadolibre.com.co/jm/search?as_word=${encodeURIComponent(product.name)}`
-                                  window.open(url, '_blank')
-                                }}
-                              >
-                                <span className="truncate font-medium">Mercado Libre</span>
-                              </Button>
-                              )}
-                            </div>
-                          </div>
                         </div>
 
                         <div className="p-2.5">
                           <span className="text-[10px] text-primary font-medium uppercase tracking-wide">
                             {product.category}
                           </span>
-                          <h3 className="font-semibold text-sm mt-0.5 line-clamp-2 leading-tight">
+                          <h3 className="font-medium text-[15px] mt-0.5 line-clamp-2 leading-snug text-foreground">
                             {product.name}
                           </h3>
 
@@ -701,11 +654,11 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
 
                           {showVariantSelect && (
                             <div className="mt-1.5">
-                              <p className="text-[10px] text-muted-foreground mb-0.5">Tamaño:</p>
+                              
                               <select
                                 value={selectedVariant?.id || variantOptions[0]?.id || ""}
                                 onChange={(e) => { e.stopPropagation(); setSelectedVariants(prev => ({ ...prev, [product.id]: e.target.value })) }}
-                                className="w-full text-[10px] border border-border rounded bg-white px-1.5 py-1"
+                                className="w-full h-10 text-sm border border-border rounded-md bg-white px-2"
                               >
                                 {Array.from(new Map(variantOptions.map(v => [v.label, v])).values()).map((variant) => (
                                   <option key={variant.id} value={variant.id}>{variant.label}</option>
@@ -717,8 +670,8 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                           <div className="flex items-center justify-between gap-1 mt-2 flex-wrap">
                             <div className="flex items-center gap-2">
                               <span className={cn(
-                                "text-base font-bold",
-                                purchaseMode === "wholesale" ? "text-green-600" : "text-primary"
+                                "text-lg font-semibold",
+                                purchaseMode === "wholesale" ? "text-green-600" : "text-foreground"
                               )}>
                                 {formatPriceCurrency(currentPrice, isColombia)}
                               </span>
@@ -740,10 +693,9 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 onClick={(e) => e.stopPropagation()}
-                                className="mt-2 block rounded border border-border px-2 py-1.5 text-[11px] text-foreground hover:bg-muted/50"
+                                className="mt-1 flex min-h-9 items-center text-[11px] leading-tight text-muted-foreground underline-offset-2 hover:underline"
                               >
-                                <span className="font-medium">1 metro: {meter.label}</span>
-                                <span className="block text-muted-foreground">Cotizar por WhatsApp</span>
+                                <span><span className="font-medium text-foreground">1 m: {meter.label}</span><span className="hidden sm:inline"> · </span><span className="block sm:inline">Cotizar por WhatsApp</span></span>
                               </a>
                             )
                           })()}
@@ -771,6 +723,45 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                                 <span className="text-xs">+</span>
                               </Button>
                             </div>
+                          )}
+
+                          <div className="mt-2 flex items-center gap-2">
+                            <Button
+                              aria-label={addedProducts[product.id] ? 'Producto agregado' : 'Agregar al carrito'}
+                              className={cn(
+                                "h-11 min-w-0 flex-1 px-2 text-sm transition-all text-white",
+                                addedProducts[product.id] ? "bg-green-600 hover:bg-green-700" : "bg-[#1a1618] hover:bg-[#1a1618]/90"
+                              )}
+                              onClick={(e) => { e.stopPropagation(); handleAddToCart(product) }}
+                            >
+                              {addedProducts[product.id] ? <Check className="hidden h-4 w-4 sm:block" /> : <ShoppingCart className="hidden h-4 w-4 sm:block" />}
+                              <span className="truncate sm:ml-1.5">{addedProducts[product.id] ? "Agregado" : "Agregar"}</span>
+                            </Button>
+                            <Button
+                              aria-label="Pedir por WhatsApp"
+                              variant="outline"
+                              className="h-11 w-11 shrink-0 p-0 border-green-600 text-green-700 hover:bg-green-50"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                setWhatsAppMessage(buildWhatsAppMessage(product, selectedVariant, currentPrice, purchaseMode, getQuantity(product.id), isColombia))
+                                setIsWhatsAppOpen(true)
+                              }}
+                            >
+                              <MessageCircle className="h-5 w-5" />
+                            </Button>
+                          </div>
+                          {!hasWrongMercadoLibreListing(product.name) && (
+                            <button
+                              type="button"
+                              className="mt-1 min-h-9 text-[11px] text-muted-foreground underline-offset-2 hover:underline"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                const url = product.mercadolibre_url || `https://www.mercadolibre.com.co/jm/search?as_word=${encodeURIComponent(product.name)}`
+                                window.open(url, '_blank')
+                              }}
+                            >
+                              Ver en Mercado Libre
+                            </button>
                           )}
                         </div>
                       </div>
