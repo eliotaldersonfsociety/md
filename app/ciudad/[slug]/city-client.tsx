@@ -145,7 +145,7 @@ export default function CityClient({ city, content }: CityClientProps) {
                       </div>
                     </div>
                     <Button
-                      className="w-full mt-3 rounded-full bg-primary hover:bg-primary/90"
+                      className="w-full mt-3 rounded-full bg-[#1a1618] hover:bg-[#1a1618]/90"
                       onClick={() => openWhatsApp(product.name)}
                     >
                       <MessageCircle className="h-4 w-4 mr-2" />
@@ -158,7 +158,7 @@ export default function CityClient({ city, content }: CityClientProps) {
           </div>
 
           <div className="text-center mt-12">
-            <Button asChild size="lg" className="rounded-full px-8 bg-primary hover:bg-primary/90">
+            <Button asChild size="lg" className="rounded-full px-8 bg-[#1a1618] hover:bg-[#1a1618]/90">
               <Link href="/peluches">
                 Ver Todos los Peluches <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
@@ -241,7 +241,7 @@ export default function CityClient({ city, content }: CityClientProps) {
               <p className="text-muted-foreground mb-4">
                 Peluches románticos y cojines con mensajes de amor para sorprender a esa persona especial en {city.name}.
               </p>
-              <Button asChild className="w-full rounded-full bg-primary hover:bg-primary/90">
+              <Button asChild className="w-full rounded-full bg-[#1a1618] hover:bg-[#1a1618]/90">
                 <Link href="/san-valentin">Ver opciones <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
@@ -254,7 +254,7 @@ export default function CityClient({ city, content }: CityClientProps) {
               <p className="text-muted-foreground mb-4">
                 Peluches personalizados y cojines con frases especiales para cumpleaños inolvidables en {city.name}.
               </p>
-              <Button asChild className="w-full rounded-full bg-primary hover:bg-primary/90">
+              <Button asChild className="w-full rounded-full bg-[#1a1618] hover:bg-[#1a1618]/90">
                 <Link href="/cumpleanos">Ver opciones <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
@@ -267,7 +267,7 @@ export default function CityClient({ city, content }: CityClientProps) {
               <p className="text-muted-foreground mb-4">
                 Peluches con logo y regalos corporativos para clientes y colaboradores en {city.name}.
               </p>
-              <Button asChild className="w-full rounded-full bg-primary hover:bg-primary/90">
+              <Button asChild className="w-full rounded-full bg-[#1a1618] hover:bg-[#1a1618]/90">
                 <Link href="/empresas">Ver opciones <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </div>
@@ -468,7 +468,7 @@ export function CityLocal({ city, content }: { city: City; content: CityContent 
               >
                 <h3 className="text-xl font-bold text-foreground mb-3">{angle.title}</h3>
                 <p className="text-muted-foreground mb-6 flex-1">{angle.text}</p>
-                <Button asChild className="w-full rounded-full bg-primary hover:bg-primary/90">
+                <Button asChild className="w-full rounded-full bg-[#1a1618] hover:bg-[#1a1618]/90">
                   <Link href={angle.href}>
                     {angle.cta} <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
