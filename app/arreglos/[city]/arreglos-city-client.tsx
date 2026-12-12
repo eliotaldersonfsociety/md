@@ -126,11 +126,6 @@ export default function ArreglosCityClient({ city }: ArreglosCityClientProps) {
                         <span className="text-xl font-bold text-primary">
                           ${product.price.toLocaleString("es-CO")}
                         </span>
-                        {product.originalPrice && (
-                          <span className="text-sm text-muted-foreground line-through ml-2">
-                            ${product.originalPrice.toLocaleString("es-CO")}
-                          </span>
-                        )}
                       </div>
                     </div>
                     <Button
