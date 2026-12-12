@@ -579,7 +579,7 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                                 NUEVO
                               </span>
                             )}
-                            {product.isSale && product.originalPrice && (
+                            {false && (
                               <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
                                 -{Math.round((1 - product.price / product.originalPrice) * 100)}%
                               </span>
