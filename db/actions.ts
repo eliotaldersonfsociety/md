@@ -1189,6 +1189,16 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
     410: { name: "Cervical Te Extraño" },
     420: { image: "/images/cervicales/19.webp" },
   }
+  // Mimi, Milo y Bubu: el "#4 - 100cm" no es una opcion verificada (150.000 COP contradice los
+  // 85.000 COP confirmados por el dueño). El metro se consulta por WhatsApp, no se vende en carrito.
+  for (const product of productMap.values()) {
+    if (![101, 102, 103].includes(product.id)) continue
+    const removed = (product.variants || []).filter((v: any) => /#4/.test(v.label))
+    if (removed.length === 0) continue
+    product.variants = (product.variants || []).filter((v: any) => !/#4/.test(v.label))
+    product.stock -= removed.reduce((sum: number, v: any) => sum + (v.stock || 0), 0)
+  }
+
   for (const product of productMap.values()) {
     const fix = CATALOG_DISPLAY_FIXES[product.id]
     if (!fix) continue
@@ -2106,4 +2116,4 @@ export async function getAllCategories() {
   })
 
   return (result as any).rows as { id: number; name: string; slug: string }[]
-}
+    }
