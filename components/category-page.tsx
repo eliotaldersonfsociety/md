@@ -345,7 +345,7 @@ const handleAddToCart = (product: Product) => {
               <Button onClick={() => { setSearchQuery(""); setSelectedCategory("Todos"); setPriceRange([0, 100000]); setShowOnlyNew(false); setShowOnlySale(false); }}>Ver todos los productos</Button>
             </div>
           ) : (
-            <div className={cn("grid gap-6", gridCols === 3 ? "grid-cols-2 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4")}>
+            <div className={cn("grid gap-3 md:gap-6", gridCols === 3 ? "grid-cols-2 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4")}>
               {filteredProducts.map((product) => {
                 const currentPrice = getProductPrice(product)
                 const selectedVariant = getSelectedVariant(product)
@@ -361,54 +361,18 @@ const handleAddToCart = (product: Product) => {
                          {product.badge && <span className={cn("text-white text-xs font-bold px-3 py-1 rounded-full", product.badgeColor || "bg-accent")}>{product.badge.toUpperCase()}</span>}
                          
                        </div>
-                        <div className="absolute top-3 left-3">
-                            <Button aria-label={addedProducts[product.id] ? 'Producto agregado' : 'Agregar al carrito'} className={`shrink-0 h-8 w-8 md:h-8 md:w-auto md:px-3 md:text-xs transition-all ${addedProducts[product.id] ? 'bg-green-500 hover:bg-green-600' : 'bg-white hover:bg-white/90 text-[#1a1618]'}`} size="icon" onClick={(e) => { e.stopPropagation(); handleAddToCart(product); }}>
-                              {addedProducts[product.id] ? <Check className="h-4 w-4" /> : <ShoppingCart className="h-4 w-4" />}
-                              <span className="hidden md:inline ml-1 text-xs">Agregar</span>
-                             </Button>
-                        </div>
-                        <button aria-label={favorites.includes(product.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'} onClick={() => toggleFavorite(product.id)} className={cn("absolute top-3 right-3 p-2 rounded-full transition-all", favorites.includes(product.id) ? "bg-primary text-white" : "bg-white/80 hover:bg-white text-gray-600")}>
+                        <button aria-label={favorites.includes(product.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'} onClick={() => toggleFavorite(product.id)} className={cn("absolute top-2 right-2 p-2.5 rounded-full transition-all", favorites.includes(product.id) ? "bg-primary text-white" : "bg-white/80 hover:bg-white text-gray-600")}>
                          <Heart className={cn("h-5 w-5", favorites.includes(product.id) && "fill-current")} />
                        </button>
-                        <div className="absolute bottom-0 left-0 right-0 p-1.5 bg-gradient-to-t from-black/70 to-transparent opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
-                          <div className="flex items-center justify-end gap-1">
-                             <Button
-                               className="h-7 md:h-9 px-2 md:px-4 text-white bg-green-600 hover:bg-green-700 transition-all text-[10px] md:text-sm shrink-0"
-                               size="sm"
-                               onClick={(e) => {
-                                 e.stopPropagation()
-                                 setWhatsAppMessage(encodeURIComponent(`Hola, quiero pedir: ${product.name}${selectedVariant?.label ? ` - ${selectedVariant.label}` : ""}\nPrecio: ${formatPrice(currentPrice)}`))
-                                 setIsWhatsAppOpen(true)
-                               }}
-                             >
-                               <MessageCircle className="h-4 w-4 md:mr-1.5" />
-                               <span className="truncate">WhatsApp</span>
-                             </Button>
-                             {!hasWrongMercadoLibreListing(product.name) && (
-                             <Button
-                               className="h-7 md:h-9 px-2 md:px-4 text-black bg-[#FFE600] hover:bg-[#FFE600]/90 transition-all text-[10px] md:text-sm shrink-0"
-                               size="sm"
-                               onClick={(e) => {
-                                 e.stopPropagation()
-                                 const url = product.mercadolibre_url || `https://www.mercadolibre.com.co/jm/search?as_word=${encodeURIComponent(product.name)}`
-                                 window.open(url, '_blank')
-                               }}
-                             >
-                               <span className="truncate font-medium">MercadoLibre</span>
-                             </Button>
-                             )}
-                           </div>
-                        </div>
                      </div>
-                    <div className="p-4">
-                      <span className="text-xs text-primary font-medium uppercase tracking-wide">{product.category}</span>
-                      <h3 className="font-semibold text-lg mt-1 group-hover:text-primary transition-colors">{product.name}</h3>
-                      {product.features && <div className="flex flex-wrap gap-1 mt-2">{product.features.map((feature, idx) => <span key={idx} className="text-xs bg-muted/50 text-muted-foreground px-2 py-0.5 rounded">{feature}</span>)}</div>}
+                    <div className="p-3 md:p-4">
+                      <span className="text-[11px] text-primary font-medium uppercase tracking-wide">{product.category}</span>
+                      <h3 className="font-medium text-base md:text-lg leading-snug mt-0.5 text-foreground">{product.name}</h3>
                       
                       {/* CORRECCIÓN: Renderizar el stock de la variante activa dinámicamente */}
-                      {(selectedVariant?.stock !== undefined || product.stock !== undefined) && (
+                      {(selectedVariant?.stock !== undefined || product.stock !== undefined) && activeStock <= 0 && (
                         <div className="text-xs text-muted-foreground mt-2">
-                          {activeStock > 0 ? `Disponible: ${activeStock} unidades` : 'Agotado'}
+                          {activeStock > 0 ? '' : 'Agotado'}
                         </div>
                       )}
 
@@ -424,11 +388,11 @@ const handleAddToCart = (product: Product) => {
                        {product.adultVariants && product.childVariants && variantTypes[product.id]
                          ? getCurrentVariants(product).length > 0 && (
                              <div className="mb-3">
-                               <p className="text-xs text-muted-foreground mb-1.5">Tamaño:</p>
+                               
                                <select
                                  value={selectedVariant?.id || getCurrentVariants(product)[0]?.id || ""}
                                  onChange={(e) => setSelectedVariants(prev => ({ ...prev, [product.id]: e.target.value }))}
-                                 className="w-full text-xs border border-border rounded bg-white px-2 py-1.5"
+                                 className="w-full h-10 text-sm border border-border rounded-md bg-white px-2"
                                >
                                  {Array.from(new Map(getCurrentVariants(product).map(v => [v.label, v])).values()).map((variant) => (
                                    <option key={variant.id} value={variant.id}>{variant.label}</option>
@@ -438,11 +402,11 @@ const handleAddToCart = (product: Product) => {
                            )
                          : product.variants && product.variants.length > 0 && (
                              <div className="mb-3">
-                               <p className="text-xs text-muted-foreground mb-1.5">Opción:</p>
+                               
                                <select
                                  value={selectedVariant?.id || product.variants![0]?.id || ""}
                                  onChange={(e) => setSelectedVariants(prev => ({ ...prev, [product.id]: e.target.value }))}
-                                 className="w-full text-xs border border-border rounded bg-white px-2 py-1.5"
+                                 className="w-full h-10 text-sm border border-border rounded-md bg-white px-2"
                                >
                                  {Array.from(new Map(product.variants.map(v => [v.label, v])).values()).map((variant) => (
                                    <option key={variant.id} value={variant.id}>{variant.label}</option>
@@ -452,7 +416,7 @@ const handleAddToCart = (product: Product) => {
                            )}
                        <div className="flex items-center gap-2 mb-3 flex-wrap">
                          <div className="flex items-center gap-2">
-                           <span className="text-xl font-bold text-primary">{formatPrice(currentPrice)}</span>
+                           <span className="text-lg md:text-xl font-semibold text-foreground">{formatPrice(currentPrice)}</span>
                            
                          </div>
                        </div>
@@ -465,13 +429,50 @@ const handleAddToCart = (product: Product) => {
                              href={meter.href}
                              target="_blank"
                              rel="noopener noreferrer"
-                             className="mb-3 block rounded-md border border-border px-3 py-2 text-xs text-foreground hover:bg-muted/50"
+                             onClick={(e) => e.stopPropagation()}
+                             className="mb-3 flex min-h-9 items-center text-xs text-muted-foreground underline-offset-2 hover:underline"
                            >
-                             <span className="font-medium">1 metro: {meter.label}</span>
-                             <span className="block text-muted-foreground">Cotizar por WhatsApp</span>
+                             <span><span className="font-medium text-foreground">1 m: {meter.label}</span><span className="hidden sm:inline"> · </span><span className="block sm:inline">Cotizar por WhatsApp</span></span>
                            </a>
                          )
                        })()}
+                       <div className="mt-3 flex items-center gap-2">
+                         <Button
+                           aria-label={addedProducts[product.id] ? 'Producto agregado' : 'Agregar al carrito'}
+                           className={`h-11 min-w-0 flex-1 px-2 text-sm transition-all ${addedProducts[product.id] ? 'bg-green-600 hover:bg-green-700 text-white' : 'bg-[#1a1618] hover:bg-[#1a1618]/90 text-white'}`}
+                           onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleAddToCart(product); }}
+                         >
+                           {addedProducts[product.id] ? <Check className="hidden h-4 w-4 sm:block" /> : <ShoppingCart className="hidden h-4 w-4 sm:block" />}
+                           <span className="truncate sm:ml-1.5">{addedProducts[product.id] ? 'Agregado' : 'Agregar'}</span>
+                         </Button>
+                         <Button
+                           aria-label="Pedir por WhatsApp"
+                           variant="outline"
+                           className="h-11 w-11 shrink-0 p-0 border-green-600 text-green-700 hover:bg-green-50"
+                           onClick={(e) => {
+                             e.preventDefault()
+                             e.stopPropagation()
+                             setWhatsAppMessage(encodeURIComponent(`Hola, quiero pedir: ${product.name}${selectedVariant?.label ? ` - ${selectedVariant.label}` : ""}\nPrecio: ${formatPrice(currentPrice)}`))
+                             setIsWhatsAppOpen(true)
+                           }}
+                         >
+                           <MessageCircle className="h-5 w-5" />
+                         </Button>
+                       </div>
+                       {!hasWrongMercadoLibreListing(product.name) && (
+                         <button
+                           type="button"
+                           className="mt-1 min-h-9 text-xs text-muted-foreground underline-offset-2 hover:underline"
+                           onClick={(e) => {
+                             e.preventDefault()
+                             e.stopPropagation()
+                             const url = product.mercadolibre_url || `https://www.mercadolibre.com.co/jm/search?as_word=${encodeURIComponent(product.name)}`
+                             window.open(url, '_blank')
+                           }}
+                         >
+                           Ver en Mercado Libre
+                         </button>
+                       )}
                        {/* CORRECCIÓN: Validar el stock dinámico para el mensaje de urgencia */}
                        {stockPerVariant && activeStock !== undefined && activeStock > 0 && activeStock < 10 && (
                          <p className="text-xs text-orange-600 mt-1">Quedan pocas unidades de esta opción</p>
@@ -511,4 +512,4 @@ const handleAddToCart = (product: Product) => {
       <WhatsAppModal isOpen={isWhatsAppOpen} onClose={() => setIsWhatsAppOpen(false)} message={whatsAppMessage} />
     </main>
   )
-                      }
+}
