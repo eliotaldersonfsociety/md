@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation"
 import { getProductBySlug, getProductsWithVariantsFromDB, getVariantsByProductId } from "@/db/actions"
 import { allProducts, type Product } from "@/lib/products-data"
 import ProductPageClient from "@/components/product-page-client"
+import { getMercadoLibreUrl } from "@/lib/mercadolibre"
 
 function buildProductSlug(name: string): string {
   if (!name) return ""
@@ -163,5 +164,12 @@ export default async function ProductPage({ params }: { params: Promise<{ catego
       category: p.category || categoryLower,
     }))
 
-  return <ProductPageClient product={productWithStock as any} relatedProducts={relatedProducts} productSlug={slug} />
+  return (
+    <ProductPageClient
+      product={productWithStock as any}
+      relatedProducts={relatedProducts}
+      productSlug={slug}
+      mercadoLibreUrl={getMercadoLibreUrl((productWithStock as any).name)}
+    />
+  )
 }
