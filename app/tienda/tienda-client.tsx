@@ -557,7 +557,7 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                             NUEVO
                           </span>
                         )}
-                        {product.isSale && product.originalPrice && (
+                        {false && (
                           <span className="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full">
                             -{Math.round((1 - product.price / product.originalPrice) * 100)}%
                           </span>
