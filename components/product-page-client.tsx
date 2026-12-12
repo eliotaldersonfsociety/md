@@ -354,7 +354,7 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                 <Link
                   key={related.id}
                   href={`/${related.category}/${buildProductSlug(related.name)}`}
-                  className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border"
+                  className="group bg-card rounded-xl overflow-hidden border border-border transition-colors hover:border-primary"
                 >
                   <div className="relative aspect-square bg-gray-50">
                     <Image
