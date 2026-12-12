@@ -14,7 +14,7 @@ import { WhatsAppModal } from "@/components/whatsapp-modal"
 import { ProductExtra } from "@/components/product-extra"
 import { JsonLd, productSchema, breadcrumbSchema } from "@/components/json-ld"
 import { buildProductSlug } from "@/lib/slugify"
-import { oneMeterInquiry } from "@/lib/pricing"
+import { oneMeterInquiry, ownerPrice, formatMoney } from "@/lib/pricing"
 import { ChevronRight, ShoppingCart, MessageCircle, Check, Minus, Plus } from "lucide-react"
 import { cn } from "@/lib/utils"
 
@@ -82,7 +82,15 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
       ? product.adultVariants
       : product.variants
 
-  const activeVariant = currentVariants?.find(v => v.id === selectedVariant) || currentVariants?.[0]
+  const METER_ID = "__metro__"
+  const meterMoney = ownerPrice(product.name, "1 metro", isColombia ? "COP" : "USD")
+  type SizeOption = { id: string; label: string; price: number; stock?: number; isMeter: boolean }
+  const sizeOptions: SizeOption[] = [
+    ...(currentVariants || []).map((v) => ({ id: v.id, label: v.label, price: v.price, stock: v.stock, isMeter: false })),
+    ...(meterMoney ? [{ id: METER_ID, label: "1 metro", price: meterMoney.amount, isMeter: true }] : []),
+  ]
+  const activeVariant = sizeOptions.find(v => v.id === selectedVariant) || sizeOptions[0]
+  const isMeter = activeVariant?.isMeter === true
   const displayPrice = activeVariant?.price || product.price
   const displayStock = activeVariant?.stock ?? product.stock ?? 0
 
@@ -93,6 +101,7 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
   }, [currentVariants, selectedVariant])
 
   const handleAddToCart = () => {
+    if (isMeter) return
     const finalPrice = activeVariant?.price || product.price
     addToCart({
       id: activeVariant ? parseInt(`${product.id}${activeVariant.id.replace(/\D/g, '')}`) : product.id,
@@ -111,6 +120,12 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
     const finalPrice = activeVariant?.price || product.price
     const variantLabel = activeVariant ? ` - ${activeVariant.label}` : ""
     const message = `Hola, quiero pedir: ${product.name}${variantLabel}\nPrecio: ${formatPriceCurrency(finalPrice, isColombia)}\nCantidad: ${quantity}`
+    setWhatsAppMessage(encodeURIComponent(message))
+    setIsWhatsAppOpen(true)
+  }
+
+  const handleMeterWhatsApp = () => {
+    const message = `Hola, quiero cotizar ${product.name} de 1 metro\nPrecio publicado: ${meterMoney ? formatMoney(meterMoney) : ""}\n¿Tienen disponibilidad?`
     setWhatsAppMessage(encodeURIComponent(message))
     setIsWhatsAppOpen(true)
   }
@@ -198,20 +213,38 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                 {product.description || "Producto original de Fábrica de Peluches. Ideal para regalar en cumpleaños, aniversarios y ocasiones especiales."}
               </p>
 
-              {product.variants && product.variants.length > 0 && !product.adultVariants && (
+              {sizeOptions.length > 0 && !product.adultVariants && (
                 <div className="mb-6">
                   <label className="block text-sm font-medium text-foreground mb-2">Tamaño / Opción</label>
-                  <select
-                    value={selectedVariant}
-                    onChange={(e) => setSelectedVariant(e.target.value)}
-                    className="w-full max-w-xs border border-border rounded-lg bg-white px-4 py-2.5 text-sm"
-                  >
-                    {product.variants.map((variant) => (
-                      <option key={variant.id} value={variant.id}>
-                        {variant.label} - {formatPrice(variant.price)}
-                      </option>
+                  <div className="max-w-md space-y-2">
+                    {sizeOptions.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => setSelectedVariant(option.id)}
+                        aria-pressed={selectedVariant === option.id}
+                        className={cn(
+                          "flex min-h-12 w-full items-center justify-between gap-3 rounded-lg border px-4 py-3 text-left text-sm transition-colors",
+                          selectedVariant === option.id
+                            ? "border-[#1a1618] bg-[#1a1618]/5"
+                            : "border-border bg-white hover:border-[#1a1618]/40"
+                        )}
+                      >
+                        <span className="font-medium">
+                          {option.label}
+                          {option.isMeter ? " (a la medida)" : ""}
+                        </span>
+                        <span className="flex items-center gap-2 whitespace-nowrap">
+                          <span className="font-semibold">{formatPrice(option.price)}</span>
+                          {option.isMeter && (
+                            <span className="rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">
+                              cotizar
+                            </span>
+                          )}
+                        </span>
+                      </button>
                     ))}
-                  </select>
+                  </div>
                 </div>
               )}
 
@@ -263,23 +296,9 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                 </div>
               )}
 
-              {(() => {
-                const meter = oneMeterInquiry(product.name, isColombia)
-                if (!meter) return null
-                return (
-                  <a
-                    href={meter.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mb-6 block max-w-xs rounded-lg border border-border px-4 py-3 text-sm hover:bg-muted/50"
-                  >
-                    <span className="font-medium">1 metro: {meter.label}</span>
-                    <span className="block text-muted-foreground">Cotizar por WhatsApp</span>
-                  </a>
-                )
-              })()}
 
               <div className="flex items-center gap-4 mb-6">
+                {!isMeter && (
                 <div className="flex items-center border border-border rounded-lg">
                   <button
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -295,9 +314,12 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                     <Plus className="h-4 w-4" />
                   </button>
                 </div>
+                )}
 
                 <div className="text-sm text-muted-foreground">
-                  {displayStock > 0 ? (
+                  {isMeter ? (
+                    <span>Tamaño a la medida: confirmamos disponibilidad por WhatsApp</span>
+                  ) : displayStock > 0 ? (
                     <span className="text-green-600 font-medium">Disponible: {displayStock} unidades</span>
                   ) : (
                     <span className="text-red-500 font-medium">Agotado</span>
@@ -305,34 +327,51 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 mb-8">
-                <Button
-                  size="lg"
-                  className={cn("flex-1 gap-2", added ? "bg-green-500 hover:bg-green-600" : "bg-[#1a1618] hover:bg-[#1a1618]/90")}
-                  onClick={handleAddToCart}
-                  disabled={displayStock === 0}
-                >
-                  {added ? <Check className="h-5 w-5" /> : <ShoppingCart className="h-5 w-5" />}
-                  {added ? "Agregado" : "Agregar al Carrito"}
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="flex-1 gap-2 border-green-500 text-green-600 hover:bg-green-50"
-                  onClick={handleWhatsApp}
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  WhatsApp
-                </Button>
-                {mercadoLibreUrl ? (
+              <div className="mb-8">
+                {isMeter ? (
                   <Button
-                    size="lg"
-                    className="flex-1 gap-1 bg-[#FFE600] text-black hover:bg-[#FFE600]/90"
-                    onClick={() => window.open(mercadoLibreUrl, '_blank', 'noopener,noreferrer')}
+                    className="min-h-[52px] w-full gap-2 rounded-lg bg-[#1a1618] px-5 py-3 text-base font-semibold text-white hover:bg-[#1a1618]/90"
+                    onClick={handleMeterWhatsApp}
                   >
-                    MercadoLibre
+                    <MessageCircle className="h-5 w-5" />
+                    Cotizar 1 metro por WhatsApp
                   </Button>
-                ) : null}
+                ) : (
+                  <>
+                    <Button
+                      className={cn(
+                        "min-h-[52px] w-full gap-2 rounded-lg px-5 py-3 text-base font-semibold",
+                        added
+                          ? "bg-green-500 text-white hover:bg-green-600"
+                          : "bg-[#1a1618] text-white hover:bg-[#1a1618]/90"
+                      )}
+                      onClick={handleAddToCart}
+                      disabled={displayStock === 0}
+                    >
+                      {added ? <Check className="h-5 w-5" /> : <ShoppingCart className="h-5 w-5" />}
+                      {added ? "Agregado" : "Agregar al Carrito"}
+                    </Button>
+
+                    <div className="mt-3 flex flex-row gap-3">
+                      <Button
+                        variant="outline"
+                        className="min-h-12 flex-1 gap-2 rounded-lg border-green-500 bg-white px-3 py-2.5 text-sm font-medium text-green-600 hover:bg-green-50 hover:text-green-700"
+                        onClick={handleWhatsApp}
+                      >
+                        <MessageCircle className="h-4 w-4" />
+                        WhatsApp
+                      </Button>
+                      {mercadoLibreUrl ? (
+                        <Button
+                          className="min-h-12 flex-1 gap-2 rounded-lg border border-[#e6cf00] bg-[#FFE600] px-3 py-2.5 text-sm font-medium text-black hover:bg-[#FFE600]/90"
+                          onClick={() => window.open(mercadoLibreUrl, '_blank', 'noopener,noreferrer')}
+                        >
+                          MercadoLibre
+                        </Button>
+                      ) : null}
+                    </div>
+                  </>
+                )}
               </div>
 
               <div className="border-t pt-6 space-y-3">
@@ -402,7 +441,10 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
         </div>
       </section>
 
-      <ProductExtra name={product.name} category={product.category} description={product.description} price={product.price} variants={(product.variants || []).map((v) => ({ label: v.label, price: v.price }))} />
+      <ProductExtra name={product.name} category={product.category} description={product.description} price={product.price} variants={[
+          ...(product.variants || []).map((v) => ({ label: v.label, price: v.price })),
+          ...(meterMoney ? [{ label: "1 metro (cotizar por WhatsApp)", price: meterMoney.amount }] : []),
+        ]} />
 
       <Footer />
       <WhatsAppModal isOpen={isWhatsAppOpen} onClose={() => setIsWhatsAppOpen(false)} message={whatsAppMessage} />
