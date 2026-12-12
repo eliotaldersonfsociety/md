@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useCart } from "@/context/cart-context"
 import { allProducts } from "@/lib/products-data"
+import { hasWrongMercadoLibreListing, oneMeterInquiry } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
 import { useGeolocation, formatPriceCurrency } from "@/lib/geolocation"
 import { Product as ProductType, ProductVariant } from "@/components/category-page"
@@ -637,6 +638,7 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                               >
                                 <span className="truncate">WhatsApp</span>
                               </Button>
+                              {!hasWrongMercadoLibreListing(product.name) && (
                               <Button
                                 className="h-7 md:h-9 px-2 md:px-4 text-black bg-[#FFE600] hover:bg-[#FFE600]/90 transition-all text-[10px] md:text-sm shrink-0"
                                 size="sm"
@@ -648,6 +650,7 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                               >
                                 <span className="truncate font-medium">Mercado Libre</span>
                               </Button>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -727,6 +730,23 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                               </span>
                             )}
                           </div>
+
+                          {purchaseMode !== "wholesale" && (() => {
+                            const meter = oneMeterInquiry(product.name, isColombia)
+                            if (!meter) return null
+                            return (
+                              <a
+                                href={meter.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                                className="mt-2 block rounded border border-border px-2 py-1.5 text-[11px] text-foreground hover:bg-muted/50"
+                              >
+                                <span className="font-medium">1 metro: {meter.label}</span>
+                                <span className="block text-muted-foreground">Cotizar por WhatsApp</span>
+                              </a>
+                            )
+                          })()}
 
                           {purchaseMode === "wholesale" && (
                             <div className="flex items-center justify-center gap-1.5 mt-2">
