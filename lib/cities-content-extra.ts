@@ -1,6 +1,7 @@
 // Contenido propio de Cúcuta. Va aparte porque es la plaza de la fábrica y se
 // mantiene separada del archivo grande de ciudades para poder editarla sola.
 import type { CityContent } from "./cities-content"
+import { rest2CityContent } from "./cities-content-rest2"
 
 export const extraCityContent: Record<string, CityContent> = {
   cucuta: {
@@ -68,4 +69,5 @@ export const extraCityContent: Record<string, CityContent> = {
     ],
     nearby: ["san-cristobal", "rubio", "bogota", "medellin"],
   },
+  ...rest2CityContent,
 }
