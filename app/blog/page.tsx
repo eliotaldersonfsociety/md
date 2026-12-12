@@ -41,7 +41,7 @@ export default function BlogPage() {
             {posts.map((post) => (
               <article
                 key={post.slug}
-                className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border flex flex-col"
+                className="group bg-card rounded-xl overflow-hidden border border-border transition-colors hover:border-primary flex flex-col"
               >
                 <div className="relative aspect-video bg-gray-50">
                   <Image
