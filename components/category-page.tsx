@@ -15,6 +15,8 @@ import { Footer } from "@/components/footer"
 import { WhatsAppModal } from "@/components/whatsapp-modal"
 import { buildProductSlug } from "@/lib/slugify"
 import { allProducts } from "@/lib/products-data"
+import { hasWrongMercadoLibreListing } from "@/lib/pricing"
+import { oneMeterInquiry } from "@/lib/pricing"
 import { JsonLd, itemListSchema, breadcrumbSchema } from "@/components/json-ld"
 
 const fallbackCategoryById = new Map<number, string>()
@@ -382,6 +384,7 @@ const handleAddToCart = (product: Product) => {
                                <MessageCircle className="h-4 w-4 md:mr-1.5" />
                                <span className="truncate">WhatsApp</span>
                              </Button>
+                             {!hasWrongMercadoLibreListing(product.name) && (
                              <Button
                                className="h-7 md:h-9 px-2 md:px-4 text-black bg-[#FFE600] hover:bg-[#FFE600]/90 transition-all text-[10px] md:text-sm shrink-0"
                                size="sm"
@@ -393,6 +396,7 @@ const handleAddToCart = (product: Product) => {
                              >
                                <span className="truncate font-medium">MercadoLibre</span>
                              </Button>
+                             )}
                            </div>
                         </div>
                      </div>
@@ -453,6 +457,21 @@ const handleAddToCart = (product: Product) => {
                          </div>
                        </div>
                       
+                       {(() => {
+                         const meter = oneMeterInquiry(product.name, isColombia)
+                         if (!meter) return null
+                         return (
+                           <a
+                             href={meter.href}
+                             target="_blank"
+                             rel="noopener noreferrer"
+                             className="mb-3 block rounded-md border border-border px-3 py-2 text-xs text-foreground hover:bg-muted/50"
+                           >
+                             <span className="font-medium">1 metro: {meter.label}</span>
+                             <span className="block text-muted-foreground">Cotizar por WhatsApp</span>
+                           </a>
+                         )
+                       })()}
                        {/* CORRECCIÓN: Validar el stock dinámico para el mensaje de urgencia */}
                        {stockPerVariant && activeStock !== undefined && activeStock > 0 && activeStock < 10 && (
                          <p className="text-xs text-orange-600 mt-1">Quedan pocas unidades de esta opción</p>
@@ -492,4 +511,4 @@ const handleAddToCart = (product: Product) => {
       <WhatsAppModal isOpen={isWhatsAppOpen} onClose={() => setIsWhatsAppOpen(false)} message={whatsAppMessage} />
     </main>
   )
-}
+                      }
