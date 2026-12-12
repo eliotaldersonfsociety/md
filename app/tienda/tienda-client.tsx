@@ -299,54 +299,52 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
     <main className="min-h-screen bg-background">
       <Header />
 
-      {/* Hero Banner */}
-      <section className="relative bg-gradient-to-r from-primary to-pink-400 py-16 md:py-24">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-          }} />
-        </div>
-        <div className="container mx-auto px-4 relative">
-          <div className="text-center text-white">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
-              Nuestra Tienda
-            </h1>
-            <p className="text-lg md:text-xl opacity-90 max-w-2xl mx-auto mb-8">
-              Descubre nuestra colección de llaveros, peluches, cojines, latas y cervicales. Hechos con amor y los mejores materiales.
-            </p>
+      {/* Encabezado */}
+      <section className="bg-background pt-10 pb-6 md:pt-14">
+        <div className="container mx-auto px-4">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            Tienda
+          </p>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            Nuestra tienda
+          </h1>
+          <p className="mt-3 max-w-2xl text-muted-foreground">
+            Llaveros, peluches, cojines, latas y cervicales. Hechos en nuestro taller con los
+            mejores materiales.
+          </p>
 
-            {/* Purchase Mode Toggle */}
-            <div className="inline-flex items-center gap-2 p-1.5 bg-white/20 backdrop-blur-sm rounded-full">
-              <button
-                onClick={() => setPurchaseMode("retail")}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
-                  purchaseMode === "retail"
-                    ? "bg-white text-primary shadow-md"
-                    : "text-white hover:bg-white/20"
-                }`}
-              >
-                <Store className="h-4 w-4" />
-                Al Detal
-              </button>
-              <button
-                onClick={() => setPurchaseMode("wholesale")}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all ${
-                  purchaseMode === "wholesale"
-                    ? "bg-green-500 text-white shadow-md"
-                    : "text-white hover:bg-white/20"
-                }`}
-              >
-                <Building2 className="h-4 w-4" />
-                Al Mayor
-              </button>
-            </div>
-
-            {purchaseMode === "wholesale" && (
-              <p className="mt-4 text-sm text-green-200 font-medium">
-                 Precios especiales para mayoristas - Minimo 3 unidades por referencia
-              </p>
-            )}
+          <div className="mt-6 inline-flex items-center gap-1 rounded-full border border-border bg-card p-1">
+            <button
+              onClick={() => setPurchaseMode("retail")}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-colors",
+                purchaseMode === "retail"
+                  ? "bg-[#1a1618] text-white"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Store className="h-4 w-4" />
+              Al detal
+            </button>
+            <button
+              onClick={() => setPurchaseMode("wholesale")}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-colors",
+                purchaseMode === "wholesale"
+                  ? "bg-[#1a1618] text-white"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              <Building2 className="h-4 w-4" />
+              Al mayor
+            </button>
           </div>
+
+          {purchaseMode === "wholesale" && (
+            <p className="mt-3 text-sm text-muted-foreground">
+              Precios especiales para mayoristas, mínimo 3 unidades por referencia.
+            </p>
+          )}
         </div>
       </section>
 
