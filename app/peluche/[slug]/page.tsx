@@ -6,6 +6,7 @@ import PlushLandingPage from "@/components/plush-landing"
 import { JsonLd, breadcrumbSchema, faqSchema, productSchema } from "@/components/json-ld"
 import { getOtherPlushLandings, getPlushLanding, plushLandings } from "@/lib/plush-landings"
 import { plushOccasions } from "@/lib/line-landings"
+import { getMercadoLibreUrl } from "@/lib/mercadolibre"
 
 const SITE = "https://www.fabricadepeluchesmundodisney.com"
 
@@ -135,7 +136,11 @@ export default async function PlushPage({ params }: PlushPageProps) {
       <JsonLd data={product} />
       <JsonLd data={faq} />
       <JsonLd data={breadcrumbs} />
-      <PlushLandingPage plush={{ ...plush, lifestyle, occasions, workshop }} related={related} />
+      <PlushLandingPage
+        plush={{ ...plush, lifestyle, occasions, workshop }}
+        related={related}
+        mercadoLibreUrl={getMercadoLibreUrl(plush.name)}
+      />
     </>
   )
 }
