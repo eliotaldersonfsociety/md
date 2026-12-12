@@ -14,12 +14,12 @@
 
 :root {
   --background: oklch(0.99 0.005 350);
-  --foreground: oklch(0.25 0.02 350);
+  --foreground: #1a1618;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.25 0.02 350);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.25 0.02 350);
-  --primary: oklch(0.65 0.18 350);
+  --primary: #c2185b;
   --primary-foreground: oklch(1 0 0);
   --secondary: oklch(0.95 0.02 80);
   --secondary-foreground: oklch(0.35 0.05 80);
@@ -31,7 +31,7 @@
   --destructive-foreground: oklch(0.577 0.245 27.325);
   --border: oklch(0.92 0.01 350);
   --input: oklch(0.92 0.01 350);
-  --ring: oklch(0.65 0.18 350);
+  --ring: #c2185b;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -84,8 +84,8 @@
 }
 
 @theme inline {
-  --font-sans: 'Poppins', 'Bangpop', sans-serif;
-  --font-display: 'Quicksand', 'Bangpop', sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
   --font-bangpop: 'Bangpop';
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
@@ -132,10 +132,14 @@
   }
   body {
     @apply bg-background text-foreground;
-    font-family: var(--font-sans), 'Bangpop', sans-serif;
+    font-family: var(--font-sans), system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Bangpop', var(--font-display), sans-serif;
+    font-family: var(--font-display), system-ui, sans-serif;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
   }
   @keyframes carousel-scroll {
     0% { transform: translateX(0); }
@@ -148,4 +152,4 @@
   .carousel-animate:hover {
     animation-play-state: paused;
   }
-}
+  }
