@@ -232,7 +232,7 @@ return (
             <span className={`text-xl font-bold ${isWholesale ? "text-green-600" : "text-primary"}`}>
               {formatPriceCurrency(displayPrice, isColombia)}
             </span>
-            {showDiscount && !isWholesale && (
+            {false && (
               <div className="flex items-center gap-2">
                 <span className="text-sm text-muted-foreground line-through">
                   {formatPriceCurrency(product.originalPrice!, isColombia)}
@@ -284,7 +284,7 @@ export function ProductsSection({ products }: { products?: typeof allProducts[0]
 
         <div className="text-center mt-12">
           <Link href="/tienda">
-            <Button size="lg" className="rounded-full px-8 bg-primary hover:bg-primary/90 text-white">
+            <Button size="lg" className="rounded-full px-8 bg-[#1a1618] hover:bg-[#1a1618]/90 text-white">
               Ver Todos los Productos
             </Button>
           </Link>
