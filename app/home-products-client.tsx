@@ -719,9 +719,7 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                               )}>
                                 {formatPriceCurrency(currentPrice, isColombia)}
                               </span>
-                              <span className="text-xs text-muted-foreground line-through">
-                                {formatPriceCurrency(Math.round(currentPrice * 1.4), isColombia)}
-                              </span>
+                              
                             </div>
                             {purchaseMode === "wholesale" && (
                               <span className="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded">
