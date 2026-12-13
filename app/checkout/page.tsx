@@ -15,14 +15,13 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { createOrderAction, uploadScreenshotAction } from "@/db/actions"
 
-type PaymentMethod = "daviplata" | "paypal" | "nequi" | "bancolombia" | "binance" | "zelle"
+type PaymentMethod = "daviplata" | "paypal" | "nequi" | "bancolombia" | "binance" | "zelle" | "usdt"
 
 // Numero Nequi confirmado por el dueno (12 dic 2026).
 const NEQUI_NUMBER = "321 941 2929"
-// PENDIENTE: nombre del titular que vera el comprador.
-// Mientras este vacio, la pantalla muestra el numero sin nombre. No inventar:
-// se llena aqui, en una sola linea, cuando el dueno lo confirme.
-const NEQUI_HOLDER = ""
+// Direccion USDT confirmada por el dueno (13 dic 2026). Red BEP20.
+const USDT_ADDRESS = "0x822afdd81f346a44de80b9a7f13a2432fdd55061"
+const USDT_NETWORK = "BNB Smart Chain (BEP20)"
 
 const METHOD_META: Record<PaymentMethod, { label: string; Icon: typeof Wallet; border: string; tint: string; text: string }> = {
   daviplata: { label: "Daviplata", Icon: Smartphone, border: "border-[#ff0000]", tint: "bg-[#ff0000]/5", text: "text-[#ff0000]" },
@@ -31,15 +30,31 @@ const METHOD_META: Record<PaymentMethod, { label: string; Icon: typeof Wallet; b
   bancolombia: { label: "Bancolombia", Icon: Building2, border: "border-[#003366]", tint: "bg-[#003366]/5", text: "text-[#003366]" },
   binance: { label: "Binance", Icon: Wallet, border: "border-[#f3ba2d]", tint: "bg-[#f3ba2d]/5", text: "text-[#f3ba2d]" },
   zelle: { label: "Zelle", Icon: FileText, border: "border-[#001871]", tint: "bg-[#001871]/5", text: "text-[#001871]" },
+  usdt: { label: "USDT (BEP20)", Icon: Wallet, border: "border-[#26a17b]", tint: "bg-[#26a17b]/5", text: "text-[#26a17b]" },
 }
 
 // Un metodo solo se pinta si tiene destino verificado.
 // Los destinos de ejemplo que habia antes ya no existen en este archivo.
-const PAYMENT_DESTINATIONS: Partial<Record<PaymentMethod, { instruction: string }>> = {
+type PaymentDestination = {
+  instruction: string
+  address?: string
+  network?: string
+  warning?: string
+  minimum?: string
+  reassurance?: string
+}
+
+const PAYMENT_DESTINATIONS: Partial<Record<PaymentMethod, PaymentDestination>> = {
   nequi: {
-    instruction: NEQUI_HOLDER
-      ? `Transfiere a Nequi: ${NEQUI_NUMBER} - a nombre de ${NEQUI_HOLDER}`
-      : `Transfiere a Nequi: ${NEQUI_NUMBER}`,
+    instruction: `Transfiere a Nequi: ${NEQUI_NUMBER}`,
+    reassurance: "En Nequi veras el nombre del destinatario antes de confirmar el pago.",
+  },
+  usdt: {
+    instruction: "Transfiere USDT a esta direccion:",
+    address: USDT_ADDRESS,
+    network: `Red: ${USDT_NETWORK}`,
+    warning: "Envia solo USDT por la red BNB Smart Chain (BEP20). Si envias USDT por otra red, o envias otra moneda, el dinero se pierde y no se puede recuperar.",
+    minimum: "Minimo: 0.01 USDT",
   },
 }
 
@@ -69,6 +84,7 @@ function CheckoutContent() {
   const [orderComplete, setOrderComplete] = useState(false)
   const [orderNumber, setOrderNumber] = useState<string | null>(null)
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(AVAILABLE_METHODS[0])
+  const [copied, setCopied] = useState(false)
   
   const [formData, setFormData] = useState({
     email: "",
@@ -565,9 +581,55 @@ function CheckoutContent() {
                         paymentMethod === "daviplata" ? 'bg-[#ff0000]/10 border border-[#ff0000]/20' :
                         'bg-[#001871]/10 border border-[#001871]/20'
                       }`}>
-                      <p className="text-xs text-muted-foreground">
-                        {PAYMENT_DESTINATIONS[paymentMethod]?.instruction}
-                      </p>
+                      <div className="space-y-2">
+                        <p className="text-xs text-muted-foreground">
+                          {PAYMENT_DESTINATIONS[paymentMethod]?.instruction}
+                        </p>
+                        {PAYMENT_DESTINATIONS[paymentMethod]?.address && (
+                          <div className="flex items-start gap-2">
+                            <code className="break-all font-mono text-[11px] md:text-xs">
+                              {PAYMENT_DESTINATIONS[paymentMethod]?.address}
+                            </code>
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                const address = PAYMENT_DESTINATIONS[paymentMethod]?.address
+                                if (!address) return
+                                try {
+                                  await navigator.clipboard.writeText(address)
+                                  setCopied(true)
+                                  setTimeout(() => setCopied(false), 2000)
+                                } catch {
+                                  setCopied(false)
+                                }
+                              }}
+                              className="shrink-0 rounded-lg border border-border px-2 py-1 text-[11px] md:text-xs font-medium hover:bg-muted"
+                            >
+                              {copied ? "Copiado" : "Copiar"}
+                            </button>
+                          </div>
+                        )}
+                        {PAYMENT_DESTINATIONS[paymentMethod]?.network && (
+                          <p className="text-xs font-semibold text-foreground">
+                            {PAYMENT_DESTINATIONS[paymentMethod]?.network}
+                          </p>
+                        )}
+                        {PAYMENT_DESTINATIONS[paymentMethod]?.warning && (
+                          <p className="text-xs font-medium text-destructive">
+                            {PAYMENT_DESTINATIONS[paymentMethod]?.warning}
+                          </p>
+                        )}
+                        {PAYMENT_DESTINATIONS[paymentMethod]?.minimum && (
+                          <p className="text-xs text-muted-foreground">
+                            {PAYMENT_DESTINATIONS[paymentMethod]?.minimum}
+                          </p>
+                        )}
+                        {PAYMENT_DESTINATIONS[paymentMethod]?.reassurance && (
+                          <p className="text-xs text-muted-foreground">
+                            {PAYMENT_DESTINATIONS[paymentMethod]?.reassurance}
+                          </p>
+                        )}
+                      </div>
                     </div>
                   </div>
 
@@ -592,13 +654,8 @@ function CheckoutContent() {
                         'bg-[#001871] hover:bg-[#001871]/90'
                       } text-white`}
                     >
-                      {isSubmitting ? "Procesando..." : 
-                        paymentMethod === "daviplata" ? `Pagar con Daviplata ${formatPriceCurrency(total, isColombia)}` :
-                        paymentMethod === "paypal" ? `Pagar con PayPal ${formatPriceCurrency(total, isColombia)}` :
-                        paymentMethod === "nequi" ? `Confirmar pago Nequi ${formatPriceCurrency(total, isColombia)}` :
-                        paymentMethod === "bancolombia" ? `Confirmar transferencia ${formatPriceCurrency(total, isColombia)}` :
-                        paymentMethod === "binance" ? `Pagar con Binance ${formatPriceCurrency(total, isColombia)}` :
-                        `Pagar con Zelle ${formatPriceCurrency(total, isColombia)}`
+                      {isSubmitting ? "Procesando..." :
+                        `Confirmar pago ${METHOD_META[paymentMethod].label} ${formatPriceCurrency(total, isColombia)}`
                       }
                     </Button>
                   </div>
