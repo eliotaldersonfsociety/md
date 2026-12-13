@@ -1461,6 +1461,15 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
   // SIZE_LADDER, un solo sitio. La etiqueta se compara exacta para no tocar los
   // arreglos que llevan un peluche dentro ("Peluche #2 - 40cm" es otro producto).
   for (const product of productMap.values()) {
+    // Precio de tarjeta fijado a mano por el dueno. Va ANTES del filtro de
+    // peluches: si no, cualquier producto que no sea peluche (el hoodie) se
+    // saltaba el ajuste con el `continue` de abajo y la tarjeta seguia con el
+    // precio viejo de la base (13 dic 2026).
+    const card = PRODUCT_CARD_PRICE[Number(product.id)]
+    if (card) {
+      product.price = card.priceCop
+      product.priceUsd = card.usd
+    }
     const isMiaSam = /Mia la Osa|Sam el Oso/.test(product.name || "")
     const isPeluche =
       String(product.category || "").toLowerCase() === "peluches" || /^Peluche\b/.test(product.name || "")
@@ -1495,12 +1504,6 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
     if (base) {
       product.price = base.price
       product.priceUsd = base.priceUsd ?? SIZE_LADDER.s40.usd
-    }
-    // Precio de tarjeta fijado a mano por el dueno (manda sobre lo anterior).
-    const card = PRODUCT_CARD_PRICE[Number(product.id)]
-    if (card) {
-      product.price = card.priceCop
-      product.priceUsd = card.usd
     }
   }
 
