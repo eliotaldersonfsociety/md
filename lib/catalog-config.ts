@@ -55,3 +55,20 @@ export function ladderUsdFor(label: string): number | null {
 export const PRODUCT_CARD_PRICE: Record<number, { priceCop: number; usd: number }> = {
   701: { priceCop: 90000, usd: 22 },
 }
+
+// Regla del catalogo (13 dic 2026): lo que no tiene foto o no tiene ningun
+// precio mayor que cero NO se muestra en la tienda. En la base hay filas con
+// nombre generico, sin imagen y a cero pesos; una tarjeta asi en una tienda en
+// vivo es una venta perdida y un enlace que no lleva a ninguna parte. La regla
+// vive aqui, no en esas filas, para que si vuelve a pasar no se vea nunca.
+export function productoVisible(p: any): boolean {
+  if (!p) return false
+  if (!String(p.image || "").trim()) return false
+  const precios = [
+    p.price,
+    ...(p.variants || []).map((v: any) => v?.price),
+    ...(p.adult_variants || []).map((v: any) => v?.price),
+    ...(p.child_variants || []).map((v: any) => v?.price),
+  ]
+  return precios.some((n) => Number(n) > 0)
+}

@@ -5,7 +5,7 @@ import { Buffer } from "buffer"
 import { cookies } from "next/headers"
 import { turso } from "@/db"
 import { USD_PER_COP, usdOf, seedUsd } from "@/lib/money"
-import { PRODUCT_CARD_PRICE, SIZE_LADDER, SIZE_ONE_METER, isOneMeterLabel, ladderUsdFor } from "@/lib/catalog-config"
+import { PRODUCT_CARD_PRICE, SIZE_LADDER, SIZE_ONE_METER, isOneMeterLabel, ladderUsdFor, productoVisible } from "@/lib/catalog-config"
 import { allProducts as STATIC_PRODUCTS } from "@/lib/products-data"
 
 const SESSION_COOKIE = "admin_session"
@@ -697,6 +697,14 @@ export async function createOrderAction(data: {
       ? (variant ? variant.wholesalePriceUsd : product.wholesalePriceUsd)
       : (variant ? variant.priceUsd : product.priceUsd)
     const unit = inUsd ? usdOf(cop, storedUsd, cop) : cop
+    // Un precio verificado en cero no es un descuadre del navegador: es una fila
+    // mal cargada en la base. Un pedido a cero pesos es dinero que el dueno
+    // pierde, asi que no se registra (13 dic 2026).
+    if (!Number.isFinite(unit) || unit <= 0) {
+      throw new Error(
+        `El precio de ${item.productName} no esta disponible. Escribenos por WhatsApp y lo revisamos antes de cobrar.`
+      )
+    }
     // En dolares se acepta el valor guardado o el de siembra: los dos los calcula
     // el servidor a partir del precio en pesos.
     const alsoOk = inUsd ? seedUsd(cop) : null
@@ -1580,7 +1588,9 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
     }
   }
 
-  return Array.from(productMap.values())
+  // Lo que no tiene foto o no tiene precio no sale del lector: no se muestra en
+  // la tienda ni se puede pedir (13 dic 2026).
+  return Array.from(productMap.values()).filter(productoVisible)
 }
 
 /**

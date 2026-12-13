@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { getProductsWithVariantsFromDB } from "@/db/actions"
+import { productoVisible } from "@/lib/catalog-config"
 import { allProducts } from "@/lib/products-data"
 import TiendaClient from "./tienda-client"
 
@@ -66,6 +67,10 @@ export default async function TiendaPage() {
   if (!dbProducts || dbProducts.length === 0 || !hasCategories) {
     dbProducts = toDbProductsShape(allProducts)
   }
+
+  // La regla del catalogo se aplica tambien a la copia fija: sin foto o sin
+  // precio, no se muestra.
+  dbProducts = dbProducts.filter(productoVisible)
 
   return <TiendaClient initialProducts={dbProducts} />
 }
