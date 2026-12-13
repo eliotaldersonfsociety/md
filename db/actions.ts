@@ -2538,11 +2538,22 @@ export async function getProductBySlug(categorySlug: string, slug: string) {
   const childVariants: any[] = []
 
   for (const v of variantRows) {
+    // Escalera de tallas y dolar fijo: la ficha tiene que decir lo mismo que el
+    // catalogo. El dolar no se calcula desde el peso (ver lib/catalog-config.ts).
+    const ladderLabel = String(v.label || "").trim()
+    const ladderCop =
+      ladderLabel === SIZE_LADDER.s40.label ? SIZE_LADDER.s40.priceCop
+      : ladderLabel === SIZE_LADDER.s60.label ? SIZE_LADDER.s60.priceCop
+      : isOneMeterLabel(ladderLabel) ? SIZE_ONE_METER.priceCop
+      : null
+    const ladderUsd = ladderUsdFor(ladderLabel)
     const entry = {
       id: String(v.id),
       label: v.label,
-      price: v.price,
+      price: ladderCop ?? v.price,
+      priceUsd: ladderUsd ?? undefined,
       wholesalePrice: v.wholesale_price,
+      wholesalePriceUsd: undefined,
       stock: v.stock ?? 0,
       badge: v.badge,
       badgeColor: v.badge_color,
@@ -2557,10 +2568,13 @@ export async function getProductBySlug(categorySlug: string, slug: string) {
     }
   }
 
+  const base40 = variants.find((v: any) => String(v.label || "").trim() === SIZE_LADDER.s40.label)
+
   return {
     id: matched.id,
     name: matched.name,
-    price: matched.price,
+    price: base40 ? base40.price : matched.price,
+    priceUsd: base40 ? base40.priceUsd : undefined,
     wholesalePrice: matched.wholesale_price,
     originalPrice: matched.original_price,
     image: matched.image,
