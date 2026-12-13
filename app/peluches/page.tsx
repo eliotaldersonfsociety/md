@@ -24,10 +24,10 @@ const products = [
     badgeColor: "bg-green-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -41,10 +41,10 @@ const products = [
     badgeColor: "bg-primary",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -58,10 +58,10 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -75,9 +75,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -91,9 +91,9 @@ const products = [
     badgeColor: "bg-green-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -108,9 +108,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -125,9 +125,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -142,9 +142,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -159,9 +159,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -176,9 +176,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -193,9 +193,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -210,9 +210,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -227,9 +227,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -244,9 +244,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -261,9 +261,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -280,7 +280,7 @@ const products = [
     variants: [
       { id: "v2", label: "#2 - 40cm", price: 50000, wholesalePrice: 35000 },
       { id: "v3", label: "#3 - 60cm", price: 100000, wholesalePrice: 55000 },
-      { id: "v4", label: "#4 - 100cm", price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop },
+      { id: "v4", label: "#4 - 100cm", price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop },
     ]
   },
   {
@@ -296,9 +296,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -314,9 +314,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -332,9 +332,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -350,9 +350,9 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
@@ -367,9 +367,9 @@ const products = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 0 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 0 },
-      { id: "v4", label: "#4 - 90cm", price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: 5 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 0 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 0 },
+      { id: "v4", label: "#4 - 90cm", price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: 5 },
     ]
   },
   {
@@ -384,9 +384,9 @@ const products = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 0 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 0 },
-      { id: "v4", label: "#4 - 90cm", price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: 5 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 0 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 0 },
+      { id: "v4", label: "#4 - 90cm", price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: 5 },
     ]
   },
 ]

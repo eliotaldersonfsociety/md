@@ -92,8 +92,8 @@ const fallbackProducts = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
     ],
     stock: 20,
   },
@@ -109,8 +109,8 @@ const fallbackProducts = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
     ],
     stock: 16,
   },
@@ -126,8 +126,8 @@ const fallbackProducts = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
     ],
     stock: 18,
   },
@@ -143,8 +143,8 @@ const fallbackProducts = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
     ],
     stock: 11,
   },

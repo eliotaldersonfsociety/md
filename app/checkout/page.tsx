@@ -93,16 +93,23 @@ function CheckoutContent() {
   const displayClear = isWholesaleMode ? clearWholesale : clearCart
 
   // El total es solo el producto. El envio se acuerda aparte y no se cobra aqui.
-  const subtotal = currency === "USD" ? displayTotalUsd : displayTotal
+  // El metodo de pago manda la moneda: Nequi se paga en pesos y USDT en dolares,
+  // con el dolar fijo de cada talla (no se convierte con el peso del dia).
+  const paysInUsdt = paymentMethod === "usdt"
+  const amountCurrency: "COP" | "USD" = paysInUsdt ? "USD" : currency
+  const subtotal = amountCurrency === "USD" ? displayTotalUsd : displayTotal
   const total = subtotal
 
-  const money = (amount: number) => formatAmount(amount, currency)
+  const money = (amount: number) =>
+    paysInUsdt
+      ? `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(amount)} USDT`
+      : formatAmount(amount, currency)
 
-  // Precio unitario de una linea del pedido, en la moneda que se esta viendo.
+  // Precio unitario de una linea del pedido, en la moneda con la que se paga.
   const unitPrice = (item: any) => {
     const cop = isWholesaleMode ? item.wholesalePrice : item.price
     const usd = isWholesaleMode ? item.wholesalePriceUsd : item.priceUsd
-    return currency === "USD" ? usdOf(cop, usd) : cop
+    return amountCurrency === "USD" ? usdOf(cop, usd) : cop
   }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -139,7 +146,7 @@ function CheckoutContent() {
       subtotal,
       shippingCost: 0,
       total,
-      currency,
+      currency: paysInUsdt ? ("USDT" as any) : currency,
       notes: "",
       items: displayItems.map((item) => {
         const variantLabel = (item as any).variantLabel || extractVariantLabel(item.name)
