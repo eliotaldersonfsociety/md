@@ -639,6 +639,17 @@ export async function createOrderAction(data: {
 }) {
   await initTables()
 
+  // La referencia del pago es obligatoria. Es lo unico que permite cruzar una
+  // transferencia con este pedido cuando dos clientes mandan el mismo monto el
+  // mismo dia (13 dic 2026). Se valida aqui, no solo en la pantalla, porque el
+  // navegador se puede saltar.
+  const paymentReference = String(data.paymentReference || "").trim()
+  if (!paymentReference) {
+    throw new Error(
+      "Falta el numero de comprobante o los ultimos digitos de la operacion. Sin ese dato no podemos registrar el pedido."
+    )
+  }
+
   // El precio no se cree al navegador: se recalcula aqui con lo que dice la base
   // (o el catalogo del propio servidor si la base esta vacia). Si el numero que
   // llega no coincide con el precio de la talla, el pedido no se guarda.
@@ -725,7 +736,7 @@ export async function createOrderAction(data: {
       data.department || null,
       data.postalCode || null,
       data.paymentMethod,
-      data.paymentReference,
+      paymentReference,
       data.paymentScreenshot || null,
       verifiedSubtotal,
       0,

@@ -384,6 +384,15 @@ const [selectedCategory, setSelectedCategory] = useState<string>("all")
   }
 
   const handleUpdateOrderStatus = async (orderId: number, status: string) => {
+    // Aviso, no bloqueo: si el cliente no dejo referencia, el dueno ve el dinero
+    // igual y decide el. Solo se le advierte que no hay como cruzar el pago.
+    const order = (orders || []).find((o: any) => Number(o.id) === Number(orderId))
+    if (order && !String(order.payment_reference || "").trim() && status !== "pending") {
+      const ok = window.confirm(
+        "Este pedido no tiene numero de comprobante ni digitos de operacion. Para cuadrar el pago vas a tener que buscarlo a mano en Nequi o en la wallet.\n\n¿Marcar el pedido igual?"
+      )
+      if (!ok) return
+    }
     try {
       const result: any = await adminUpdateOrderStatus(orderId, status)
       if (result.success) {

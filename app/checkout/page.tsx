@@ -473,16 +473,21 @@ function CheckoutContent() {
             <div className="mt-4 flex flex-col gap-4">
               <div>
                 <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="paymentReference">
-                  Referencia del pago <span className="font-normal text-muted-foreground">(opcional)</span>
+                  Numero de comprobante o ultimos digitos de la operacion{" "}
+                  <span className="text-primary">*</span>
                 </label>
                 <Input
                   id="paymentReference"
                   name="paymentReference"
+                  required
                   value={formData.paymentReference}
                   onChange={handleInputChange}
-                  placeholder="Numero de comprobante"
+                  placeholder="Ej: 004821 o 4821"
                   className="h-11 rounded-xl"
                 />
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  Es el numero que te da Nequi o tu wallet al transferir. Con ese numero encontramos tu pago.
+                </p>
               </div>
 
               <div>
@@ -539,8 +544,8 @@ function CheckoutContent() {
 
           <Button
             type="submit"
-            disabled={isSubmitting}
-            className="mt-4 h-12 w-full rounded-full bg-[#1a1618] text-white hover:bg-[#1a1618]/90 md:mt-6"
+            disabled={isSubmitting || !formData.paymentReference.trim()}
+            className="mt-4 h-12 w-full rounded-full bg-[#1a1618] text-white hover:bg-[#1a1618]/90 disabled:opacity-50 md:mt-6"
           >
             {isSubmitting
               ? "Enviando..."
