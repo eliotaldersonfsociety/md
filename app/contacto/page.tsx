@@ -72,8 +72,8 @@ export default function ContactoPage() {
       <section className="py-12 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-border">
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+            <div className="bg-card rounded-xl p-6 border border-border transition-colors hover:border-primary/30">
+              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                 <MapPin className="w-6 h-6 text-primary" />
               </div>
               <h3 className="font-semibold text-foreground mb-2">Ubicación</h3>
@@ -82,8 +82,8 @@ export default function ContactoPage() {
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-border">
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+            <div className="bg-card rounded-xl p-6 border border-border transition-colors hover:border-primary/30">
+              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                 <Phone className="w-6 h-6 text-primary" />
               </div>
               <h3 className="font-semibold text-foreground mb-2">Teléfono</h3>
@@ -93,18 +93,18 @@ export default function ContactoPage() {
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-border">
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+            <div className="bg-card rounded-xl p-6 border border-border transition-colors hover:border-primary/30">
+              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                 <Mail className="w-6 h-6 text-primary" />
               </div>
               <h3 className="font-semibold text-foreground mb-2">Email</h3>
               <p className="text-muted-foreground text-sm break-words max-w-full">
-                fanricadepeluchesmundodisney@gmail.com<br />
+                fabricadepeluchesmundodisney@gmail.com<br />
               </p>
             </div>
 
-            <div className="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-border">
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
+            <div className="bg-card rounded-xl p-6 border border-border transition-colors hover:border-primary/30">
+              <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                 <Clock className="w-6 h-6 text-primary" />
               </div>
               <h3 className="font-semibold text-foreground mb-2">Horario</h3>
@@ -125,8 +125,8 @@ export default function ContactoPage() {
             {/* Contact Form */}
             <div>
               <div className="mb-8">
-                <span className="text-primary font-semibold text-sm uppercase tracking-wider">Escríbenos</span>
-                <h2 className="text-3xl md:text-4xl font-bold text-foreground mt-2 mb-4">
+                <span className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">Escríbenos</span>
+                <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-2 mb-4">
                   Cuéntanos tu idea
                 </h2>
                 <p className="text-muted-foreground">
@@ -135,7 +135,7 @@ export default function ContactoPage() {
               </div>
 
               {submitted ? (
-                <div className="bg-accent/10 border border-accent rounded-2xl p-8 text-center">
+                <div className="bg-card border border-border rounded-xl p-8 text-center">
                   <div className="w-16 h-16 rounded-full bg-accent/20 flex items-center justify-center mx-auto mb-4">
                     <Send className="w-8 h-8 text-accent" />
                   </div>
@@ -251,7 +251,7 @@ export default function ContactoPage() {
                   <Button 
                     type="submit" 
                     disabled={isSubmitting}
-                    className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl py-6 text-lg font-semibold"
+                    className="w-full rounded-full bg-[#1a1618] text-white hover:bg-[#1a1618]/90 py-6 text-lg font-semibold"
                   >
                     {isSubmitting ? (
                       <span className="flex items-center gap-2">

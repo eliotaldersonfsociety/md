@@ -10,14 +10,13 @@ export default function NosotrosPage() {
     <main className="min-h-screen bg-background">
       <Header />
       
-      {/* Hero Section */}
-      <section className="relative h-[200px] sm:h-[250px] md:h-[400px] overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-primary via-[#d946ef] to-primary" />
-        <div 
-          className="absolute inset-0 bg-[url('/images/fondo/1.webp')] opacity-10 bg-cover bg-center bg-no-repeat" 
-        />
-        <div className="relative z-10 h-full flex items-center justify-center px-4">
-          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white font-[var(--font-montserrat)] drop-shadow-lg text-center">
+      {/* Encabezado */}
+      <section className="bg-background pt-10 pb-6 md:pt-14">
+        <div className="container mx-auto px-4">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            Nosotros
+          </p>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
             ¿Quiénes Somos?
           </h1>
         </div>
@@ -27,7 +26,7 @@ export default function NosotrosPage() {
       <section className="py-16 md:py-24 px-4">
         <div className="max-w-4xl mx-auto">
           <div className="flex justify-center mb-10">
-            <div className="relative w-full max-w-xl aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
+            <div className="relative w-full max-w-xl aspect-[4/3] rounded-xl overflow-hidden border border-border">
               <Image
                 src="/images/fondo/2.webp"
                 alt="Personajes Pelanas"
@@ -37,11 +36,11 @@ export default function NosotrosPage() {
             </div>
           </div>
           
-          <h2 className="text-3xl md:text-5xl font-bold text-primary text-center mb-8 font-[var(--font-montserrat)]">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-8 font-[var(--font-montserrat)]">
             Nuestra historia
           </h2>
           
-          <div className="space-y-6 text-muted-foreground text-center text-lg leading-relaxed">
+          <div className="space-y-6 text-muted-foreground text-lg leading-relaxed">
             <p>
               La Fábrica de Peluches. Su objetivo principal es la venta de peluches, cojines, mantas y artículos relacionados con el ramo.
             </p>
@@ -56,7 +55,7 @@ nuestros productos 100% exclusivos contando con la renovación de nuestros produ
       {/* Timeline */}
       <section className="py-16 bg-muted/30">
         <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary text-center mb-16 font-[var(--font-montserrat)]">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-16 font-[var(--font-montserrat)]">
             Nuestra Trayectoria
           </h2>
           
@@ -75,7 +74,7 @@ nuestros productos 100% exclusivos contando con la renovación de nuestros produ
               ].map((item, index) => (
                 <div key={item.year} className={`flex items-center gap-8 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}>
                   <div className={`flex-1 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                    <div className="bg-background p-6 rounded-2xl shadow-lg border border-border/50 inline-block">
+                    <div className="bg-card p-6 rounded-xl border border-border inline-block">
                       <span className="text-primary font-bold text-2xl font-[var(--font-montserrat)]">{item.year}</span>
                       <h3 className="text-xl font-semibold text-foreground mt-2">{item.title}</h3>
                       <p className="text-muted-foreground mt-2">{item.description}</p>
@@ -105,7 +104,7 @@ nuestros productos 100% exclusivos contando con la renovación de nuestros produ
             </div>
             
             <div>
-              <h2 className="text-3xl md:text-5xl font-bold text-primary mb-8 font-[var(--font-montserrat)]">
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-8 font-[var(--font-montserrat)]">
                 Nuestros Logros
               </h2>
               
@@ -143,7 +142,7 @@ nuestros productos 100% exclusivos contando con la renovación de nuestros produ
       {/* Valores */}
       <section className="py-16 bg-muted/30">
         <div className="max-w-6xl mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl font-bold text-primary text-center mb-12 font-[var(--font-montserrat)]">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground text-center mb-12 font-[var(--font-montserrat)]">
             Nuestros Valores
           </h2>
           
@@ -154,7 +153,7 @@ nuestros productos 100% exclusivos contando con la renovación de nuestros produ
               { icon: Users, title: "Compromiso", description: "Con nuestros clientes, empleados y la comunidad" },
               { icon: Truck, title: "Servicio", description: "Entrega puntual y atención personalizada" },
             ].map((valor) => (
-              <div key={valor.title} className="bg-background p-8 rounded-2xl shadow-lg text-center border border-border/50 hover:shadow-xl transition-shadow">
+              <div key={valor.title} className="bg-card p-8 rounded-xl text-center border border-border transition-colors hover:border-primary/30">
                 <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                   <valor.icon className="w-8 h-8 text-primary" />
                 </div>
@@ -202,7 +201,7 @@ nuestros productos 100% exclusivos contando con la renovación de nuestros produ
           <Button 
             asChild
             size="lg"
-            className="bg-primary hover:bg-primary/90 text-white font-semibold px-8"
+            className="rounded-full bg-[#1a1618] text-white hover:bg-[#1a1618]/90 font-semibold px-8"
           >
             <Link href="/tienda">COMPRAR</Link>
           </Button>
