@@ -48,3 +48,10 @@ export function ladderUsdFor(label: string): number | null {
   if (l === SIZE_LADDER.oneMeter.label || /#4/.test(l)) return SIZE_LADDER.oneMeter.usd
   return null
 }
+
+// Precio de la tarjeta cuando el dueno lo fija a mano y no coincide con ninguna
+// talla. 13 dic 2026: el hoodie mostraba 45.000, por debajo de sus propias tallas
+// (adulto 90.000, nino 60.000). Se sube la tarjeta a 90.000. Las tallas no se tocan.
+export const PRODUCT_CARD_PRICE: Record<number, { priceCop: number; usd: number }> = {
+  701: { priceCop: 90000, usd: 22 },
+}

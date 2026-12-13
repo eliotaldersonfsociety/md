@@ -5,7 +5,7 @@ import { Buffer } from "buffer"
 import { cookies } from "next/headers"
 import { turso } from "@/db"
 import { USD_PER_COP, usdOf, seedUsd } from "@/lib/money"
-import { SIZE_LADDER, SIZE_ONE_METER, isOneMeterLabel, ladderUsdFor } from "@/lib/catalog-config"
+import { PRODUCT_CARD_PRICE, SIZE_LADDER, SIZE_ONE_METER, isOneMeterLabel, ladderUsdFor } from "@/lib/catalog-config"
 import { allProducts as STATIC_PRODUCTS } from "@/lib/products-data"
 
 const SESSION_COOKIE = "admin_session"
@@ -1485,6 +1485,12 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
       product.price = base.price
       product.priceUsd = base.priceUsd ?? SIZE_LADDER.s40.usd
     }
+    // Precio de tarjeta fijado a mano por el dueno (manda sobre lo anterior).
+    const card = PRODUCT_CARD_PRICE[Number(product.id)]
+    if (card) {
+      product.price = card.priceCop
+      product.priceUsd = card.usd
+    }
   }
 
   for (const product of productMap.values()) {
@@ -2570,12 +2576,13 @@ export async function getProductBySlug(categorySlug: string, slug: string) {
   }
 
   const base40 = variants.find((v: any) => String(v.label || "").trim() === SIZE_LADDER.s40.label)
+  const cardPrice = PRODUCT_CARD_PRICE[Number(matched.id)]
 
   return {
     id: matched.id,
     name: matched.name,
-    price: base40 ? base40.price : matched.price,
-    priceUsd: base40 ? base40.priceUsd : undefined,
+    price: cardPrice ? cardPrice.priceCop : base40 ? base40.price : matched.price,
+    priceUsd: cardPrice ? cardPrice.usd : base40 ? base40.priceUsd : undefined,
     wholesalePrice: matched.wholesale_price,
     originalPrice: matched.original_price,
     image: matched.image,

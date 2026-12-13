@@ -24,8 +24,16 @@ export function seedUsd(cop: number): number {
  * equivalencia de siembra para que el par pesos/dolares de la pantalla cuadre.
  */
 export function usdOf(cop: number, storedUsd?: number | null, storedCop?: number | null): number {
-  const sameCop = storedCop == null || Number(storedCop) === Number(cop)
-  if (typeof storedUsd === "number" && storedUsd > 0 && sameCop) return storedUsd
+  // El dolar guardado manda SIEMPRE. Si el peso cambio y el dolar guardado no,
+  // no se recalcula en silencio: se deja el guardado y se avisa por consola.
+  // Recalcular solo movia precios sin que nadie lo pidiera (13 dic 2026).
+  if (typeof storedUsd === "number" && storedUsd > 0) {
+    const sameCop = storedCop == null || Number(storedCop) === Number(cop)
+    if (!sameCop) {
+      console.warn(`[precios] el peso cambio (${storedCop} -> ${cop}) y el dolar guardado (${storedUsd}) se mantiene. Revisar a mano.`)
+    }
+    return storedUsd
+  }
   return seedUsd(cop)
 }
 
