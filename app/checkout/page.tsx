@@ -15,6 +15,36 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { createOrderAction, uploadScreenshotAction } from "@/db/actions"
 
+type PaymentMethod = "daviplata" | "paypal" | "nequi" | "bancolombia" | "binance" | "zelle"
+
+// Numero Nequi confirmado por el dueno (12 dic 2026).
+const NEQUI_NUMBER = "321 941 2929"
+// PENDIENTE: nombre del titular que vera el comprador.
+// Mientras este vacio, la pantalla muestra el numero sin nombre. No inventar:
+// se llena aqui, en una sola linea, cuando el dueno lo confirme.
+const NEQUI_HOLDER = ""
+
+const METHOD_META: Record<PaymentMethod, { label: string; Icon: typeof Wallet; border: string; tint: string; text: string }> = {
+  daviplata: { label: "Daviplata", Icon: Smartphone, border: "border-[#ff0000]", tint: "bg-[#ff0000]/5", text: "text-[#ff0000]" },
+  paypal: { label: "PayPal", Icon: Wallet, border: "border-[#0070ba]", tint: "bg-[#0070ba]/5", text: "text-[#0070ba]" },
+  nequi: { label: "Nequi", Icon: Banknote, border: "border-[#00c4cc]", tint: "bg-[#00c4cc]/5", text: "text-[#00c4cc]" },
+  bancolombia: { label: "Bancolombia", Icon: Building2, border: "border-[#003366]", tint: "bg-[#003366]/5", text: "text-[#003366]" },
+  binance: { label: "Binance", Icon: Wallet, border: "border-[#f3ba2d]", tint: "bg-[#f3ba2d]/5", text: "text-[#f3ba2d]" },
+  zelle: { label: "Zelle", Icon: FileText, border: "border-[#001871]", tint: "bg-[#001871]/5", text: "text-[#001871]" },
+}
+
+// Un metodo solo se pinta si tiene destino verificado.
+// Los destinos de ejemplo que habia antes ya no existen en este archivo.
+const PAYMENT_DESTINATIONS: Partial<Record<PaymentMethod, { instruction: string }>> = {
+  nequi: {
+    instruction: NEQUI_HOLDER
+      ? `Transfiere a Nequi: ${NEQUI_NUMBER} - a nombre de ${NEQUI_HOLDER}`
+      : `Transfiere a Nequi: ${NEQUI_NUMBER}`,
+  },
+}
+
+const AVAILABLE_METHODS = Object.keys(PAYMENT_DESTINATIONS) as PaymentMethod[]
+
 function CheckoutContent() {
   const searchParams = useSearchParams()
   const isWholesaleMode = searchParams.get('mode') === 'wholesale'
@@ -38,7 +68,7 @@ function CheckoutContent() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [orderComplete, setOrderComplete] = useState(false)
   const [orderNumber, setOrderNumber] = useState<string | null>(null)
-  const [paymentMethod, setPaymentMethod] = useState<"daviplata" | "paypal" | "nequi" | "bancolombia" | "binance" | "zelle">("daviplata")
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(AVAILABLE_METHODS[0])
   
   const [formData, setFormData] = useState({
     email: "",
@@ -300,7 +330,7 @@ function CheckoutContent() {
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        placeholder="+57 300 123 4567"
+                        placeholder="+57 3XX XXX XXXX"
                         required
                         className="rounded-xl h-9 md:h-10 text-sm"
                       />
@@ -442,91 +472,26 @@ function CheckoutContent() {
                   <h2 className="text-lg md:text-xl font-bold text-foreground mb-4 md:mb-6">Metodo de Pago</h2>
                   
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 md:gap-3 mb-4 md:mb-6">
-                    {/* CAMBIO: sm:grid-cols-3 para que no sean tan grandes en móvil */}
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod("daviplata")}
-                      className={`p-2 md:p-3 rounded-xl border-2 transition-all ${
-                        paymentMethod === "daviplata" 
-                          ? 'border-[#ff0000] bg-[#ff0000]/5' 
-                          : 'border-border bg-card hover:border-muted-foreground/50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-1.5 md:gap-2">
-                        <Smartphone className={`h-4 w-4 md:h-5 md:w-5 ${paymentMethod === "daviplata" ? 'text-[#ff0000]' : 'text-muted-foreground'}`} />
-                        <span className={`text-xs md:text-sm font-medium ${paymentMethod === "daviplata" ? 'text-[#ff0000]' : 'text-muted-foreground'}`}>Daviplata</span>
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod("paypal")}
-                      className={`p-2 md:p-3 rounded-xl border-2 transition-all ${
-                        paymentMethod === "paypal" 
-                          ? 'border-[#0070ba] bg-[#0070ba]/5' 
-                          : 'border-border bg-card hover:border-muted-foreground/50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-1.5 md:gap-2">
-                        <Wallet className={`h-4 w-4 md:h-5 md:w-5 ${paymentMethod === "paypal" ? 'text-[#0070ba]' : 'text-muted-foreground'}`} />
-                        <span className={`text-xs md:text-sm font-medium ${paymentMethod === "paypal" ? 'text-[#0070ba]' : 'text-muted-foreground'}`}>PayPal</span>
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod("nequi")}
-                      className={`p-2 md:p-3 rounded-xl border-2 transition-all ${
-                        paymentMethod === "nequi" 
-                          ? 'border-[#00c4cc] bg-[#00c4cc]/5' 
-                          : 'border-border bg-card hover:border-muted-foreground/50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-1.5 md:gap-2">
-                        <Banknote className={`h-4 w-4 md:h-5 md:w-5 ${paymentMethod === "nequi" ? 'text-[#00c4cc]' : 'text-muted-foreground'}`} />
-                        <span className={`text-xs md:text-sm font-medium ${paymentMethod === "nequi" ? 'text-[#00c4cc]' : 'text-muted-foreground'}`}>Nequi</span>
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod("bancolombia")}
-                      className={`p-2 md:p-3 rounded-xl border-2 transition-all ${
-                        paymentMethod === "bancolombia" 
-                          ? 'border-[#003366] bg-[#003366]/5' 
-                          : 'border-border bg-card hover:border-muted-foreground/50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-1.5 md:gap-2">
-                        <Building2 className={`h-4 w-4 md:h-5 md:w-5 ${paymentMethod === "bancolombia" ? 'text-[#003366]' : 'text-muted-foreground'}`} />
-                        <span className={`text-xs md:text-sm font-medium ${paymentMethod === "bancolombia" ? 'text-[#003366]' : 'text-muted-foreground'}`}>Bancolombia</span>
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod("binance")}
-                      className={`p-2 md:p-3 rounded-xl border-2 transition-all ${
-                        paymentMethod === "binance" 
-                          ? 'border-[#f3ba2d] bg-[#f3ba2d]/5' 
-                          : 'border-border bg-card hover:border-muted-foreground/50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-1.5 md:gap-2">
-                        <Wallet className={`h-4 w-4 md:h-5 md:w-5 ${paymentMethod === "binance" ? 'text-[#f3ba2d]' : 'text-muted-foreground'}`} />
-                        <span className={`text-xs md:text-sm font-medium ${paymentMethod === "binance" ? 'text-[#f3ba2d]' : 'text-muted-foreground'}`}>Binance</span>
-                      </div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod("zelle")}
-                      className={`p-2 md:p-3 rounded-xl border-2 transition-all ${
-                        paymentMethod === "zelle" 
-                          ? 'border-[#001871] bg-[#001871]/5' 
-                          : 'border-border bg-card hover:border-muted-foreground/50'
-                      }`}
-                    >
-                      <div className="flex items-center gap-1.5 md:gap-2">
-                        <FileText className={`h-4 w-4 md:h-5 md:w-5 ${paymentMethod === "zelle" ? 'text-[#001871]' : 'text-muted-foreground'}`} />
-                        <span className={`text-xs md:text-sm font-medium ${paymentMethod === "zelle" ? 'text-[#001871]' : 'text-muted-foreground'}`}>Zelle</span>
-                      </div>
-                    </button>
+                    {AVAILABLE_METHODS.map((key) => {
+                      const meta = METHOD_META[key]
+                      const Icon = meta.Icon
+                      const selected = paymentMethod === key
+                      return (
+                        <button
+                          key={key}
+                          type="button"
+                          onClick={() => setPaymentMethod(key)}
+                          className={`p-2 md:p-3 rounded-xl border-2 transition-all ${
+                            selected ? `${meta.border} ${meta.tint}` : 'border-border bg-card hover:border-muted-foreground/50'
+                          }`}
+                        >
+                          <div className="flex items-center gap-1.5 md:gap-2">
+                            <Icon className={`h-4 w-4 md:h-5 md:w-5 ${selected ? meta.text : 'text-muted-foreground'}`} />
+                            <span className={`text-xs md:text-sm font-medium ${selected ? meta.text : 'text-muted-foreground'}`}>{meta.label}</span>
+                          </div>
+                        </button>
+                      )
+                    })}
                   </div>
 
                   <div className="grid gap-3 md:gap-4">
@@ -601,12 +566,7 @@ function CheckoutContent() {
                         'bg-[#001871]/10 border border-[#001871]/20'
                       }`}>
                       <p className="text-xs text-muted-foreground">
-                        {paymentMethod === "paypal" && "Envia el pago a: pagos@peluchesmundo.com"}
-                        {paymentMethod === "nequi" && "Transfiere a Nequi: 300 123 4567"}
-                        {paymentMethod === "bancolombia" && "Transfiere a Bancolombia: Cuenta de ahorros 123456789"}
-                        {paymentMethod === "binance" && "Pago en Binance Pay: ID 12345678"}
-                        {paymentMethod === "daviplata" && "Transfiere a Daviplata: 300 123 4567"}
-                        {paymentMethod === "zelle" && "Pago por Zelle: pagos@peluchesmundo.com"}
+                        {PAYMENT_DESTINATIONS[paymentMethod]?.instruction}
                       </p>
                     </div>
                   </div>
