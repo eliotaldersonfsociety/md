@@ -1,19 +1,26 @@
 "use client"
 
 import { createContext, useContext, useState, useCallback, ReactNode } from "react"
+import { usdOf } from "@/lib/money"
 
 export interface ProductVariant {
   id: string
   label: string
   price: number
+  priceUsd?: number
   wholesalePrice: number
+  wholesalePriceUsd?: number
 }
 
 export interface Product {
   id: number
+  /** Id real del producto en el catalogo (el `id` de arriba puede ser un id de linea del carrito). */
+  productId?: number
   name: string
   price: number
+  priceUsd?: number
   wholesalePrice: number
+  wholesalePriceUsd?: number
   originalPrice?: number
   image: string
   category: string
@@ -47,6 +54,7 @@ interface CartContextType {
   updateQuantity: (productId: number, quantity: number) => void
   clearCart: () => void
   getCartTotal: () => number
+  getCartTotalUsd: () => number
   getCartCount: () => number
   
   // Lista mayoreo
@@ -56,6 +64,7 @@ interface CartContextType {
   updateWholesaleQuantity: (productId: number, quantity: number) => void
   clearWholesale: () => void
   getWholesaleTotal: () => number
+  getWholesaleTotalUsd: () => number
   getWholesaleCount: () => number
   getTotalUnits: () => number
 }
@@ -106,6 +115,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return items.reduce((total, item) => total + item.price * item.quantity, 0)
   }, [items])
 
+  const getCartTotalUsd = useCallback(() => {
+    return items.reduce((total, item) => total + usdOf(item.price, item.priceUsd) * item.quantity, 0)
+  }, [items])
+
   const getCartCount = useCallback(() => {
     return items.reduce((count, item) => count + item.quantity, 0)
   }, [items])
@@ -149,6 +162,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return wholesaleItems.reduce((total, item) => total + item.wholesalePrice * item.quantity, 0)
   }, [wholesaleItems])
 
+  const getWholesaleTotalUsd = useCallback(() => {
+    return wholesaleItems.reduce((total, item) => total + usdOf(item.wholesalePrice, item.wholesalePriceUsd) * item.quantity, 0)
+  }, [wholesaleItems])
+
   const getWholesaleCount = useCallback(() => {
     return wholesaleItems.length
   }, [wholesaleItems])
@@ -168,6 +185,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         updateQuantity,
         clearCart,
         getCartTotal,
+        getCartTotalUsd,
         getCartCount,
         wholesaleItems,
         addToWholesale,
@@ -175,6 +193,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         updateWholesaleQuantity,
         clearWholesale,
         getWholesaleTotal,
+        getWholesaleTotalUsd,
         getWholesaleCount,
         getTotalUnits,
       }}

@@ -1,21 +1,21 @@
 "use client"
 
-import { Suspense } from "react"
-import { useState, useEffect } from "react"
+import { Suspense, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
-import { Truck, Shield, Minus, Plus, Trash2, CheckCircle2, Package, Building2, FileText, Wallet, Banknote, Smartphone, Upload, X } from "lucide-react"
+import { CheckCircle2, Copy, Minus, Package, Plus, Shield, Trash2, Truck, Upload, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { useCart } from "@/context/cart-context"
-import { formatPriceCurrency } from "@/lib/geolocation"
-import { useGeolocation } from "@/lib/geolocation"
+import { useCurrency } from "@/lib/geolocation"
+import { formatAmount, usdOf } from "@/lib/money"
+import { formatOrderCode } from "@/lib/order-status"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { createOrderAction, uploadScreenshotAction } from "@/db/actions"
 
-type PaymentMethod = "daviplata" | "paypal" | "nequi" | "bancolombia" | "binance" | "zelle" | "usdt"
+type PaymentMethod = "nequi" | "usdt"
 
 // Numero Nequi confirmado por el dueno (12 dic 2026).
 const NEQUI_NUMBER = "321 941 2929"
@@ -23,33 +23,21 @@ const NEQUI_NUMBER = "321 941 2929"
 const USDT_ADDRESS = "0x822afdd81f346a44de80b9a7f13a2432fdd55061"
 const USDT_NETWORK = "BNB Smart Chain (BEP20)"
 
-const METHOD_META: Record<PaymentMethod, { label: string; Icon: typeof Wallet; border: string; tint: string; text: string }> = {
-  daviplata: { label: "Daviplata", Icon: Smartphone, border: "border-[#ff0000]", tint: "bg-[#ff0000]/5", text: "text-[#ff0000]" },
-  paypal: { label: "PayPal", Icon: Wallet, border: "border-[#0070ba]", tint: "bg-[#0070ba]/5", text: "text-[#0070ba]" },
-  nequi: { label: "Nequi", Icon: Banknote, border: "border-[#00c4cc]", tint: "bg-[#00c4cc]/5", text: "text-[#00c4cc]" },
-  bancolombia: { label: "Bancolombia", Icon: Building2, border: "border-[#003366]", tint: "bg-[#003366]/5", text: "text-[#003366]" },
-  binance: { label: "Binance", Icon: Wallet, border: "border-[#f3ba2d]", tint: "bg-[#f3ba2d]/5", text: "text-[#f3ba2d]" },
-  zelle: { label: "Zelle", Icon: FileText, border: "border-[#001871]", tint: "bg-[#001871]/5", text: "text-[#001871]" },
-  usdt: { label: "USDT (BEP20)", Icon: Wallet, border: "border-[#26a17b]", tint: "bg-[#26a17b]/5", text: "text-[#26a17b]" },
-}
-
 // Un metodo solo se pinta si tiene destino verificado.
-// Los destinos de ejemplo que habia antes ya no existen en este archivo.
-type PaymentDestination = {
+const PAYMENT_DESTINATIONS: Record<PaymentMethod, {
+  label: string
   instruction: string
   address?: string
   network?: string
   warning?: string
   minimum?: string
-  reassurance?: string
-}
-
-const PAYMENT_DESTINATIONS: Partial<Record<PaymentMethod, PaymentDestination>> = {
+}> = {
   nequi: {
+    label: "Nequi",
     instruction: `Transfiere a Nequi: ${NEQUI_NUMBER}`,
-    reassurance: "En Nequi veras el nombre del destinatario antes de confirmar el pago.",
   },
   usdt: {
+    label: "USDT (BEP20)",
     instruction: "Transfiere USDT a esta direccion:",
     address: USDT_ADDRESS,
     network: `Red: ${USDT_NETWORK}`,
@@ -58,64 +46,67 @@ const PAYMENT_DESTINATIONS: Partial<Record<PaymentMethod, PaymentDestination>> =
   },
 }
 
-const AVAILABLE_METHODS = Object.keys(PAYMENT_DESTINATIONS) as PaymentMethod[]
+const METHODS: PaymentMethod[] = ["nequi", "usdt"]
 
 function CheckoutContent() {
   const searchParams = useSearchParams()
-  const isWholesaleMode = searchParams.get('mode') === 'wholesale'
-  const { isColombia } = useGeolocation()
-  
-  const { 
-    items, 
-    removeFromCart, 
-    updateQuantity, 
-    getCartTotal, 
+  const isWholesaleMode = searchParams.get("mode") === "wholesale"
+  const { currency } = useCurrency()
+
+  const {
+    items,
+    removeFromCart,
+    updateQuantity,
+    getCartTotal,
+    getCartTotalUsd,
     clearCart,
     wholesaleItems,
     removeFromWholesale,
     updateWholesaleQuantity,
     getWholesaleTotal,
-    getTotalUnits,
-    clearWholesale
+    getWholesaleTotalUsd,
+    clearWholesale,
   } = useCart()
-  
-  const [step, setStep] = useState(1)
+
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
   const [orderComplete, setOrderComplete] = useState(false)
   const [orderNumber, setOrderNumber] = useState<string | null>(null)
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(AVAILABLE_METHODS[0])
+  const [trackingCode, setTrackingCode] = useState<string | null>(null)
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("nequi")
   const [copied, setCopied] = useState(false)
-  
+  const [selectedImage, setSelectedImage] = useState<string | null>(null)
+
   const [formData, setFormData] = useState({
+    fullName: "",
     email: "",
     phone: "",
-    businessName: "",
-    nit: "",
-    firstName: "",
-    lastName: "",
     address: "",
-    apartment: "",
     city: "",
-    department: "",
-    postalCode: "",
-    notes: "",
     paymentReference: "",
-    paymentScreenshot: ""
+    paymentScreenshot: "",
   })
-  const [selectedImage, setSelectedImage] = useState<string | null>(null)
 
   const displayItems = isWholesaleMode ? wholesaleItems : items
   const displayTotal = isWholesaleMode ? getWholesaleTotal() : getCartTotal()
+  const displayTotalUsd = isWholesaleMode ? getWholesaleTotalUsd() : getCartTotalUsd()
   const displayClear = isWholesaleMode ? clearWholesale : clearCart
-  
-  const shippingCost = isWholesaleMode ? 0 : (displayTotal >= 150000 ? 0 : 12000)
-  const total = displayTotal + shippingCost
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
-      ...prev,
-      [e.target.name]: e.target.value
-    }))
+  // El total es solo el producto. El envio se acuerda aparte y no se cobra aqui.
+  const subtotal = currency === "USD" ? displayTotalUsd : displayTotal
+  const total = subtotal
+
+  const money = (amount: number) => formatAmount(amount, currency)
+
+  // Precio unitario de una linea del pedido, en la moneda que se esta viendo.
+  const unitPrice = (item: any) => {
+    const cop = isWholesaleMode ? item.wholesalePrice : item.price
+    const usd = isWholesaleMode ? item.wholesalePriceUsd : item.priceUsd
+    return currency === "USD" ? usdOf(cop, usd) : cop
+  }
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
   const extractVariantLabel = (name: string): string => {
@@ -123,698 +114,519 @@ function CheckoutContent() {
     return match ? match[1] : ""
   }
 
+  // El nombre del carrito ya trae el tamaño ("Peluche Milo Gato - #2 - 40cm").
+  // Se guarda sin el tamaño y el tamaño va aparte, para no mostrarlo dos veces.
+  const nameWithoutVariant = (name: string, variantLabel: string): string => {
+    const suffix = variantLabel ? ` - ${variantLabel}` : ""
+    return suffix && name.endsWith(suffix) ? name.slice(0, -suffix.length) : name
+  }
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
-    
+    setSubmitError(null)
+
     const orderData = {
       mode: (isWholesaleMode ? "wholesale" : "retail") as "retail" | "wholesale",
-      email: formData.email,
+      email: formData.email.trim(),
       phone: formData.phone,
-      businessName: formData.businessName,
-      nit: formData.nit,
-      firstName: formData.firstName,
-      lastName: formData.lastName,
+      firstName: formData.fullName,
       address: formData.address,
-      apartment: formData.apartment,
       city: formData.city,
-      department: formData.department,
-      postalCode: formData.postalCode,
       paymentMethod,
       paymentReference: formData.paymentReference,
       paymentScreenshot: formData.paymentScreenshot,
-      subtotal: displayTotal,
-      shippingCost,
+      subtotal,
+      shippingCost: 0,
       total,
-      notes: formData.notes,
+      currency,
+      notes: "",
       items: displayItems.map((item) => {
         const variantLabel = (item as any).variantLabel || extractVariantLabel(item.name)
         return {
-          productId: item.id,
-          productName: item.name,
+          productId: Number((item as any).productId ?? item.id),
+          productName: nameWithoutVariant(item.name, variantLabel),
           variantLabel,
-          productPrice: isWholesaleMode ? item.wholesalePrice : item.price,
-          quantity: item.quantity
+          productPrice: unitPrice(item),
+          quantity: item.quantity,
         }
-      })
+      }),
     }
 
     try {
       const result = await createOrderAction(orderData)
       setOrderNumber(result.orderNumber)
+      setTrackingCode(result.trackingCode)
       setOrderComplete(true)
       displayClear()
     } catch (error) {
       console.error("Error:", error)
+      const message = error instanceof Error ? error.message : ""
+      setSubmitError(
+        message && !/NEXT_|Server Components|digest/i.test(message)
+          ? message
+          : "No pudimos registrar el pedido. Revisa tu conexion e intentalo otra vez."
+      )
     } finally {
       setIsSubmitting(false)
     }
   }
 
+  const copyAddress = async (value: string) => {
+    try {
+      await navigator.clipboard.writeText(value)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  const whatsAppLink = `https://wa.me/573112814787?text=${encodeURIComponent(
+    `Hola, acabo de hacer el pedido${orderNumber ? ` ${orderNumber}` : ""} en la web y quiero acordar el envio.`,
+  )}`
+
   if (orderComplete) {
     return (
-      <div className="min-h-screen bg-muted/30 flex items-center justify-center p-4">
-        <div className="bg-card rounded-2xl p-6 md:p-8 max-w-md w-full text-center shadow-xl border border-border">
-          {/* CAMBIO: p-6 en móvil, max-w-md w-full para controlar ancho */}
-          <div className={`w-16 h-16 md:w-20 md:h-20 ${isWholesaleMode ? 'bg-green-100' : 'bg-green-100'} rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6`}>
-            <CheckCircle2 className={`w-8 h-8 md:w-10 md:h-10 ${isWholesaleMode ? 'text-green-600' : 'text-green-600'}`} />
-          </div>
-          <h1 className="text-xl md:text-2xl font-bold text-foreground mb-2">
-            {isWholesaleMode ? 'Cotizacion Solicitada' : 'Pedido Confirmado'}
-          </h1>
-          <p className="text-sm md:text-base text-muted-foreground mb-4 md:mb-6">
-            {isWholesaleMode 
-              ? 'Hemos recibido tu solicitud de cotizacion. Un asesor se comunicara contigo en las proximas 24 horas para confirmar tu pedido mayorista.'
-              : 'Gracias por tu compra. Te enviaremos un correo con los detalles de tu pedido y el numero de seguimiento.'
-            }
-          </p>
-          <div className={`${isWholesaleMode ? 'bg-green-50 border-green-200' : 'bg-muted/50'} rounded-xl p-3 md:p-4 mb-4 md:mb-6 border`}>
-            <p className="text-xs md:text-sm text-muted-foreground mb-1">
-              {isWholesaleMode ? 'Numero de cotizacion' : 'Numero de orden'}
+      <div className="min-h-screen bg-background">
+        <Header />
+        <main className="container mx-auto max-w-xl px-4 py-14 md:py-20">
+          <div className="rounded-xl border border-border bg-card p-6 md:p-8">
+            <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
+              <CheckCircle2 className="h-7 w-7 text-primary" />
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
+              {isWholesaleMode ? "Cotizacion solicitada" : "Pedido recibido"}
+            </h1>
+            <p className="mt-3 text-muted-foreground">
+              {isWholesaleMode
+                ? "Recibimos tu solicitud. Te escribimos por WhatsApp para confirmar disponibilidad y precio final."
+                : "Recibimos tu pedido. Te escribimos por WhatsApp para confirmar el pago y coordinar la entrega."}
             </p>
-            <p className={`text-base md:text-lg font-bold ${isWholesaleMode ? 'text-green-600' : 'text-[#5c2d91]'}`}>
-              #{orderNumber || `${isWholesaleMode ? 'COT' : 'PEL'}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`}
-            </p>
+
+            <div className="mt-5 rounded-xl border border-border bg-muted/40 p-4">
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                {isWholesaleMode ? "Numero de cotizacion" : "Numero de pedido"}
+              </p>
+              <p className="mt-1 text-lg font-bold text-foreground">{orderNumber}</p>
+            </div>
+
+            {trackingCode && (
+              <div className="mt-4 rounded-xl border border-border bg-card p-4">
+                <p className="text-xs uppercase tracking-wide text-muted-foreground">Codigo para consultar tu pedido</p>
+                <p className="mt-1 font-mono text-2xl font-bold tracking-[0.18em] text-foreground">
+                  {formatOrderCode(trackingCode)}
+                </p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Guardalo. Con este codigo ves el estado en la pagina de consulta, sin crear cuenta.
+                </p>
+                <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="rounded-full"
+                    onClick={() => copyAddress(formatOrderCode(trackingCode))}
+                  >
+                    <Copy className="mr-2 h-4 w-4" />
+                    {copied ? "Copiado" : "Copiar codigo"}
+                  </Button>
+                  <Link href={`/pedido?codigo=${trackingCode}`} className="block">
+                    <Button type="button" variant="outline" className="w-full rounded-full">
+                      Consultar mi pedido
+                    </Button>
+                  </Link>
+                </div>
+              </div>
+            )}
+
+            <div className="mt-4 rounded-xl border border-primary/25 bg-primary/5 p-4">
+              <div className="flex items-start gap-3">
+                <Truck className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <div>
+                  <p className="font-semibold text-foreground">El envio se acuerda aparte</p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Este pedido no incluye envio. Te escribimos por WhatsApp para acordar la transportadora y el valor
+                    segun tu ciudad.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <a href={whatsAppLink} target="_blank" rel="noopener noreferrer" className="mt-6 block">
+              <Button className="w-full rounded-full bg-[#1a1618] text-white hover:bg-[#1a1618]/90">
+                Coordinar el envio por WhatsApp
+              </Button>
+            </a>
+            <Link href="/" className="mt-3 block">
+              <Button variant="outline" className="w-full rounded-full">
+                Volver a la tienda
+              </Button>
+            </Link>
           </div>
-          <Link href="/">
-            <Button className={`w-full ${isWholesaleMode ? 'bg-green-600 hover:bg-green-700' : 'bg-[#5c2d91] hover:bg-[#5c2d91]/90'} text-white rounded-full`}>
-              Volver a la Tienda
-            </Button>
-          </Link>
-        </div>
+        </main>
+        <Footer />
       </div>
     )
   }
 
   if (displayItems.length === 0) {
     return (
-      <div className="min-h-screen bg-muted/30 flex items-center justify-center p-4">
-        <div className="bg-card rounded-2xl p-6 md:p-8 max-w-md w-full text-center shadow-xl border border-border">
-          {/* CAMBIO: p-6 en móvil, max-w-md w-full */}
-          <div className="w-16 h-16 md:w-20 md:h-20 bg-muted rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
-            {isWholesaleMode ? <Package className="w-8 h-8 md:w-10 md:h-10 text-muted-foreground" /> : <Truck className="w-8 h-8 md:w-10 md:h-10 text-muted-foreground" />}
+      <div className="min-h-screen bg-background">
+        <Header />
+        <main className="container mx-auto max-w-xl px-4 py-14 md:py-20">
+          <div className="rounded-xl border border-border bg-card p-6 text-center md:p-8">
+            <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-muted">
+              {isWholesaleMode ? (
+                <Package className="h-7 w-7 text-muted-foreground" />
+              ) : (
+                <Truck className="h-7 w-7 text-muted-foreground" />
+              )}
+            </div>
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
+              {isWholesaleMode ? "Tu lista de mayoreo esta vacia" : "Tu carrito esta vacio"}
+            </h1>
+            <p className="mt-3 text-muted-foreground">
+              {isWholesaleMode
+                ? 'Selecciona "Al Mayor" en los productos y agrega lo que necesites.'
+                : "Agrega un peluche y vuelve a esta pagina."}
+            </p>
+            <Link href="/tienda" className="mt-6 block">
+              <Button className="w-full rounded-full bg-[#1a1618] text-white hover:bg-[#1a1618]/90">
+                Ver productos
+              </Button>
+            </Link>
           </div>
-          <h1 className="text-xl md:text-2xl font-bold text-foreground mb-2">
-            {isWholesaleMode ? 'Tu lista de mayoreo esta vacia' : 'Tu carrito esta vacio'}
-          </h1>
-          <p className="text-sm md:text-base text-muted-foreground mb-4 md:mb-6">
-            {isWholesaleMode 
-              ? 'Selecciona "Al Mayor" en productos y agrega items a tu lista de pedido mayorista.'
-              : 'Agrega algunos peluches adorables antes de continuar con el pago.'
-            }
-          </p>
-          <Link href="/#productos">
-            <Button className={`w-full ${isWholesaleMode ? 'bg-green-600 hover:bg-green-700' : 'bg-[#5c2d91] hover:bg-[#5c2d91]/90'} text-white rounded-full`}>
-              Ver Productos
-            </Button>
-          </Link>
-        </div>
+        </main>
+        <Footer />
       </div>
     )
   }
 
-  return (
-    <div className="min-h-screen bg-muted/30">
-      <Header />
-      
-      <div className="container mx-auto px-3 sm:px-4 py-6 md:py-8">
-        {/* CAMBIO: px-3 en móvil pequeño, py-6 reducido */}
+  const destination = PAYMENT_DESTINATIONS[paymentMethod]
 
-        {/* Wholesale Banner */}
-        {isWholesaleMode && (
-          <div className="bg-green-50 border border-green-200 rounded-xl md:rounded-2xl p-3 md:p-4 mb-4 md:mb-8 flex items-center gap-3 md:gap-4">
-            {/* CAMBIO: padding y gap reducidos en móvil */}
-            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-              <Package className="w-5 h-5 md:w-6 md:h-6 text-green-600" />
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+
+      <section className="container mx-auto px-4 pt-10 pb-6 md:pt-14">
+        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+          {isWholesaleMode ? "Cotizacion" : "Pedido"}
+        </p>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+          {isWholesaleMode ? "Solicitar cotizacion al por mayor" : "Finalizar pedido"}
+        </h1>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          Pago por Nequi o USDT. Confirmamos por WhatsApp y ahi mismo acordamos el envio.
+        </p>
+      </section>
+
+      <section className="container mx-auto grid grid-cols-1 gap-6 px-4 pb-16 md:gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <form onSubmit={handleSubmit} className="order-2 lg:order-1">
+          <div className="rounded-xl border border-border bg-card p-5 md:p-6">
+            <h2 className="text-lg font-bold text-foreground md:text-xl">Tus datos</h2>
+            <p className="mt-1 text-sm text-muted-foreground">Lo necesario para contactarte y despachar.</p>
+
+            <div className="mt-5 flex flex-col gap-4">
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="fullName">
+                  Nombre y apellido
+                </label>
+                <Input
+                  id="fullName"
+                  name="fullName"
+                  value={formData.fullName}
+                  onChange={handleInputChange}
+                  placeholder="Como quieres que te llamemos"
+                  autoComplete="name"
+                  required
+                  className="h-11 rounded-xl"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="email">
+                  Correo electronico
+                </label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  placeholder="Para enviarte el codigo del pedido"
+                  autoComplete="email"
+                  required
+                  className="h-11 rounded-xl"
+                />
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Solo lo usamos para tu pedido. No lo compartimos ni lo mostramos en la consulta publica.
+                </p>
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="phone">
+                  Telefono o WhatsApp
+                </label>
+                <Input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={handleInputChange}
+                  placeholder="Numero con el que te escribimos"
+                  autoComplete="tel"
+                  required
+                  className="h-11 rounded-xl"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="address">
+                  Direccion de entrega
+                </label>
+                <Input
+                  id="address"
+                  name="address"
+                  value={formData.address}
+                  onChange={handleInputChange}
+                  placeholder="Calle, numero y punto de referencia"
+                  autoComplete="street-address"
+                  required
+                  className="h-11 rounded-xl"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="city">
+                  Ciudad
+                </label>
+                <Input
+                  id="city"
+                  name="city"
+                  value={formData.city}
+                  onChange={handleInputChange}
+                  placeholder="Ciudad y pais"
+                  autoComplete="address-level2"
+                  required
+                  className="h-11 rounded-xl"
+                />
+              </div>
             </div>
-            <div className="min-w-0">
-              {/* CAMBIO: min-w-0 para evitar desbordamiento */}
-              <h3 className="font-semibold text-green-800 text-sm md:text-base">Solicitud de Cotizacion Mayorista</h3>
-              <p className="text-xs md:text-sm text-green-700">
-                Completa tus datos y un asesor confirmara disponibilidad y precio final en 24 horas.
+          </div>
+
+          <div className="mt-4 rounded-xl border border-border bg-card p-5 md:mt-6 md:p-6">
+            <h2 className="text-lg font-bold text-foreground md:text-xl">Como pagar</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Transfiere el total y dejamos el pedido en confirmacion.
+            </p>
+
+            <div className="mt-4 flex gap-2">
+              {METHODS.map((method) => (
+                <button
+                  key={method}
+                  type="button"
+                  onClick={() => setPaymentMethod(method)}
+                  className={`flex-1 rounded-xl border px-4 py-3 text-sm font-medium transition-colors ${
+                    paymentMethod === method
+                      ? "border-primary bg-primary/5 text-foreground"
+                      : "border-border bg-card text-muted-foreground hover:border-foreground/20"
+                  }`}
+                >
+                  {PAYMENT_DESTINATIONS[method].label}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-4 rounded-xl border border-border bg-muted/40 p-4">
+              <p className="text-sm font-medium text-foreground">{destination.instruction}</p>
+              {destination.address && (
+                <div className="mt-2 flex items-start gap-2">
+                  <code className="min-w-0 flex-1 break-all text-xs text-foreground">{destination.address}</code>
+                  <button
+                    type="button"
+                    onClick={() => copyAddress(destination.address!)}
+                    className="shrink-0 rounded-lg border border-border bg-card p-1.5 text-muted-foreground hover:text-foreground"
+                    aria-label="Copiar direccion"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
+              {copied && <p className="mt-1 text-xs text-primary">Copiado</p>}
+              {destination.network && <p className="mt-2 text-xs text-muted-foreground">{destination.network}</p>}
+              {destination.minimum && <p className="text-xs text-muted-foreground">{destination.minimum}</p>}
+              {destination.warning && (
+                <p className="mt-2 rounded-lg border border-destructive/20 bg-destructive/5 p-2 text-xs text-destructive">
+                  {destination.warning}
+                </p>
+              )}
+              <p className="mt-3 text-sm font-semibold text-foreground">Total a transferir: {money(total)}</p>
+            </div>
+
+            <div className="mt-4 flex flex-col gap-4">
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-foreground" htmlFor="paymentReference">
+                  Referencia del pago <span className="font-normal text-muted-foreground">(opcional)</span>
+                </label>
+                <Input
+                  id="paymentReference"
+                  name="paymentReference"
+                  value={formData.paymentReference}
+                  onChange={handleInputChange}
+                  placeholder="Numero de comprobante"
+                  className="h-11 rounded-xl"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1.5 block text-sm font-medium text-foreground">
+                  Captura del pago <span className="font-normal text-muted-foreground">(opcional)</span>
+                </label>
+                <div className="flex flex-col gap-2">
+                  <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-border p-3 transition-colors hover:border-foreground/30">
+                    <Upload className="h-4 w-4 text-muted-foreground" />
+                    <span className="text-sm text-muted-foreground">
+                      {selectedImage ? "Cambiar imagen" : "Subir captura"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0]
+                        if (!file) return
+                        const form = new FormData()
+                        form.append("file", file)
+                        const result = await uploadScreenshotAction(form)
+                        setSelectedImage(result.url)
+                        setFormData((prev) => ({ ...prev, paymentScreenshot: result.url }))
+                      }}
+                      className="hidden"
+                    />
+                  </label>
+                  {selectedImage && (
+                    <div className="relative overflow-hidden rounded-xl border border-border">
+                      <img src={selectedImage} alt="Captura del pago" className="h-28 w-full object-cover" />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedImage(null)
+                          setFormData((prev) => ({ ...prev, paymentScreenshot: "" }))
+                        }}
+                        className="absolute right-2 top-2 rounded-full bg-destructive p-1 text-white"
+                        aria-label="Quitar captura"
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {submitError && (
+            <div className="mt-4 rounded-xl border border-destructive/40 bg-destructive/5 px-4 py-3 text-sm text-destructive">
+              {submitError}
+            </div>
+          )}
+
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="mt-4 h-12 w-full rounded-full bg-[#1a1618] text-white hover:bg-[#1a1618]/90 md:mt-6"
+          >
+            {isSubmitting
+              ? "Enviando..."
+              : isWholesaleMode
+                ? "Enviar solicitud"
+                : `Confirmar pedido por ${money(total)}`}
+          </Button>
+
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground">
+            <Shield className="h-3.5 w-3.5" />
+            Te confirmamos el pedido por WhatsApp.
+          </p>
+        </form>
+
+        <div className="order-1 lg:order-2">
+          <div className="rounded-xl border border-border bg-card p-5 md:sticky md:top-24 md:p-6">
+            <h2 className="text-lg font-bold text-foreground md:text-xl">Tu pedido</h2>
+
+            <div className="mt-4 flex flex-col gap-4">
+              {displayItems.map((item) => (
+                <div key={item.id} className="flex gap-3">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-border">
+                    <Image src={item.image} alt={item.name} fill className="object-cover" />
+                    <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-white">
+                      {item.quantity}
+                    </span>
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate text-sm font-medium text-foreground">{item.name}</h3>
+                    <p className="text-sm font-bold text-primary">{money(unitPrice(item) * item.quantity)}</p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          isWholesaleMode
+                            ? updateWholesaleQuantity(item.id, item.quantity - 6)
+                            : updateQuantity(item.id, item.quantity - 1)
+                        }
+                        className="rounded-md border border-border p-1 text-muted-foreground hover:text-foreground"
+                        aria-label="Quitar uno"
+                      >
+                        <Minus className="h-3 w-3" />
+                      </button>
+                      <span className="text-xs text-muted-foreground">{item.quantity}</span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          isWholesaleMode
+                            ? updateWholesaleQuantity(item.id, item.quantity + 6)
+                            : updateQuantity(item.id, item.quantity + 1)
+                        }
+                        className="rounded-md border border-border p-1 text-muted-foreground hover:text-foreground"
+                        aria-label="Agregar uno"
+                      >
+                        <Plus className="h-3 w-3" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => (isWholesaleMode ? removeFromWholesale(item.id) : removeFromCart(item.id))}
+                        className="ml-auto rounded-md p-1 text-muted-foreground hover:text-destructive"
+                        aria-label="Quitar del pedido"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 border-t border-border pt-4">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-muted-foreground">Subtotal</span>
+                <span className="font-medium text-foreground">{money(subtotal)}</span>
+              </div>
+              <div className="mt-1 flex items-center justify-between text-sm">
+                <span className="text-muted-foreground">Envio</span>
+                <span className="text-muted-foreground">Se acuerda aparte</span>
+              </div>
+              <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
+                <span className="text-base font-bold text-foreground md:text-lg">
+                  {isWholesaleMode ? "Total estimado" : "Total"}
+                </span>
+                <span className="text-lg font-bold text-primary md:text-xl">{money(total)}</span>
+              </div>
+              <p className="mt-2 text-xs text-muted-foreground">
+                El envio no esta incluido en este total. Lo acordamos contigo por WhatsApp segun tu ciudad.
               </p>
             </div>
           </div>
-        )}
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-8">
-          {/* CAMBIO: gap-4 en móvil, grid-cols-1 explícito */}
-
-          {/* Left Column - Form */}
-          <div className="order-2 lg:order-1 min-w-0">
-            {/* CAMBIO: min-w-0 añadido */}
-            <form onSubmit={handleSubmit}>
-              {/* Progress Steps */}
-              <div className="flex items-center gap-2 mb-4 md:mb-8 overflow-x-auto pb-2">
-                {/* CAMBIO: overflow-x-auto para steps, pb-2 para scroll, mb-4 */}
-                {(isWholesaleMode ? [1, 2] : [1, 2, 3]).map((s, idx, arr) => (
-                  <div key={s} className="flex items-center flex-shrink-0">
-                    {/* CAMBIO: flex-shrink-0 para que no se compriman */}
-                    <div 
-                      className={`w-7 h-7 md:w-8 md:h-8 rounded-full flex items-center justify-center text-xs md:text-sm font-medium transition-colors ${
-                        step >= s 
-                          ? isWholesaleMode ? 'bg-green-600 text-white' : 'bg-[#5c2d91] text-white'
-                          : 'bg-muted text-muted-foreground'
-                      }`}
-                    >
-                      {s}
-                    </div>
-                    {idx < arr.length - 1 && (
-                      <div className={`w-10 md:w-16 h-1 mx-1 md:mx-2 rounded ${step > s ? (isWholesaleMode ? 'bg-green-600' : 'bg-[#5c2d91]') : 'bg-muted'}`} />
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              {/* Steps content... (igual que antes, solo ajustes de padding) */}
-              {step === 1 && (
-                <div className="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 border border-border">
-                  {/* CAMBIO: rounded-xl y p-4 en móvil */}
-                  <h2 className="text-lg md:text-xl font-bold text-foreground mb-4 md:mb-6">
-                    {isWholesaleMode ? 'Informacion del Negocio' : 'Informacion de Contacto'}
-                  </h2>
-                  <div className="flex flex-col gap-3 md:gap-4">
-                    {isWholesaleMode && (
-                      <>
-                        <div>
-                          <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">
-                            Nombre del Negocio / Empresa
-                          </label>
-                          <Input
-                            name="businessName"
-                            value={formData.businessName}
-                            onChange={handleInputChange}
-                            placeholder="Mi Tienda de Peluches"
-                            required
-                            className="rounded-xl h-9 md:h-10 text-sm"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">
-                            NIT / Cedula (opcional)
-                          </label>
-                          <Input
-                            name="nit"
-                            value={formData.nit}
-                            onChange={handleInputChange}
-                            placeholder="900.123.456-7"
-                            className="rounded-xl h-9 md:h-10 text-sm"
-                          />
-                        </div>
-                      </>
-                    )}
-                    <div>
-                      <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">
-                        Correo electronico
-                      </label>
-                      <Input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleInputChange}
-                        placeholder="tu@email.com"
-                        required
-                        className="rounded-xl h-9 md:h-10 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">
-                        Telefono / WhatsApp
-                      </label>
-                      <Input
-                        type="tel"
-                        name="phone"
-                        value={formData.phone}
-                        onChange={handleInputChange}
-                        placeholder="+57 3XX XXX XXXX"
-                        required
-                        className="rounded-xl h-9 md:h-10 text-sm"
-                      />
-                    </div>
-                  </div>
-                  <Button 
-                    type="button"
-                    onClick={() => setStep(2)}
-                    className={`w-full mt-4 md:mt-6 ${isWholesaleMode ? 'bg-green-600 hover:bg-green-700' : 'bg-[#00bcd4] hover:bg-[#00acc1]'} text-white rounded-full h-10 md:h-11 text-sm md:text-base`}
-                  >
-                    {isWholesaleMode ? 'Continuar' : 'Continuar al Envio'}
-                  </Button>
-                </div>
-              )}
-
-              {step === 2 && (
-                <div className="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 border border-border">
-                  <h2 className="text-lg md:text-xl font-bold text-foreground mb-4 md:mb-6">
-                    {isWholesaleMode ? 'Direccion de Entrega y Notas' : 'Direccion de Envio'}
-                  </h2>
-                  <div className="grid gap-3 md:gap-4">
-                    <div className="grid grid-cols-2 gap-3 md:gap-4">
-                      <div>
-                        <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">Nombre</label>
-                        <Input
-                          name="firstName"
-                          value={formData.firstName}
-                          onChange={handleInputChange}
-                          placeholder="Juan"
-                          required
-                          className="rounded-xl h-9 md:h-10 text-sm"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">Apellido</label>
-                        <Input
-                          name="lastName"
-                          value={formData.lastName}
-                          onChange={handleInputChange}
-                          placeholder="Perez"
-                          required
-                          className="rounded-xl h-9 md:h-10 text-sm"
-                        />
-                      </div>
-                    </div>
-                    <div>
-                      <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">Direccion</label>
-                      <Input
-                        name="address"
-                        value={formData.address}
-                        onChange={handleInputChange}
-                        placeholder="Calle 123 #45-67"
-                        required
-                        className="rounded-xl h-9 md:h-10 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">Apartamento, oficina, etc. (opcional)</label>
-                      <Input
-                        name="apartment"
-                        value={formData.apartment}
-                        onChange={handleInputChange}
-                        placeholder="Apto 101 / Local 5"
-                        className="rounded-xl h-9 md:h-10 text-sm"
-                      />
-                    </div>
-                    <div className="grid grid-cols-2 gap-3 md:gap-4">
-                      <div>
-                        <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">Ciudad</label>
-                        <Input
-                          name="city"
-                          value={formData.city}
-                          onChange={handleInputChange}
-                          placeholder="Bogota"
-                          required
-                          className="rounded-xl h-9 md:h-10 text-sm"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">Departamento</label>
-                        <Input
-                          name="department"
-                          value={formData.department}
-                          onChange={handleInputChange}
-                          placeholder="Cundinamarca"
-                          required
-                          className="rounded-xl h-9 md:h-10 text-sm"
-                        />
-                      </div>
-                    </div>
-                    
-                    {isWholesaleMode && (
-                      <div>
-                        <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">
-                          Notas adicionales (opcional)
-                        </label>
-                        <textarea
-                          name="notes"
-                          value={formData.notes}
-                          onChange={handleInputChange}
-                          placeholder="Informacion adicional sobre tu pedido, preferencias de empaque, frecuencia de compra, etc."
-                          className="w-full rounded-xl border border-input bg-background px-3 py-2 text-sm min-h-[80px] md:min-h-[100px] focus:outline-none focus:ring-2 focus:ring-ring"
-                        />
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex gap-2 md:gap-3 mt-4 md:mt-6">
-                    <Button 
-                      type="button"
-                      variant="outline"
-                      onClick={() => setStep(1)}
-                      className="flex-1 rounded-full h-10 md:h-11 text-sm"
-                    >
-                      Atras
-                    </Button>
-                    {isWholesaleMode ? (
-                      <Button 
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="flex-1 bg-green-600 hover:bg-green-700 text-white rounded-full h-10 md:h-11 text-sm"
-                      >
-                        {isSubmitting ? "Enviando..." : "Solicitar Cotizacion"}
-                      </Button>
-                    ) : (
-                      <Button 
-                        type="button"
-                        onClick={() => setStep(3)}
-                        className="flex-1 bg-[#00bcd4] hover:bg-[#00acc1] text-white rounded-full h-10 md:h-11 text-sm"
-                      >
-                        Continuar al Pago
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {step === 3 && !isWholesaleMode && (
-                <div className="bg-card rounded-xl md:rounded-2xl p-4 md:p-6 border border-border">
-                  <h2 className="text-lg md:text-xl font-bold text-foreground mb-4 md:mb-6">Metodo de Pago</h2>
-                  
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 md:gap-3 mb-4 md:mb-6">
-                    {AVAILABLE_METHODS.map((key) => {
-                      const meta = METHOD_META[key]
-                      const Icon = meta.Icon
-                      const selected = paymentMethod === key
-                      return (
-                        <button
-                          key={key}
-                          type="button"
-                          onClick={() => setPaymentMethod(key)}
-                          className={`p-2 md:p-3 rounded-xl border-2 transition-all ${
-                            selected ? `${meta.border} ${meta.tint}` : 'border-border bg-card hover:border-muted-foreground/50'
-                          }`}
-                        >
-                          <div className="flex items-center gap-1.5 md:gap-2">
-                            <Icon className={`h-4 w-4 md:h-5 md:w-5 ${selected ? meta.text : 'text-muted-foreground'}`} />
-                            <span className={`text-xs md:text-sm font-medium ${selected ? meta.text : 'text-muted-foreground'}`}>{meta.label}</span>
-                          </div>
-                        </button>
-                      )
-                    })}
-                  </div>
-
-                  <div className="grid gap-3 md:gap-4">
-                    <div>
-                      <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">
-                        Referencia de pago (# de transaccion)
-                      </label>
-                      <Input
-                        name="paymentReference"
-                        value={formData.paymentReference}
-                        onChange={handleInputChange}
-                        placeholder="Ingresa el numero de referencia"
-                        required
-                        className="rounded-xl h-9 md:h-10 text-sm"
-                      />
-                    </div>
-                    
-                    <div>
-                      <label className="block text-xs md:text-sm font-medium text-foreground mb-1.5 md:mb-2">
-                        Captura de pantalla del pago
-                      </label>
-                      <div className="flex flex-col gap-2">
-                        <label className="flex items-center gap-2 p-2 md:p-3 rounded-xl border-2 border-dashed border-border cursor-pointer hover:border-muted-foreground/50 transition-colors">
-                          <Upload className="h-4 w-4 md:h-5 md:w-5 text-muted-foreground" />
-                          <span className="text-xs md:text-sm text-muted-foreground">
-                            {selectedImage ? "Cambiar imagen" : "Subir captura de pantalla"}
-                          </span>
-                          <input
-                            type="file"
-                            accept="image/*"
-                            onChange={async (e) => {
-                              const file = e.target.files?.[0]
-                              if (file) {
-                                const form = new FormData()
-                                form.append("file", file)
-                                const result = await uploadScreenshotAction(form)
-                                setSelectedImage(result.url)
-                                setFormData(prev => ({ ...prev, paymentScreenshot: result.url }))
-                              }
-                            }}
-                            className="hidden"
-                          />
-                        </label>
-                        {selectedImage && (
-                          <div className="relative rounded-xl overflow-hidden border border-border">
-                            <img 
-                              src={selectedImage} 
-                              alt="Captura" 
-                              className="w-full h-24 md:h-32 object-cover"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setSelectedImage(null)
-                                setFormData(prev => ({ ...prev, paymentScreenshot: "" }))
-                              }}
-                              className="absolute top-2 right-2 bg-destructive text-destructive-foreground rounded-full p-1"
-                            >
-                              <X className="h-3 w-3" />
-                            </button>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    
-                    <div className={`p-3 md:p-4 rounded-xl text-xs md:text-sm ${
-                        paymentMethod === "paypal" ? 'bg-[#0070ba]/10 border border-[#0070ba]/20' :
-                        paymentMethod === "nequi" ? 'bg-[#00c4cc]/10 border border-[#00c4cc]/20' :
-                        paymentMethod === "bancolombia" ? 'bg-[#003366]/10 border border-[#003366]/20' :
-                        paymentMethod === "binance" ? 'bg-[#f3ba2d]/10 border border-[#f3ba2d]/20' :
-                        paymentMethod === "daviplata" ? 'bg-[#ff0000]/10 border border-[#ff0000]/20' :
-                        'bg-[#001871]/10 border border-[#001871]/20'
-                      }`}>
-                      <div className="space-y-2">
-                        <p className="text-xs text-muted-foreground">
-                          {PAYMENT_DESTINATIONS[paymentMethod]?.instruction}
-                        </p>
-                        {PAYMENT_DESTINATIONS[paymentMethod]?.address && (
-                          <div className="flex items-start gap-2">
-                            <code className="break-all font-mono text-[11px] md:text-xs">
-                              {PAYMENT_DESTINATIONS[paymentMethod]?.address}
-                            </code>
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                const address = PAYMENT_DESTINATIONS[paymentMethod]?.address
-                                if (!address) return
-                                try {
-                                  await navigator.clipboard.writeText(address)
-                                  setCopied(true)
-                                  setTimeout(() => setCopied(false), 2000)
-                                } catch {
-                                  setCopied(false)
-                                }
-                              }}
-                              className="shrink-0 rounded-lg border border-border px-2 py-1 text-[11px] md:text-xs font-medium hover:bg-muted"
-                            >
-                              {copied ? "Copiado" : "Copiar"}
-                            </button>
-                          </div>
-                        )}
-                        {PAYMENT_DESTINATIONS[paymentMethod]?.network && (
-                          <p className="text-xs font-semibold text-foreground">
-                            {PAYMENT_DESTINATIONS[paymentMethod]?.network}
-                          </p>
-                        )}
-                        {PAYMENT_DESTINATIONS[paymentMethod]?.warning && (
-                          <p className="text-xs font-medium text-destructive">
-                            {PAYMENT_DESTINATIONS[paymentMethod]?.warning}
-                          </p>
-                        )}
-                        {PAYMENT_DESTINATIONS[paymentMethod]?.minimum && (
-                          <p className="text-xs text-muted-foreground">
-                            {PAYMENT_DESTINATIONS[paymentMethod]?.minimum}
-                          </p>
-                        )}
-                        {PAYMENT_DESTINATIONS[paymentMethod]?.reassurance && (
-                          <p className="text-xs text-muted-foreground">
-                            {PAYMENT_DESTINATIONS[paymentMethod]?.reassurance}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="flex gap-2 md:gap-3 mt-4 md:mt-6">
-                    <Button 
-                      type="button"
-                      variant="outline"
-                      onClick={() => setStep(2)}
-                      className="flex-1 rounded-full h-10 md:h-11 text-sm"
-                    >
-                      Atras
-                    </Button>
-                    <Button 
-                      type="submit"
-                      disabled={isSubmitting}
-                      className={`flex-1 rounded-full h-10 md:h-11 text-sm ${
-                        paymentMethod === "daviplata" ? 'bg-[#ff0000] hover:bg-[#ff0000]/90' :
-                        paymentMethod === "paypal" ? 'bg-[#0070ba] hover:bg-[#0070ba]/90' :
-                        paymentMethod === "nequi" ? 'bg-[#00c4cc] hover:bg-[#00c4cc]/90' :
-                        paymentMethod === "bancolombia" ? 'bg-[#003366] hover:bg-[#003366]/90' :
-                        paymentMethod === "binance" ? 'bg-[#f3ba2d] hover:bg-[#f3ba2d]/90' :
-                        'bg-[#001871] hover:bg-[#001871]/90'
-                      } text-white`}
-                    >
-                      {isSubmitting ? "Procesando..." :
-                        `Confirmar pago ${METHOD_META[paymentMethod].label} ${formatPriceCurrency(total, isColombia)}`
-                      }
-                    </Button>
-                  </div>
-                </div>
-              )}
-
-              {/* Trust Badges */}
-              <div className="flex items-center justify-center gap-4 md:gap-6 mt-6 md:mt-8 text-muted-foreground">
-                <div className="flex items-center gap-1.5 md:gap-2 text-xs md:text-sm">
-                  <Shield className="h-3 w-3 md:h-4 md:w-4" />
-                  <span>{isWholesaleMode ? 'Datos Seguros' : 'SSL Seguro'}</span>
-                </div>
-                <div className="flex items-center gap-1.5 md:gap-2 text-xs md:text-sm">
-                  <Truck className="h-3 w-3 md:h-4 md:w-4" />
-                  <span>{isWholesaleMode ? 'Envios Nacionales' : 'Envio Rastreable'}</span>
-                </div>
-              </div>
-            </form>
-          </div>
-
-          {/* Right Column - Order Summary */}
-          <div className="order-1 lg:order-2 min-w-0">
-            {/* CAMBIO CRÍTICO: min-w-0 añadido para evitar desbordamiento */}
-            <div className={`bg-card rounded-xl md:rounded-2xl p-4 md:p-6 border ${isWholesaleMode ? 'border-green-200' : 'border-border'} lg:sticky lg:top-8`}>
-              {/* CAMBIO: rounded-xl y p-4 en móvil, sticky solo en lg */}
-              <div className="flex items-center justify-between mb-4 md:mb-6">
-                <h2 className="text-lg md:text-xl font-bold text-foreground">
-                  {isWholesaleMode ? 'Lista de Pedido' : 'Resumen del Pedido'}
-                </h2>
-                {isWholesaleMode && (
-                  <span className="px-2 py-1 bg-green-100 text-green-700 text-xs font-medium rounded-full">
-                    {getTotalUnits()} uds
-                  </span>
-                )}
-              </div>
-              
-              {/* Cart Items */}
-              <div className="flex flex-col gap-3 md:gap-4 mb-4 md:mb-6 max-h-60 md:max-h-80 overflow-y-auto">
-                {/* CAMBIO: max-h-60 en móvil, gap-3 */}
-                {displayItems.map((item) => (
-                  <div key={item.id} className={`flex gap-3 md:gap-4 p-2.5 md:p-3 ${isWholesaleMode ? 'bg-green-50' : 'bg-muted/30'} rounded-xl min-w-0`}>
-                    {/* CAMBIO: min-w-0 añadido, gap y padding reducidos */}
-                    <div className="relative h-14 w-14 md:h-16 md:w-16 rounded-lg overflow-hidden flex-shrink-0">
-                      {/* CAMBIO: h-14 w-14 en móvil */}
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        fill
-                        className="object-cover"
-                      />
-                      <span className={`absolute -top-1 -right-1 w-4 h-4 md:w-5 md:h-5 ${isWholesaleMode ? 'bg-green-600' : 'bg-[#5c2d91]'} text-white text-[10px] md:text-xs font-bold rounded-full flex items-center justify-center`}>
-                        {item.quantity}
-                      </span>
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      {/* CAMBIO: min-w-0 esencial aquí */}
-                      <h4 className="font-medium text-foreground text-xs md:text-sm truncate">{item.name}</h4>
-                      {/* CAMBIO: text-xs en móvil, truncate forzado */}
-                      <p className={`text-xs md:text-sm font-bold ${isWholesaleMode ? 'text-green-600' : 'text-[#e91e8c]'}`}>
-                        {formatPriceCurrency((isWholesaleMode ? item.wholesalePrice : item.price) * item.quantity, isColombia)}
-                      </p>
-                      {isWholesaleMode && (
-                        <p className="text-[10px] md:text-xs text-muted-foreground">
-                          {formatPriceCurrency(item.wholesalePrice, isColombia)} x {item.quantity} uds
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex flex-col items-end justify-between flex-shrink-0">
-                      {/* CAMBIO: flex-shrink-0 para que no se comprima */}
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-5 w-5 md:h-6 md:w-6 text-muted-foreground hover:text-destructive"
-                        onClick={() => isWholesaleMode ? removeFromWholesale(item.id) : removeFromCart(item.id)}
-                      >
-                        <Trash2 className="h-3 w-3" />
-                      </Button>
-                      <div className="flex items-center gap-0.5 md:gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-5 w-5 md:h-6 md:w-6"
-                          onClick={() => isWholesaleMode 
-                            ? updateWholesaleQuantity(item.id, item.quantity - (isWholesaleMode ? 6 : 1)) 
-                            : updateQuantity(item.id, item.quantity - 1)
-                          }
-                        >
-                          <Minus className="h-3 w-3" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-5 w-5 md:h-6 md:w-6"
-                          onClick={() => isWholesaleMode 
-                            ? updateWholesaleQuantity(item.id, item.quantity + (isWholesaleMode ? 6 : 1)) 
-                            : updateQuantity(item.id, item.quantity + 1)
-                          }
-                        >
-                          <Plus className="h-3 w-3" />
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Discount Code (retail only) */}
-              {!isWholesaleMode && (
-                <div className="flex gap-2 mb-4 md:mb-6">
-                  <Input placeholder="Codigo de descuento" className="rounded-xl h-9 md:h-10 text-sm" />
-                  <Button variant="outline" className="rounded-xl px-4 md:px-6 h-9 md:h-10 text-sm">
-                    Aplicar
-                  </Button>
-                </div>
-              )}
-
-              {/* Totals */}
-              <div className="border-t border-border pt-3 md:pt-4">
-                <div className="flex items-center justify-between mb-1.5 md:mb-2">
-                  <span className="text-xs md:text-sm text-muted-foreground">Subtotal</span>
-                  <span className="text-xs md:text-sm font-medium">{formatPriceCurrency(displayTotal, isColombia)}</span>
-                </div>
-                {isWholesaleMode ? (
-                  <div className="flex items-center justify-between mb-1.5 md:mb-2">
-                    <span className="text-xs md:text-sm text-muted-foreground">Total unidades</span>
-                    <span className="text-xs md:text-sm font-medium">{getTotalUnits()} uds</span>
-                  </div>
-                ) : (
-                  <>
-                    <div className="flex items-center justify-between mb-1.5 md:mb-2">
-                      <span className="text-xs md:text-sm text-muted-foreground">Envio</span>
-                      <span className={`text-xs md:text-sm ${shippingCost === 0 ? 'text-green-600 font-medium' : ''}`}>
-                        {shippingCost === 0 ? 'GRATIS' : formatPriceCurrency(shippingCost, isColombia)}
-                      </span>
-                    </div>
-                    {shippingCost > 0 && (
-                      <p className="text-[10px] md:text-xs text-muted-foreground mb-1.5 md:mb-2">
-                        Envio gratis en compras mayores a {formatPriceCurrency(150000, isColombia)}
-                      </p>
-                    )}
-                  </>
-                )}
-                <div className="flex items-center justify-between pt-2 md:pt-3 border-t border-border">
-                  <span className="text-base md:text-lg font-bold">{isWholesaleMode ? 'Total Estimado' : 'Total'}</span>
-                  <span className={`text-lg md:text-xl font-bold ${isWholesaleMode ? 'text-green-600' : 'text-[#e91e8c]'}`}>
-                    {formatPriceCurrency(total, isColombia)}
-                  </span>
-                </div>
-                {isWholesaleMode && (
-                  <p className="text-[10px] md:text-xs text-muted-foreground mt-1.5 md:mt-2">
-                    * El precio final sera confirmado por nuestro equipo segun disponibilidad
-                  </p>
-                )}
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-      
+      </section>
+
       <Footer />
     </div>
   )
@@ -822,7 +634,7 @@ function CheckoutContent() {
 
 export default function CheckoutPage() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-background" />}>
       <CheckoutContent />
     </Suspense>
   )

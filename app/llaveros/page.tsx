@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import CategoryPage from "@/components/category-page"
+import { withUsdPrices } from "@/lib/usd-prices"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
@@ -85,7 +86,7 @@ export default async function LlaverosPage() {
       <CategoryPage
         title="Llaveros"
         description="Mini llaveros para llevar tus personajes favoritos a todas partes. Ideales para mochilas y carteras de 10cm x 10cm."
-        products={productsWithStock}
+        products={await withUsdPrices(productsWithStock)}
         category="llaveros"
         variantLabel="Presentación"
         stockPerVariant
@@ -108,7 +109,7 @@ export default async function LlaverosPage() {
       <CategoryPage
         title="Llaveros"
         description="Mini llaveros para llevar tus personajes favoritos a todas partes. Ideales para mochilas y carteras de 10cm x 10cm."
-        products={productsWithStock}
+        products={await withUsdPrices(productsWithStock)}
         category="llaveros"
         variantLabel="Presentación"
         stockPerVariant

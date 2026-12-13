@@ -22,6 +22,7 @@ import {
   adminDeleteProduct,
   adminGetOrders,
   adminUpdateOrderStatus,
+  adminResendOrderEmail,
   adminUpdateVariant,
   createProduct,
   createVariant,
@@ -358,6 +359,30 @@ const [selectedCategory, setSelectedCategory] = useState<string>("all")
     }
   }
 
+  const handleResendOrderEmail = async (orderId: number) => {
+    try {
+      const result: any = await adminResendOrderEmail(orderId)
+      if (result.success) {
+        const status = result.emailStatus
+        toast.success(
+          status === "sent"
+            ? "Correo enviado"
+            : status === "no_address"
+              ? "Ese pedido no tiene correo del cliente"
+              : status === "skipped"
+                ? "Falta la llave de Resend en el servidor"
+                : "El correo no salio",
+        )
+        fetchOrders()
+      } else {
+        toast.error(result.error || "No se pudo reenviar")
+      }
+    } catch (error) {
+      toast.error("No se pudo reenviar")
+      console.error(error)
+    }
+  }
+
   const handleUpdateOrderStatus = async (orderId: number, status: string) => {
     try {
       const result: any = await adminUpdateOrderStatus(orderId, status)
@@ -375,9 +400,12 @@ const [selectedCategory, setSelectedCategory] = useState<string>("all")
 
   const getStatusBadge = (status: string) => {
     const statusMap: Record<string, { label: string; className: string }> = {
-      pending: { label: "Pendiente", className: "bg-yellow-500" },
-      processing: { label: "Procesando", className: "bg-blue-500" },
-      completed: { label: "Completado", className: "bg-green-500" },
+      pending: { label: "Recibido", className: "bg-yellow-500" },
+      confirmed: { label: "Pago revisado", className: "bg-teal-500" },
+      processing: { label: "En preparacion", className: "bg-blue-500" },
+      shipped: { label: "Despachado", className: "bg-indigo-500" },
+      delivered: { label: "Entregado", className: "bg-green-500" },
+      completed: { label: "Entregado", className: "bg-green-500" },
       cancelled: { label: "Cancelado", className: "bg-red-500" }
     }
     const s = statusMap[status] || { label: status, className: "bg-gray-500" }
@@ -971,11 +999,34 @@ const [selectedCategory, setSelectedCategory] = useState<string>("all")
                                   </div>
 
                                   <div className="border-t pt-4">
+                                    <p className="text-sm text-muted-foreground mb-1">
+                                      Codigo del cliente: <span className="font-mono font-medium text-foreground">{(order as any).tracking_code || "—"}</span>
+                                    </p>
+                                    <Button
+                                      size="sm"
+                                      variant="outline"
+                                      className="mb-3"
+                                      onClick={() => handleResendOrderEmail(order.id)}
+                                    >
+                                      Reenviar correo del codigo
+                                    </Button>
+                                    <p className="text-sm text-muted-foreground mb-3">
+                                      Correo del codigo:{" "}
+                                      <span className="font-medium text-foreground">
+                                        {(order as any).email_status === "sent"
+                                          ? "Enviado"
+                                          : (order as any).email_status === "failed"
+                                            ? "FALLO - mandalo a mano"
+                                            : (order as any).email_status === "no_address"
+                                              ? "Sin correo del cliente"
+                                              : "No enviado"}
+                                      </span>
+                                    </p>
                                     <p className="text-sm text-muted-foreground mb-2">Cambiar estado:</p>
                                     <div className="flex flex-wrap gap-2">
-                                      {["pending", "processing", "completed", "cancelled"].map((status) => (
+                                      {["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"].map((status) => (
                                         <Button key={status} size="sm" variant={order.status === status ? "default" : "outline"} onClick={() => handleUpdateOrderStatus(order.id, status)}>
-                                          {status === "pending" ? "Pendiente" : status === "processing" ? "Procesando" : status === "completed" ? "Completado" : "Cancelado"}
+                                          {status === "pending" ? "Recibido" : status === "confirmed" ? "Pago revisado" : status === "processing" ? "En preparacion" : status === "shipped" ? "Despachado" : status === "delivered" ? "Entregado" : "Cancelado"}
                                         </Button>
                                       ))}
                                     </div>

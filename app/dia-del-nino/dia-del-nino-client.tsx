@@ -155,7 +155,7 @@ export default function DiaDelNinoClient() {
               { question: "¿Cuándo debo hacer mi pedido para el Día del Niño?", answer: "Te recomendamos hacer tu pedido con al menos 5 días hábiles de anticipación para garantizar la entrega a tiempo." },
               { question: "¿Puedo personalizar el peluche con el nombre del niño?", answer: "Sí, todos nuestros peluches se pueden personalizar con nombres, fechas o mensajes especiales." },
               { question: "¿Qué peluche es más popular para el Día del Niño?", answer: "Los peluches de animales y los personajes animados son los más elegidos para esta fecha." },
-              { question: "¿Hacen envíos a todo Colombia y Venezuela?", answer: "Sí, realizamos envíos a todas las ciudades. El envío es gratis a partir de $500.000 pesos." },
+              { question: "¿Hacen envíos a todo Colombia y Venezuela?", answer: "Sí, realizamos envíos a todas las ciudades. El envío se cotiza según tu ciudad y se suma al total." },
               { question: "¿Los peluches son seguros para bebés?", answer: "Sí, todos nuestros peluches están fabricados con materiales suaves y seguros para niños." }
             ].map((faq, index) => (
               <details key={index} className="group bg-white rounded-xl border border-border overflow-hidden">

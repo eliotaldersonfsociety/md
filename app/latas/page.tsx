@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import CategoryPage from "@/components/category-page"
+import { withUsdPrices } from "@/lib/usd-prices"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
@@ -258,7 +259,7 @@ export default async function LatasPage() {
       <CategoryPage
         title="Latas"
         description="Latas decorativas con disenos originales. Perfectas para guardar dulces, regalos o como decoracion."
-        products={productsWithStock}
+        products={await withUsdPrices(productsWithStock)}
         category="latas"
         variantLabel="Tamaño"
         stockPerVariant
@@ -281,7 +282,7 @@ export default async function LatasPage() {
       <CategoryPage
         title="Latas"
         description="Latas decorativas con disenos originales. Perfectas para guardar dulces, regalos o como decoracion."
-        products={productsWithStock}
+        products={await withUsdPrices(productsWithStock)}
         category="latas"
         variantLabel="Tamaño"
         stockPerVariant

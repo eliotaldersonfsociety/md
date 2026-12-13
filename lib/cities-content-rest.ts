@@ -7,9 +7,9 @@ export const restCityContent: Record<string, CityContent> = {
   barranquilla: {
     title: "Peluches y regalos con entrega en Barranquilla",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Barranquilla por Interrapidísimo y Servientrega. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Barranquilla por Interrapidísimo y Servientrega. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Barranquilla",
-    lead: "De la fábrica en Cúcuta a Barranquilla en 3 a 5 días hábiles, con guía de la transportadora y envío gratis desde $500.000.",
+    lead: "De la fábrica en Cúcuta a Barranquilla en 3 a 5 días hábiles, con guía de la transportadora y el envío se cotiza según la ciudad.",
     intro: [
       "Barranquilla compra regalo para evento: cumpleaños, baby shower, grados y el detalle de fin de año de las empresas del norte de la ciudad. También es una plaza donde el peluche grande se pide para decorar locales y vitrinas en temporada.",
       "Producimos en Cúcuta y despachamos a toda el área metropolitana. El clima pesa en la elección: por eso aquí se piden mucho los cojines y cervicales con tela lavable, además del peluche clásico.",
@@ -24,7 +24,7 @@ export const restCityContent: Record<string, CityContent> = {
       points: [
         "Interrapidísimo o Servientrega, con guía desde el despacho.",
         "3 a 5 días hábiles después de confirmar el pedido.",
-        "Envío gratis desde $500.000; por debajo, la transportadora cotiza.",
+        "El envío se cotiza según la ciudad y el peso.",
         "Pedidos de empresa: caja rotulada y lista de contenido.",
       ],
       note: "Para diciembre y temporada de eventos, pide con dos semanas de margen.",
@@ -46,7 +46,7 @@ export const restCityContent: Record<string, CityContent> = {
   bucaramanga: {
     title: "Peluches y regalos con entrega en Bucaramanga",
     description:
-      "Peluches gigantes, cojines y regalos personalizados para Bucaramanga y su área metropolitana. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados para Bucaramanga y su área metropolitana. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Bucaramanga",
     lead: "Bucaramanga, Floridablanca, Girón y Piedecuesta: entrega en 3 a 5 días hábiles con Interrapidísimo o Servientrega.",
     intro: [
@@ -63,7 +63,7 @@ export const restCityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles, uno de los trayectos más cortos desde Cúcuta.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Retiro en fábrica disponible si vienes a Cúcuta.",
       ],
       note: "Si necesitas el pedido para una fecha exacta, dínosla al cotizar.",
@@ -85,7 +85,7 @@ export const restCityContent: Record<string, CityContent> = {
   "santa-marta": {
     title: "Peluches y regalos con entrega en Santa Marta",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Santa Marta: hoteles, eventos y domicilios. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Santa Marta: hoteles, eventos y domicilios. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Santa Marta",
     lead: "Santa Marta recibe nuestros pedidos en 3 a 5 días hábiles por Interrapidísimo o Servientrega, con guía y empaque reforzado.",
     intro: [
@@ -102,7 +102,7 @@ export const restCityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Pedidos de hotel o local: caja rotulada y lista de contenido.",
       ],
       note: "En temporada alta (diciembre y Semana Santa) conviene pedir con dos semanas de margen.",
@@ -124,7 +124,7 @@ export const restCityContent: Record<string, CityContent> = {
   pereira: {
     title: "Peluches y regalos con entrega en Pereira",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Pereira y el eje cafetero. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Pereira y el eje cafetero. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Pereira",
     lead: "Pereira y el eje cafetero reciben pedidos en 3 a 5 días hábiles, con guía de Interrapidísimo o Servientrega.",
     intro: [
@@ -141,7 +141,7 @@ export const restCityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Empaque individual para pedidos de varias personas.",
       ],
       note: "Para fechas de temporada, pide con dos semanas de margen.",

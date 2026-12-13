@@ -30,7 +30,9 @@ export interface ProductVariant {
   id: string
   label: string
   price: number
+  priceUsd?: number
   wholesalePrice: number
+  wholesalePriceUsd?: number
   stock?: number
   badge?: string
   badgeColor?: string
@@ -48,6 +50,8 @@ export interface Product {
   id: number
   name: string
   price: number
+  priceUsd?: number
+  wholesalePriceUsd?: number
   originalPrice?: number
   image: string
   images?: string[]
@@ -144,6 +148,8 @@ export default function CategoryPage({ title, description, products, category, v
   const [showFilters, setShowFilters] = useState(false)
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 100000])
   const [showOnlyNew, setShowOnlyNew] = useState(false)
+  // El filtro "En oferta" queda oculto: hoy no hay ofertas y el filtro no cambia ningun precio.
+  const SHOW_SALE_FILTER = false
   const [showOnlySale, setShowOnlySale] = useState(false)
   const [favorites, setFavorites] = useState<number[]>([])
   const [addedProducts, setAddedProducts] = useState<Record<number, boolean>>({})
@@ -227,6 +233,12 @@ export default function CategoryPage({ title, description, products, category, v
     return variant.price || product.price
   }
 
+const getProductPriceUsd = (product: Product): number | undefined => {
+      const variant = getSelectedVariant(product)
+      if (!variant) return product.priceUsd
+      return variant.priceUsd ?? product.priceUsd
+    }
+
 const handleAddToCart = (product: Product) => {
       const variant = getSelectedVariant(product)
       const price = getProductPrice(product)
@@ -238,9 +250,12 @@ const handleAddToCart = (product: Product) => {
 
       addToCart({
         id: variant ? generateVariantId(product.id, variant.id) : product.id,
+        productId: product.id,
         name: `${product.name}${variantLabel}`,
         price: price,
+        priceUsd: getProductPriceUsd(product),
         wholesalePrice: price,
+        wholesalePriceUsd: getProductPriceUsd(product),
         image: cartImage,
         category: (product.category || category).toLowerCase()
       })
@@ -259,7 +274,7 @@ const handleAddToCart = (product: Product) => {
       return Math.abs((productId * 1000) + hash)
     }
 
-    const formatPrice = (price: number) => formatPriceCurrency(price, isColombia)
+    const formatPrice = (price: number, usd?: number) => formatPriceCurrency(price, isColombia, usd)
 
   const SITE_URL = "https://www.fabricadepeluchesmundodisney.com"
   const categorySlugForSchema = String(category || "").toLowerCase()
@@ -327,7 +342,7 @@ const handleAddToCart = (product: Product) => {
                 <Input type="number" placeholder="Max" value={priceRange[1] || ""} onChange={(e) => setPriceRange([priceRange[0], Number(e.target.value)])} className="w-24 h-9" />
               </div>
               <label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={showOnlyNew} onChange={(e) => setShowOnlyNew(e.target.checked)} className="rounded border-gray-300 text-primary focus:ring-primary" /><span className="text-sm">Solo nuevos</span></label>
-              <label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={showOnlySale} onChange={(e) => setShowOnlySale(e.target.checked)} className="rounded border-gray-300 text-primary focus:ring-primary" /><span className="text-sm">En oferta</span></label>
+              {SHOW_SALE_FILTER && <label className="flex items-center gap-2 cursor-pointer"><input type="checkbox" checked={showOnlySale} onChange={(e) => setShowOnlySale(e.target.checked)} className="rounded border-gray-300 text-primary focus:ring-primary" /><span className="text-sm">En oferta</span></label>}
               <Button variant="ghost" size="sm" onClick={() => { setSearchQuery(""); setSelectedCategory("Todos"); setPriceRange([0, 100000]); setShowOnlyNew(false); setShowOnlySale(false); }} className="text-primary"><X className="h-4 w-4 mr-1" /> Limpiar</Button>
             </div>
           )}
@@ -371,7 +386,7 @@ const handleAddToCart = (product: Product) => {
                       
                        <div className="flex items-center gap-2 mb-3 flex-wrap">
                          <div className="flex items-center gap-2">
-                           <span className="text-lg md:text-xl font-semibold text-foreground">{formatPrice(currentPrice)}</span>
+                           <span className="text-lg md:text-xl font-semibold text-foreground">{formatPrice(currentPrice, getProductPriceUsd(product))}</span>
                            
                          </div>
                        </div>

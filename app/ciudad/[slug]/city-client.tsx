@@ -317,7 +317,7 @@ export default function CityClient({ city, content }: CityClientProps) {
               : [
               {
                 question: `¿Hacen envíos a ${city.name}?`,
-                answer: `Sí, realizamos envíos a ${city.name} y toda la región de ${departmentText}. El envío es gratis a partir de $500.000 pesos.`
+                answer: `Sí, realizamos envíos a ${city.name} y toda la región de ${departmentText}. El envío se cotiza según tu ciudad y se suma al total.`
               },
               {
                 question: "¿Cuánto tiempo tarda la entrega?",

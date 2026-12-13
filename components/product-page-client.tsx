@@ -23,6 +23,7 @@ interface ProductPageClientProps {
     id: number
     name: string
     price: number
+    priceUsd?: number
     wholesalePrice?: number
      originalPrice?: number
      image: string
@@ -37,21 +38,27 @@ interface ProductPageClientProps {
       id: string
       label: string
       price: number
+      priceUsd?: number
       wholesalePrice: number
+      wholesalePriceUsd?: number
       stock: number
     }>
     adultVariants?: Array<{
       id: string
       label: string
       price: number
+      priceUsd?: number
       wholesalePrice: number
+      wholesalePriceUsd?: number
       stock: number
     }>
     childVariants?: Array<{
       id: string
       label: string
       price: number
+      priceUsd?: number
       wholesalePrice: number
+      wholesalePriceUsd?: number
       stock: number
     }>
   }
@@ -66,7 +73,7 @@ interface ProductPageClientProps {
 }
 
 export default function ProductPageClient({ product, relatedProducts, productSlug, mercadoLibreUrl }: ProductPageClientProps) {
-  const { addToCart } = useCart()
+  const { addToCart, addToWholesale, purchaseMode } = useCart()
   const { isColombia } = useGeolocation()
   const [selectedVariant, setSelectedVariant] = useState<string>("")
   const [variantType, setVariantType] = useState<"adult" | "child" | null>(null)
@@ -81,9 +88,17 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
       ? product.adultVariants
       : product.variants
 
-  const sizeOptions = (currentVariants || []).map((v) => ({ id: v.id, label: v.label, price: v.price, stock: v.stock }))
+  const sizeOptions = (currentVariants || []).map((v) => ({ id: v.id, label: v.label, price: v.price, priceUsd: v.priceUsd, wholesalePrice: (v as any).wholesalePrice, wholesalePriceUsd: (v as any).wholesalePriceUsd, stock: v.stock }))
   const activeVariant = sizeOptions.find(v => v.id === selectedVariant) || sizeOptions[0]
-  const displayPrice = activeVariant?.price || product.price
+  // La ficha sigue el modo de compra: en mayorista muestra y cobra el precio al
+  // por mayor, igual que la tienda. Asi lo que se ve es lo que se cobra.
+  const isWholesale = purchaseMode === "wholesale"
+  const activePriceUsd = activeVariant?.priceUsd ?? (product as any).priceUsd
+  const activeWholesalePrice = (activeVariant as any)?.wholesalePrice
+    ?? (product as any).wholesalePrice
+    ?? Math.round((activeVariant?.price || product.price) * 0.7)
+  const activeWholesaleUsd = (activeVariant as any)?.wholesalePriceUsd ?? (product as any).wholesalePriceUsd
+  const displayPrice = isWholesale ? activeWholesalePrice : (activeVariant?.price || product.price)
   const displayStock = activeVariant?.stock ?? product.stock ?? 0
 
   useEffect(() => {
@@ -93,29 +108,38 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
   }, [currentVariants, selectedVariant])
 
   const handleAddToCart = () => {
-    const finalPrice = activeVariant?.price || product.price
-    addToCart({
+    const retailPrice = activeVariant?.price || product.price
+    const finalPrice = isWholesale ? activeWholesalePrice : retailPrice
+    const finalUsd = isWholesale ? activeWholesaleUsd : activePriceUsd
+    const line = {
       id: activeVariant ? parseInt(`${product.id}${activeVariant.id.replace(/\D/g, '')}`) : product.id,
+      productId: product.id,
       name: activeVariant ? `${product.name} - ${activeVariant.label}` : product.name,
-      price: finalPrice,
-      wholesalePrice: finalPrice,
+      price: retailPrice,
+      priceUsd: activePriceUsd,
+      wholesalePrice: activeWholesalePrice,
+      wholesalePriceUsd: finalUsd,
       image: product.image,
       category: product.category,
-    })
+    }
+    if (isWholesale) {
+      addToWholesale(line, quantity)
+    } else {
+      addToCart({ ...line, price: finalPrice, priceUsd: finalUsd })
+    }
 
     setAdded(true)
     setTimeout(() => setAdded(false), 2000)
   }
 
   const handleWhatsApp = () => {
-    const finalPrice = activeVariant?.price || product.price
     const variantLabel = activeVariant ? ` - ${activeVariant.label}` : ""
-    const message = `Hola, quiero pedir: ${product.name}${variantLabel}\nPrecio: ${formatPriceCurrency(finalPrice, isColombia)}\nCantidad: ${quantity}`
+    const message = `Hola, quiero pedir: ${product.name}${variantLabel}\nPrecio: ${formatPriceCurrency(displayPrice, isColombia, isWholesale ? activeWholesaleUsd : activePriceUsd)}\nCantidad: ${quantity}`
     setWhatsAppMessage(encodeURIComponent(message))
     setIsWhatsAppOpen(true)
   }
 
-  const formatPrice = (price: number) => formatPriceCurrency(price, isColombia)
+  const formatPrice = (price: number, usd?: number) => formatPriceCurrency(price, isColombia, usd ?? activePriceUsd)
 
   const breadcrumbs = [
     { name: "Inicio", href: "/" },
@@ -216,7 +240,7 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
                         )}
                       >
                         <span className="font-medium">{option.label}</span>
-                        <span className="font-semibold whitespace-nowrap">{formatPrice(option.price)}</span>
+                        <span className="font-semibold whitespace-nowrap">{formatPrice(isWholesale ? ((option as any).wholesalePrice ?? option.price) : option.price, isWholesale ? (option as any).wholesalePriceUsd : option.priceUsd)}</span>
                       </button>
                     ))}
                   </div>
@@ -400,7 +424,7 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
         </div>
       </section>
 
-      <ProductExtra name={product.name} category={product.category} description={product.description} price={product.price} variants={(product.variants || []).map((v) => ({ label: v.label, price: v.price }))} />
+      <ProductExtra name={product.name} category={product.category} description={product.description} price={product.price} variants={(product.variants || []).map((v) => ({ label: v.label, price: v.price, priceUsd: v.priceUsd }))} />
 
       <Footer />
       <WhatsAppModal isOpen={isWhatsAppOpen} onClose={() => setIsWhatsAppOpen(false)} message={whatsAppMessage} />

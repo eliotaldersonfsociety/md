@@ -258,7 +258,7 @@ export default function DesayunosCityClient({ city }: DesayunosCityClientProps) 
               },
               {
                 question: `¿Hacen envios a ${city.name}?`,
-                answer: `Si, realizamos envios a ${city.name} y toda la region de ${departmentText}. El envio es gratis a partir de $500.000 pesos.`
+                answer: `Si, realizamos envios a ${city.name} y toda la region de ${departmentText}. El envio se cotiza segun tu ciudad y se suma al total.`
               },
               {
                 question: "¿Cuanto tiempo tarda la entrega?",

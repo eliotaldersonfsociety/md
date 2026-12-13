@@ -64,7 +64,9 @@ export default function PlushLandingPage({
   const usd = (value: number) =>
     new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value)
   const size = plush.sizes[activeSize]
-  const sizePrice = (option: { price: number; usd?: number }) => (option.usd ? usd(option.usd) : price(option.price))
+  // Misma regla que el catalogo: desde Colombia se muestra en pesos, desde fuera en dolares.
+  const sizePrice = (option: { price: number; usd?: number }) =>
+    isColombia ? price(option.price) : option.usd ? usd(option.usd) : price(option.price)
 
   const gallery = [
     { src: plush.heroImage, alt: plush.heroImageAlt },
@@ -154,7 +156,7 @@ export default function PlushLandingPage({
 
                 <span className="pb-1 text-sm text-muted-foreground">
                   Tamaño {size.label}
-                  {size.usd ? " · precio en dólares" : ""}
+                  {!isColombia && size.usd ? " · precio en dólares" : ""}
                 </span>
               </div>
 

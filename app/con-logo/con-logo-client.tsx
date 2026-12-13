@@ -245,7 +245,7 @@ export default function ConLogoClient() {
               },
               {
                 question: "¿Hacen envíos a toda Colombia y Venezuela?",
-                answer: "Sí, realizamos envíos nacionales e internacionales. El envío es gratis a partir de $500.000 pesos."
+                answer: "Sí, realizamos envíos nacionales e internacionales. El envío se cotiza según tu ciudad y se suma al total."
               },
               {
                 question: "¿Cuánto tiempo tarda la producción?",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import CategoryPage from "@/components/category-page"
+import { withUsdPrices } from "@/lib/usd-prices"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
@@ -390,7 +391,7 @@ export default async function CervicalesPage() {
       <CategoryPage
         title="Cervicales"
         description="Almohadas cervicales para viajes y descanso. Diseños tiernos que te acompañan a donde vayas."
-        products={productsWithStock}
+        products={await withUsdPrices(productsWithStock)}
         category="cervicales"
         variantLabel="Tipo"
         stockPerVariant
@@ -413,7 +414,7 @@ export default async function CervicalesPage() {
       <CategoryPage
         title="Cervicales"
         description="Almohadas cervicales para viajes y descanso. Diseños tiernos que te acompañan a donde vayas."
-        products={productsWithStock}
+        products={await withUsdPrices(productsWithStock)}
         category="cervicales"
         variantLabel="Tipo"
         stockPerVariant

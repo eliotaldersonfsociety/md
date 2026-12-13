@@ -6,6 +6,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { useCart } from "@/context/cart-context"
 import { formatPriceCurrency } from "@/lib/geolocation"
+import { usdOf } from "@/lib/money"
 import { useGeolocation } from "@/lib/geolocation"
 
 interface WholesaleDrawerProps {
@@ -20,6 +21,7 @@ export function WholesaleDrawer({ isOpen, onClose }: WholesaleDrawerProps) {
     removeFromWholesale, 
     clearWholesale,
     getWholesaleTotal,
+    getWholesaleTotalUsd,
     getTotalUnits
   } = useCart()
   const { isColombia } = useGeolocation()
@@ -28,11 +30,11 @@ export function WholesaleDrawer({ isOpen, onClose }: WholesaleDrawerProps) {
     let message = "Hola! Me interesa hacer un pedido al por mayor:\n\n"
     
     wholesaleItems.forEach((item) => {
-      message += `- ${item.name}: ${item.quantity} unidades x ${formatPriceCurrency(item.wholesalePrice, isColombia)} = ${formatPriceCurrency(item.wholesalePrice * item.quantity, isColombia)}\n`
+      message += `- ${item.name}: ${item.quantity} unidades x ${formatPriceCurrency(item.wholesalePrice, isColombia, item.wholesalePriceUsd)} = ${formatPriceCurrency(item.wholesalePrice * item.quantity, isColombia, usdOf(item.wholesalePrice, item.wholesalePriceUsd) * item.quantity)}\n`
     })
     
     message += `\nTotal unidades: ${getTotalUnits()}`
-    message += `\nTotal estimado: ${formatPriceCurrency(getWholesaleTotal(), isColombia)}`
+    message += `\nTotal estimado: ${formatPriceCurrency(getWholesaleTotal(), isColombia, getWholesaleTotalUsd())}`
     message += "\n\nQuedo atento a confirmar disponibilidad y coordinar el envio."
     
     return encodeURIComponent(message)
@@ -56,14 +58,14 @@ export function WholesaleDrawer({ isOpen, onClose }: WholesaleDrawerProps) {
       >
         <div className="flex flex-col h-full">
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-border bg-green-600">
+          <div className="flex items-center justify-between border-b border-border bg-card p-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                <Package className="w-5 h-5 text-white" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10">
+                <Package className="h-5 w-5 text-primary" />
               </div>
               <div>
-                <h2 className="text-lg font-semibold text-white">Pedido Mayorista</h2>
-                <p className="text-sm text-green-100">
+                <h2 className="text-lg font-semibold text-foreground">Pedido al por mayor</h2>
+                <p className="text-sm text-muted-foreground">
                   {wholesaleItems.length} referencias - {getTotalUnits()} unidades
                 </p>
               </div>
@@ -72,7 +74,7 @@ export function WholesaleDrawer({ isOpen, onClose }: WholesaleDrawerProps) {
               variant="ghost" 
               size="icon" 
               onClick={onClose}
-              className="text-white hover:bg-white/20"
+              className="text-muted-foreground hover:bg-muted"
             >
               <X className="w-5 h-5" />
             </Button>
@@ -111,11 +113,11 @@ export function WholesaleDrawer({ isOpen, onClose }: WholesaleDrawerProps) {
                       <h4 className="font-medium text-foreground truncate">
                         {item.name}
                       </h4>
-                      <p className="text-sm text-green-600 font-semibold">
-                        {formatPriceCurrency(item.wholesalePrice, isColombia)} c/u
+                      <p className="text-sm font-semibold text-primary">
+                        {formatPriceCurrency(item.wholesalePrice, isColombia, item.wholesalePriceUsd)} c/u
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        Subtotal: {formatPriceCurrency(item.wholesalePrice * item.quantity, isColombia)}
+                        Subtotal: {formatPriceCurrency(item.wholesalePrice * item.quantity, isColombia, usdOf(item.wholesalePrice, item.wholesalePriceUsd) * item.quantity)}
                       </p>
                       
                       {/* Quantity Controls */}
@@ -170,8 +172,8 @@ export function WholesaleDrawer({ isOpen, onClose }: WholesaleDrawerProps) {
                 </div>
                 <div className="flex justify-between text-lg pt-2 border-t border-border">
                   <span className="font-semibold">Total Estimado</span>
-<span className="font-bold text-green-600">
-                      {formatPriceCurrency(getWholesaleTotal(), isColombia)}
+<span className="font-bold text-primary">
+                      {formatPriceCurrency(getWholesaleTotal(), isColombia, getWholesaleTotalUsd())}
                     </span>
                 </div>
               </div>
@@ -191,15 +193,15 @@ export function WholesaleDrawer({ isOpen, onClose }: WholesaleDrawerProps) {
                   rel="noopener noreferrer"
                   className="w-full"
                 >
-                  <Button className="w-full rounded-full bg-green-600 hover:bg-green-700 text-white">
-                    <MessageCircle className="w-4 h-4 mr-2" />
-                    Enviar Pedido por WhatsApp
+                  <Button className="w-full rounded-full bg-[#1a1618] text-white hover:bg-[#1a1618]/90">
+                    <MessageCircle className="mr-2 h-4 w-4" />
+                    Enviar pedido por WhatsApp
                   </Button>
                 </a>
                 <Link href="/checkout?mode=wholesale" className="block">
                   <Button 
                     variant="outline" 
-                    className="w-full rounded-full border-green-600 text-green-600 hover:bg-green-50"
+                    className="w-full rounded-full border-border text-foreground hover:bg-muted"
                     onClick={onClose}
                   >
                     <FileText className="w-4 h-4 mr-2" />

@@ -13,7 +13,7 @@ export function ShippingSection() {
             De Cúcuta a donde estés
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Envío gratis desde $500.000 en compras al detal.
+            El envío se cotiza según la ciudad y se suma al total.
           </p>
         </div>
 

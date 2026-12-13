@@ -1,5 +1,6 @@
 "use client"
 
+import { SIZE_ONE_METER } from "@/lib/catalog-config"
 import { useRouter } from "next/navigation"
 import { useState, useMemo, useEffect } from "react"
 import Image from "next/image"
@@ -12,6 +13,7 @@ import { allProducts } from "@/lib/products-data"
 import { hasWrongMercadoLibreListing, oneMeterInquiry } from "@/lib/pricing"
 import { cn } from "@/lib/utils"
 import { useGeolocation, formatPriceCurrency } from "@/lib/geolocation"
+import { usdOf } from "@/lib/money"
 import { Product as ProductType, ProductVariant } from "@/components/category-page"
 import ProductSkeleton from "@/components/product-skeleton"
 import { buildProductSlug } from "@/lib/slugify"
@@ -21,10 +23,10 @@ const WHATSAPP_NUMBER = "573112814787"
 const FEATURES_FALLBACK = ["Suavidad", "Relleno antialérgico", "Durabilidad", "Fácil lavado"]
 
 
-function buildWhatsAppMessage(product: ProductType, variant: ProductVariant | null, price: number, mode: "retail" | "wholesale", quantity: number, isColombia: boolean) {
+function buildWhatsAppMessage(product: ProductType, variant: ProductVariant | null, price: number, mode: "retail" | "wholesale", quantity: number, isColombia: boolean, priceUsd?: number) {
   let message = `Hola, quiero pedir: ${product.name}`
   if (variant?.label) message += ` - ${variant.label}`
-  message += `\nPrecio: ${formatPriceCurrency(price, isColombia)}`
+  message += `\nPrecio: ${formatPriceCurrency(price, isColombia, priceUsd)}`
   if (mode === "wholesale") {
     message += `\nModo: Al mayor`
     message += `\nCantidad: ${quantity}`
@@ -50,23 +52,13 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
       let basePrice = staticVariant?.price ?? v.price ?? p.price
       let baseWholesale = staticVariant?.wholesalePrice ?? v.wholesale_price ?? p.wholesale_price ?? p.price
 
-      const isPeluche = (p.category || "").toLowerCase() === "peluches" || /Peluche/.test(p.name || "")
-
-      if (isPeluche && v.label.includes("#2")) {
-        baseWholesale = 44000
-      }
-      if (isPeluche && v.label.includes("#3")) {
-        baseWholesale = 72000
-      }
-      if (isPeluche && v.label.includes("#4")) {
-        baseWholesale = 120000
-      }
-
       return {
         id: String(v.id ?? v.label),
         label: v.label,
         price: basePrice,
+        priceUsd: usdOf(basePrice, v.priceUsd ?? staticVariant?.priceUsd, v.price),
         wholesalePrice: baseWholesale,
+        wholesalePriceUsd: usdOf(baseWholesale, v.wholesalePriceUsd ?? staticVariant?.wholesalePriceUsd, v.wholesale_price),
         stock: v.stock ?? staticVariant?.stock ?? 0,
         badge: v.badge,
         badgeColor: v.badge_color,
@@ -101,8 +93,10 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
           {
             id: "v4-" + p.id,
             label: "#4 - 100cm",
-            price: 150000,
-            wholesalePrice: 85000,
+            price: SIZE_ONE_METER.priceCop,
+            priceUsd: usdOf(SIZE_ONE_METER.priceCop),
+            wholesalePrice: SIZE_ONE_METER.wholesalePriceCop,
+            wholesalePriceUsd: usdOf(85000),
             stock: 5,
           },
         ]
@@ -165,6 +159,7 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
       id: p.id,
       name: p.name,
       price: p.price,
+      priceUsd: usdOf(p.price, p.priceUsd),
       originalPrice: p.originalPrice,
       image: p.image,
       images: staticP?.images,
@@ -181,6 +176,7 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
       features: staticP?.features || FEATURES_FALLBACK,
       stock: p.stock,
       wholesalePrice: p.wholesalePrice,
+      wholesalePriceUsd: usdOf(p.wholesalePrice ?? p.price, p.wholesalePriceUsd),
       isNew: !!p.is_new,
       isSale: !!p.is_sale,
       minWholesale: p.minWholesale ?? 3,
@@ -316,9 +312,22 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
     return purchaseMode === "wholesale" ? (product.wholesalePrice || Math.round(basePrice * 0.7)) : basePrice
   }
 
+  const getProductPriceUsd = (product: ProductType): number => {
+    const variant = getSelectedVariant(product)
+    if (variant) {
+      const cop = purchaseMode === "wholesale" ? variant.wholesalePrice : variant.price
+      const usd = purchaseMode === "wholesale" ? variant.wholesalePriceUsd : variant.priceUsd
+      return usdOf(cop, usd)
+    }
+    const cop = purchaseMode === "wholesale" ? (product.wholesalePrice || Math.round(product.price * 0.7)) : product.price
+    const usd = purchaseMode === "wholesale" ? product.wholesalePriceUsd : product.priceUsd
+    return usdOf(cop, usd)
+  }
+
   const handleAddToCart = (product: ProductType) => {
     const variant = getSelectedVariant(product)
     const price = getProductPrice(product)
+    const priceUsd = getProductPriceUsd(product)
     const variantLabel = variant ? ` - ${variant.label}` : ""
     const currentType = variantTypes[product.id] || null
     const cartImage = currentType === "child"
@@ -331,18 +340,24 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
       const finalQty = maxStock !== Infinity ? Math.min(qty, maxStock) : qty
       addToWholesale({
         id: variant ? parseInt(`${product.id}${variant.id.replace(/\D/g, '')}`) : product.id,
+        productId: product.id,
         name: `${product.name}${variantLabel}`,
         price: price,
+        priceUsd: priceUsd,
         wholesalePrice: price,
+        wholesalePriceUsd: priceUsd,
         image: cartImage,
         category: (product.category || "").toLowerCase()
       }, finalQty)
     } else {
       addToCart({
         id: variant ? parseInt(`${product.id}${variant.id.replace(/\D/g, '')}`) : product.id,
+        productId: product.id,
         name: `${product.name}${variantLabel}`,
         price: price,
+        priceUsd: priceUsd,
         wholesalePrice: price,
+        wholesalePriceUsd: priceUsd,
         image: cartImage,
         category: (product.category || "").toLowerCase()
       })
@@ -678,7 +693,7 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                                 "text-lg font-semibold",
                                 purchaseMode === "wholesale" ? "text-green-600" : "text-foreground"
                               )}>
-                                {formatPriceCurrency(currentPrice, isColombia)}
+                                {formatPriceCurrency(currentPrice, isColombia, getProductPriceUsd(product))}
                               </span>
                               
                             </div>
@@ -735,7 +750,7 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
                               className="h-11 w-11 shrink-0 p-0 border-green-600 text-green-700 hover:bg-green-50"
                               onClick={(e) => {
                                 e.stopPropagation()
-                                setWhatsAppMessage(buildWhatsAppMessage(product, selectedVariant, currentPrice, purchaseMode, getQuantity(product.id), isColombia))
+                                setWhatsAppMessage(buildWhatsAppMessage(product, selectedVariant, currentPrice, purchaseMode, getQuantity(product.id), isColombia, getProductPriceUsd(product)))
                                 setIsWhatsAppOpen(true)
                               }}
                             >

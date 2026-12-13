@@ -31,7 +31,7 @@ export function CityExtra({ city, content }: { city: City; content?: CityContent
       },
       {
         q: `¿Cuánto cuesta el envío a ${city.name}?`,
-        a: `${ENVIO.gratisDesde} Por debajo de ese valor, la transportadora cotiza el envío según tu dirección.`,
+        a: `${ENVIO.costo} La transportadora lo calcula según tu dirección y el peso.`,
       },
       {
         q: `¿Puedo comprar al por mayor para ${city.name}?`,
@@ -71,7 +71,7 @@ export function CityExtra({ city, content }: { city: City; content?: CityContent
               <li>Transportadoras: {carriers}.</li>
               {!isPendiente(PENDIENTE.tiempoEntrega) && <li>Tiempo de entrega: {PENDIENTE.tiempoEntrega}</li>}
               <li>
-                {ENVIO.gratisDesde}
+                {ENVIO.costo}
                 {!isPendiente(PENDIENTE.tarifaEnvio) && <> Tarifa de envío: {PENDIENTE.tarifaEnvio}</>}
               </li>
             </ul>

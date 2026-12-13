@@ -22,13 +22,13 @@ export default function EnviosPage() {
               Zonas de Envío y Transportadoras
             </h2>
             <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-              Envío gratis a partir de $500.000 pesos. Realizamos envíos a toda Colombia y Venezuela.
+              El envío se cotiza según la ciudad y se suma al total. Realizamos envíos a toda Colombia y Venezuela.
             </p>
           </div>
 
           <div className="bg-card rounded-2xl p-6 border border-border">
             <p className="text-sm font-medium text-foreground mb-4">
-              Envío gratis a partir de $500.000 pesos
+              El envío se cotiza según la ciudad
             </p>
             
             <div className="grid grid-cols-2 gap-3">

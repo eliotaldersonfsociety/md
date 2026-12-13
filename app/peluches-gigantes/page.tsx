@@ -1,5 +1,7 @@
+import { SIZE_LADDER, SIZE_ONE_METER } from "@/lib/catalog-config"
 import type { Metadata } from "next"
 import CategoryPage from "@/components/category-page"
+import { withUsdPrices } from "@/lib/usd-prices"
 import { allProducts } from "@/lib/products-data"
 
 export const metadata: Metadata = {
@@ -98,7 +100,7 @@ const fallbackProducts = [
     variants: [
       { id: "v2", label: "#2 - 40cm", price: 50000, wholesalePrice: 35000, stock: 20 },
       { id: "v3", label: "#3 - 60cm", price: 100000, wholesalePrice: 55000, stock: 15 },
-      { id: "v4", label: "#4 - 100cm", price: 150000, wholesalePrice: 85000, stock: 5 },
+      { id: "v4", label: "#4 - 100cm", price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: 5 },
     ],
     stock: 19,
   },
@@ -115,9 +117,9 @@ const fallbackProducts = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: 60000, wholesalePrice: 35000, stock: 0 },
-      { id: "v3", label: "#3 - 60cm", price: 120000, wholesalePrice: 55000, stock: 0 },
-      { id: "v4", label: "#4 - 90cm", price: 150000, wholesalePrice: 85000, stock: 5 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 0 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 0 },
+      { id: "v4", label: "#4 - 90cm", price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: 5 },
     ],
     stock: 11,
   },
@@ -134,9 +136,9 @@ const fallbackProducts = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: 60000, wholesalePrice: 35000, stock: 0 },
-      { id: "v3", label: "#3 - 60cm", price: 120000, wholesalePrice: 55000, stock: 0 },
-      { id: "v4", label: "#4 - 90cm", price: 150000, wholesalePrice: 85000, stock: 5 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 0 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 0 },
+      { id: "v4", label: "#4 - 90cm", price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: 5 },
     ],
     stock: 11,
   },
@@ -144,12 +146,12 @@ const fallbackProducts = [
 
 const products = giantProducts.length > 0 ? giantProducts : fallbackProducts
 
-export default function PeluchesGigantesPage() {
+export default async function PeluchesGigantesPage() {
   return (
     <CategoryPage
       title="Peluches Gigantes"
       description="Peluches de gran tamaño para abrazar con fuerza. Tamaños de 90cm, 100cm y más. El regalo ideal para cumpleaños, aniversarios y ocasiones especiales."
-      products={products}
+      products={await withUsdPrices(products)}
       category="peluches"
       variantLabel="Tamaño"
       stockPerVariant

@@ -330,7 +330,7 @@ export default function AmorYAmistadClient() {
               Envíos a todo Colombia
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Envío gratis a partir de $500.000 pesos. Llegamos a todas las ciudades y municipios del país.
+              El envío se cotiza según la ciudad. Llegamos a todas las ciudades y municipios del país.
             </p>
           </div>
 
@@ -395,7 +395,7 @@ export default function AmorYAmistadClient() {
               },
               {
                 question: "¿Hacen envíos a todo Colombia?",
-                answer: "Sí, realizamos envíos a todas las ciudades y municipios de Colombia. El envío es gratis a partir de $500.000 pesos."
+                answer: "Sí, realizamos envíos a todas las ciudades y municipios de Colombia. El envío se cotiza según tu ciudad y se suma al total."
               },
               {
                 question: "¿Puedo pedir factura para mi regalo?",

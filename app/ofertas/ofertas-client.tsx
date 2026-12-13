@@ -1,5 +1,6 @@
 "use client"
 
+import { SIZE_ONE_METER } from "@/lib/catalog-config"
 import { useState, useMemo } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -78,13 +79,10 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
 
     function mapVariant(v: any) {
       const staticVariant = staticLabelToVariant.get(v.label)
-      let basePrice = staticVariant?.price ?? v.price ?? p.price
-      let baseWholesale = staticVariant?.wholesalePrice ?? v.wholesale_price ?? p.wholesale_price ?? p.price
-
-      if (/Mia la Osa|Sam el Oso/.test(p.name || "") || [101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122].includes(Number(p.id))) {
-        basePrice = 150000
-        baseWholesale = 85000
-      }
+      // Cada talla toma su propio precio de su propia fila. No se fuerza el
+      // precio del metro a las demas tallas.
+      const basePrice = staticVariant?.price ?? v.price ?? p.price
+      const baseWholesale = staticVariant?.wholesalePrice ?? v.wholesale_price ?? p.wholesale_price ?? p.price
 
       return {
         id: String(v.id ?? v.label),
@@ -123,9 +121,9 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
         if (!hasV4) {
           variants.push({
             id: "v4-" + p.id,
-            label: "#4 - 100cm",
-            price: 150000,
-            wholesalePrice: 85000,
+            label: SIZE_ONE_METER.label,
+            price: SIZE_ONE_METER.priceCop,
+            wholesalePrice: SIZE_ONE_METER.wholesalePriceCop,
             stock: 5,
           } as any)
         }

@@ -260,8 +260,8 @@ export default function ArreglosFloralesClient({ city }: ArreglosFloralesClientP
               {
                 question: "¿Hacen envíos a mi ciudad?",
                 answer: city 
-                  ? `Sí, realizamos envíos a ${city.name} y toda la región de ${departmentText}. El envío es gratis a partir de $500.000 pesos.`
-                  : "Sí, realizamos envíos a todas las ciudades de Colombia y Venezuela. El envío es gratis a partir de $500.000 pesos."
+                  ? `Sí, realizamos envíos a ${city.name} y toda la región de ${departmentText}. El envío se cotiza según tu ciudad y se suma al total.`
+                  : "Sí, realizamos envíos a todas las ciudades de Colombia y Venezuela. El envío se cotiza según tu ciudad y se suma al total."
               },
               {
                 question: "¿Cuánto tiempo tarda la entrega?",

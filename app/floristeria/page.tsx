@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import CategoryPage from "@/components/category-page"
+import { withUsdPrices } from "@/lib/usd-prices"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
@@ -385,7 +386,7 @@ export default async function FloristeriaPage() {
       <CategoryPage
         title="Floristeria"
         description="Arreglos florales frescos y elegantes para cada ocasion. Envios a todo el pais."
-        products={productsWithStock}
+        products={await withUsdPrices(productsWithStock)}
         category="floristeria"
       />
     )
@@ -394,7 +395,7 @@ export default async function FloristeriaPage() {
       <CategoryPage
         title="Floristeria"
         description="Arreglos florales frescos y elegantes para cada ocasion. Envios a todo el pais."
-        products={products}
+        products={await withUsdPrices(products)}
         category="floristeria"
       />
     )

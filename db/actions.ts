@@ -4,6 +4,9 @@ import { randomBytes } from "crypto"
 import { Buffer } from "buffer"
 import { cookies } from "next/headers"
 import { turso } from "@/db"
+import { USD_PER_COP, usdOf, seedUsd } from "@/lib/money"
+import { SIZE_LADDER, SIZE_ONE_METER, isOneMeterLabel } from "@/lib/catalog-config"
+import { allProducts as STATIC_PRODUCTS } from "@/lib/products-data"
 
 const SESSION_COOKIE = "admin_session"
 
@@ -377,6 +380,51 @@ async function initTables() {
   } catch (e) {
     // Table already exists
   }
+
+  await ensureCurrencyColumns()
+}
+
+// Columnas de la moneda. El precio en dolares se guarda como un valor mas del
+// producto y de cada variante; no se calcula con la tasa del dia.
+let currencyColumnsReady = false
+async function ensureCurrencyColumns() {
+  if (currencyColumnsReady) return
+  currencyColumnsReady = true
+  const alters = [
+    `ALTER TABLE products ADD COLUMN price_usd REAL`,
+    `ALTER TABLE products ADD COLUMN wholesale_price_usd REAL`,
+    `ALTER TABLE product_variants ADD COLUMN price_usd REAL`,
+    `ALTER TABLE product_variants ADD COLUMN wholesale_price_usd REAL`,
+    `ALTER TABLE orders ADD COLUMN currency TEXT`,
+    `ALTER TABLE orders ADD COLUMN tracking_code TEXT`,
+    `ALTER TABLE orders ADD COLUMN email_status TEXT`,
+  ]
+  for (const sql of alters) {
+    try {
+      await turso.execute(sql)
+    } catch {
+      // la columna ya existe
+    }
+  }
+  // Siembra unica del dolar donde todavia no hay valor guardado:
+  // la equivalencia que la tienda ya usaba en el checkout (50.000 = 12).
+  // Nada queda por debajo de lo que la tienda ya cobraba: 10.000 = 3 y 18.000 = 5
+  // son los dos precios que el dueno subio a mano (13 dic 2026).
+  const floor = (col: string) =>
+    `MAX(CAST(ROUND(${col} * ${USD_PER_COP}) AS INTEGER), CASE WHEN ${col} = 10000 THEN 3 WHEN ${col} = 18000 THEN 5 ELSE 0 END)`
+  const seeds = [
+    `UPDATE products SET price_usd = ${floor("price")} WHERE price_usd IS NULL`,
+    `UPDATE products SET wholesale_price_usd = ${floor("wholesale_price")} WHERE wholesale_price_usd IS NULL AND wholesale_price > 0`,
+    `UPDATE product_variants SET price_usd = ${floor("price")} WHERE price_usd IS NULL`,
+    `UPDATE product_variants SET wholesale_price_usd = ${floor("wholesale_price")} WHERE wholesale_price_usd IS NULL AND wholesale_price > 0`,
+  ]
+  for (const sql of seeds) {
+    try {
+      await turso.execute(sql)
+    } catch {
+      // si la columna no se pudo crear, el dolar se resuelve al leer
+    }
+  }
 }
 
 export async function rateProduct(productId: number, rating: number, comment?: string, username?: string, avatar?: string) {
@@ -467,6 +515,96 @@ export async function getAllRatingsAndReviews() {
   return cachedData
 }
 
+// Codigo de pedido: 10 caracteres al azar del alfabeto sin letras confundibles.
+// 32^10 combinaciones, no es correlativo y no se puede adivinar.
+const CODE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+
+function generateTrackingCode(): string {
+  const bytes = randomBytes(10)
+  let code = ""
+  for (const byte of bytes) code += CODE_ALPHABET[byte % 32]
+  return code
+}
+
+/**
+ * Correo con el codigo del pedido. Va ENCENDIDO: el dominio
+ * send.fabricadepeluchesmundodisney.com esta verificado en Resend.
+ * Remitente: ORDER_EMAIL_FROM o pedidos@send.fabricadepeluchesmundodisney.com.
+ * Nunca el dominio raiz (no esta verificado) ni el remitente de prueba.
+ * Si falla, el pedido ya quedo creado: se devuelve el estado para dejarlo
+ * anotado y que el dueno pueda mandar el codigo a mano.
+ */
+async function sendOrderCodeEmail(order: {
+  to: string
+  code: string
+  orderNumber: string
+  total: number
+  currency: string
+  items: Array<{ name: string; quantity: number; price: number }>
+}): Promise<"sent" | "failed" | "skipped" | "no_address"> {
+  if (!order.to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(order.to)) return "no_address"
+  if (process.env.ORDER_EMAIL_ENABLED === "false") return "skipped"
+  const apiKey = process.env.RESEND_API_KEY
+  if (!apiKey) return "skipped"
+
+  const fromAddress = process.env.ORDER_EMAIL_FROM || "pedidos@send.fabricadepeluchesmundodisney.com"
+  if (/resend\.dev/i.test(fromAddress)) {
+    console.error("ORDER_EMAIL_FROM no puede ser el remitente de prueba de Resend")
+    return "skipped"
+  }
+  const from = `Fabrica de Peluches Mundo Disney <${fromAddress}>`
+
+  const rows = order.items
+    .map(
+      (item) =>
+        `<tr><td style="padding:4px 0">${item.quantity} x ${item.name}</td><td align="right">${formatAmountForEmail(item.price * item.quantity, order.currency)}</td></tr>`,
+    )
+    .join("")
+
+  const html = `<div style="font-family:Arial,sans-serif;color:#1a1618;line-height:1.5">
+<p>Recibimos tu pedido <strong>${order.orderNumber}</strong>. Gracias por comprar en Fabrica de Peluches Mundo Disney.</p>
+<p>Guarda este codigo: con el ves en que va tu pedido, sin crear cuenta.</p>
+<p style="font-size:28px;font-weight:bold;letter-spacing:3px;margin:12px 0">${order.code}</p>
+<p><a href="https://www.fabricadepeluchesmundodisney.com/pedido?codigo=${order.code}" style="background:#1a1618;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none">Consultar mi pedido</a></p>
+<table style="margin-top:18px;border-top:1px solid #eee;padding-top:10px">${rows}
+<tr><td style="padding-top:8px"><strong>Total</strong></td><td align="right" style="padding-top:8px"><strong>${formatAmountForEmail(order.total, order.currency)}</strong></td></tr></table>
+<p style="color:#6f6866;font-size:13px">El envio no esta incluido. Lo acordamos contigo por WhatsApp segun tu ciudad.</p>
+</div>`
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from,
+        to: [order.to],
+        subject: `Tu pedido ${order.orderNumber} en Fabrica de Peluches`,
+        html,
+      }),
+    })
+    if (!response.ok) {
+      const detail = await response.text().catch(() => "")
+      console.error("Resend rechazo el correo del pedido:", response.status, detail.slice(0, 300))
+      return "failed"
+    }
+    return "sent"
+  } catch (error) {
+    console.error("No se pudo enviar el correo del pedido:", error)
+    return "failed"
+  }
+}
+
+/** Formato de dinero para el correo, con la moneda del pedido. */
+function formatAmountForEmail(amount: number, currency: string): string {
+  const code = currency === "USD" ? "USD" : "COP"
+  const value = new Intl.NumberFormat(code === "USD" ? "en-US" : "es-CO", {
+    style: "currency",
+    currency: code,
+    maximumFractionDigits: 0,
+  }).format(amount)
+  return value
+}
+
 export async function createOrderAction(data: {
   mode: "retail" | "wholesale"
   email: string
@@ -483,9 +621,13 @@ export async function createOrderAction(data: {
   paymentMethod: string
   paymentReference: string
   paymentScreenshot?: string
+  /** Se ignora: el subtotal se recalcula en el servidor con el precio de la base. */
   subtotal: number
+  /** Se ignora: no se cobra envio en el checkout. */
   shippingCost: number
+  /** Se ignora: el total se recalcula en el servidor. */
   total: number
+  currency?: "COP" | "USD"
   notes?: string
   items: Array<{
     productId: number
@@ -496,15 +638,77 @@ export async function createOrderAction(data: {
   }>
 }) {
   await initTables()
+
+  // El precio no se cree al navegador: se recalcula aqui con lo que dice la base
+  // (o el catalogo del propio servidor si la base esta vacia). Si el numero que
+  // llega no coincide con el precio de la talla, el pedido no se guarda.
+  const catalog = await getProductsWithVariantsFromDB()
+  const priceIndex = new Map<number, any>()
+  for (const p of catalog as any[]) priceIndex.set(Number(p.id), p)
+  for (const p of STATIC_PRODUCTS as any[]) {
+    if (priceIndex.has(Number(p.id))) continue
+    const wholesale = p.wholesalePrice ?? Math.round(p.price * 0.7)
+    priceIndex.set(Number(p.id), {
+      price: p.price,
+      wholesale_price: wholesale,
+      priceUsd: usdOf(p.price, null, p.price),
+      wholesalePriceUsd: usdOf(wholesale, null, wholesale),
+      variants: (p.variants || []).map((v: any) => ({
+        label: v.label,
+        price: v.price,
+        wholesale_price: v.wholesalePrice ?? Math.round(v.price * 0.7),
+        priceUsd: usdOf(v.price, null, v.price),
+        wholesalePriceUsd: usdOf(v.wholesalePrice ?? Math.round(v.price * 0.7), null, v.wholesalePrice ?? v.price),
+      })),
+    })
+  }
+
+  const wholesaleMode = data.mode === "wholesale"
+  const inUsd = data.currency === "USD"
+  const verifiedUnits: number[] = []
+  for (const item of data.items) {
+    const product = priceIndex.get(Number(item.productId))
+    if (!product) {
+      throw new Error(`No pudimos verificar el precio de ${item.productName}. Actualiza la pagina y vuelve a intentarlo.`)
+    }
+    const label = item.variantLabel && item.variantLabel.trim() !== "" ? item.variantLabel.trim() : null
+    const variant = label
+      ? (product.variants || []).find((v: any) => String(v.label).trim() === label)
+      : null
+    if (label && !variant) {
+      throw new Error(`La talla ${label} de ${item.productName} ya no esta disponible. Actualiza la pagina y vuelve a intentarlo.`)
+    }
+    const cop = wholesaleMode
+      ? Number(variant ? variant.wholesale_price : product.wholesale_price)
+      : Number(variant ? variant.price : product.price)
+    const storedUsd = wholesaleMode
+      ? (variant ? variant.wholesalePriceUsd : product.wholesalePriceUsd)
+      : (variant ? variant.priceUsd : product.priceUsd)
+    const unit = inUsd ? usdOf(cop, storedUsd, cop) : cop
+    // En dolares se acepta el valor guardado o el de siembra: los dos los calcula
+    // el servidor a partir del precio en pesos.
+    const alsoOk = inUsd ? seedUsd(cop) : null
+    const llegado = Math.round(Number(item.productPrice))
+    const coincide = Math.round(unit) === llegado || (alsoOk !== null && Math.round(alsoOk) === llegado)
+    if (!Number.isFinite(unit) || !coincide) {
+      throw new Error(`El precio de ${item.productName}${label ? ` (${label})` : ""} cambio. Actualiza la pagina y vuelve a intentarlo.`)
+    }
+    verifiedUnits.push(unit)
+  }
+
+  // Subtotal y total salen de los precios verificados. El envio se acuerda aparte.
+  const verifiedSubtotal = data.items.reduce((sum, item, i) => sum + verifiedUnits[i] * item.quantity, 0)
+
   const orderNumber = `${data.mode === "wholesale" ? "COT" : "PEL"}-${randomBytes(6).toString("hex").toUpperCase()}`
+  const trackingCode = generateTrackingCode()
 
   const result = await turso.execute({
     sql: `INSERT INTO orders (
       order_number, mode, email, phone, business_name, nit,
       first_name, last_name, address, apartment, city, department, postal_code,
       payment_method, payment_reference, payment_screenshot,
-      subtotal, shipping_cost, total, notes, status
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
+      subtotal, shipping_cost, total, currency, tracking_code, notes, status
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending')`,
     args: [
       orderNumber,
       data.mode,
@@ -522,9 +726,11 @@ export async function createOrderAction(data: {
       data.paymentMethod,
       data.paymentReference,
       data.paymentScreenshot || null,
-      data.subtotal,
-      data.shippingCost,
-      data.total,
+      verifiedSubtotal,
+      0,
+      verifiedSubtotal,
+      data.currency || "COP",
+      trackingCode,
       data.notes || null,
     ],
   })
@@ -532,7 +738,9 @@ export async function createOrderAction(data: {
    const orderId = Number((result as any).lastInsertRowid)
 
    // Process order items and reduce stock
-    for (const item of data.items) {
+    for (let i = 0; i < data.items.length; i++) {
+      const item = data.items[i]
+      const unit = verifiedUnits[i]
       const variantLabel = item.variantLabel && item.variantLabel.trim() !== "" ? item.variantLabel : null
       
       let stockOk = true
@@ -553,15 +761,94 @@ export async function createOrderAction(data: {
           orderId,
           item.productId,
           item.productName,
-          item.productPrice,
+          unit,
           item.quantity,
-          item.productPrice * item.quantity,
+          unit * item.quantity,
           variantLabel,
         ],
       })
     }
 
-  return { orderId, orderNumber }
+  // El correo va despues de crear el pedido: si falla, el pedido ya existe.
+  const emailStatus = await sendOrderCodeEmail({
+    to: data.email,
+    code: trackingCode,
+    orderNumber,
+    total: verifiedSubtotal,
+    currency: data.currency || "COP",
+    items: data.items.map((item) => ({
+      name: `${item.productName}${item.variantLabel ? ` (${item.variantLabel})` : ""}`,
+      quantity: item.quantity,
+      price: item.productPrice,
+    })),
+  })
+  try {
+    await turso.execute({
+      sql: `UPDATE orders SET email_status = ? WHERE id = ?`,
+      args: [emailStatus, orderId],
+    })
+  } catch {
+    // si la columna no esta, queda solo en el log
+  }
+
+  return { orderId, orderNumber, trackingCode, emailStatus }
+}
+
+/**
+ * Consulta publica de un pedido con su codigo. Solo devuelve datos de ese pedido
+ * y solo si el codigo coincide exacto; sin codigo no hay nada que ver.
+ */
+export async function getOrderByCode(rawCode: string): Promise<
+  | { found: false }
+  | {
+      found: true
+      orderNumber: string
+      status: string
+      createdAt: string | null
+      total: number
+      currency: string
+      firstName: string | null
+      address: string | null
+      city: string | null
+      paymentMethod: string | null
+      items: Array<{ name: string; quantity: number; price: number; variantLabel: string | null }>
+    }
+> {
+  await initTables()
+  const code = String(rawCode || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/^MD/, "")
+  if (code.length !== 10) return { found: false }
+
+  const result = await turso.execute({
+    sql: `SELECT id, order_number, status, created_at, total, currency, first_name, address, city, payment_method
+          FROM orders WHERE tracking_code = ? LIMIT 1`,
+    args: [code],
+  })
+  const row = (result as any).rows[0]
+  if (!row) return { found: false }
+
+  const itemsResult = await turso.execute({
+    sql: `SELECT product_name, quantity, product_price, variant_label FROM order_items WHERE order_id = ?`,
+    args: [row.id],
+  })
+
+  return {
+    found: true,
+    orderNumber: row.order_number,
+    status: row.status,
+    createdAt: row.created_at || null,
+    total: Number(row.total || 0),
+    currency: row.currency || "COP",
+    firstName: row.first_name || null,
+    address: row.address || null,
+    city: row.city || null,
+    paymentMethod: row.payment_method || null,
+    items: ((itemsResult as any).rows || []).map((item: any) => ({
+      name: item.product_name,
+      quantity: Number(item.quantity || 0),
+      price: Number(item.product_price || 0),
+      variantLabel: item.variant_label || null,
+    })),
+  }
 }
 
 export async function uploadScreenshotAction(formData: FormData) {
@@ -751,8 +1038,8 @@ export async function seedProductsAndVariants(): Promise<void> {
     // Llaveros
     { id: 501, name: "Llavero Surtidos", price: 20000, image: "/images/llaveros/1.webp", category: "llaveros", stock: 100, variants: [{ label: "Paquete 20 unidades", price: 20000 }, { label: "Paquete 40 unidades", price: 40000 }] },
     // Peluches
-    { id: 101, name: "Peluche Milo Gato", price: 60000, originalPrice: 55000, image: "/images/arreglos/peluches/1.webp", category: "peluches", variants: [    { label: "#2 - 40cm", price: 60000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 120000, wholesalePrice: 55000 }], stock: 15 },
-    { id: 102, name: "Peluche Mimi Gata", price: 60000, originalPrice: 72000, image: "/images/arreglos/peluches/2.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 60000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 120000, wholesalePrice: 55000 }], stock: 25 },
+    { id: 101, name: "Peluche Milo Gato", price: SIZE_LADDER.s40.priceCop, originalPrice: 55000, image: "/images/arreglos/peluches/1.webp", category: "peluches", variants: [    { label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop }, { label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop }], stock: 15 },
+    { id: 102, name: "Peluche Mimi Gata", price: SIZE_LADDER.s40.priceCop, originalPrice: 72000, image: "/images/arreglos/peluches/2.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop }, { label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop }], stock: 25 },
     { id: 103, name: "Peluche Bubu Mono", price: 68000, originalPrice: 85000, image: "/images/arreglos/peluches/3.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 48000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 68000, wholesalePrice: 55000 }], stock: 18 },
     { id: 104, name: "Peluche Lala Mona", price: 55000, image: "/images/arreglos/peluches/4.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 40000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 55000, wholesalePrice: 55000 }], stock: 22 },
     { id: 105, name: "Peluche Dodo Conejo", price: 48000, image: "/images/arreglos/peluches/5.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 36000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 48000, wholesalePrice: 55000 }], stock: 30 },
@@ -766,13 +1053,13 @@ export async function seedProductsAndVariants(): Promise<void> {
     { id: 113, name: "Peluche Gino Jirafa", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/13.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 32000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 42000, wholesalePrice: 55000 }], stock: 10 },
     { id: 114, name: "Peluche Jira Jirafa", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/14.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 32000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 42000, wholesalePrice: 55000 }], stock: 8 },
     { id: 115, name: "Peluche Drako Dragon", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/15.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 32000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 42000, wholesalePrice: 55000 }], stock: 14 },
-    { id: 116, name: "Peluche Drini Dragon", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/16.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 50000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 100000, wholesalePrice: 55000 }, { label: "#4 - 100cm", price: 150000, wholesalePrice: 85000 }], stock: 19 },
+    { id: 116, name: "Peluche Drini Dragon", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/16.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 50000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 100000, wholesalePrice: 55000 }, { label: "#4 - 100cm", price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop }], stock: 19 },
     { id: 117, name: "Peluche Orejon Conejo Nino", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/17.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 32000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 42000, wholesalePrice: 55000 }], stock: 20 },
     { id: 118, name: "Peluche Orejon Coneja Nina", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/18.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 32000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 42000, wholesalePrice: 55000 }], stock: 16 },
     { id: 119, name: "Peluche Orejon Perro Nino", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/19.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 32000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 42000, wholesalePrice: 55000 }], stock: 18 },
     { id: 120, name: "Peluche Orejon Perra Nina", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/20.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 32000, wholesalePrice: 35000 }, { label: "#3 - 60cm", price: 42000, wholesalePrice: 55000 }], stock: 11 },
-    { id: 121, name: "Peluche Mia la Osa", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/21.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 60000, wholesalePrice: 35000, stock: 0 }, { label: "#3 - 60cm", price: 120000, wholesalePrice: 55000, stock: 0 }, { label: "#4 - 90cm", price: 150000, wholesalePrice: 85000 }], stock: 11 },
-    { id: 122, name: "Peluche Sam el Oso", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/22.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: 60000, wholesalePrice: 35000, stock: 0 }, { label: "#3 - 60cm", price: 120000, wholesalePrice: 55000, stock: 0 }, { label: "#4 - 90cm", price: 150000, wholesalePrice: 85000 }], stock: 11 },
+    { id: 121, name: "Peluche Mia la Osa", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/21.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 0 }, { label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 0 }, { label: "#4 - 90cm", price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop }], stock: 11 },
+    { id: 122, name: "Peluche Sam el Oso", price: 42000, originalPrice: 50000, image: "/images/arreglos/peluches/22.webp", category: "peluches", variants: [{ label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 0 }, { label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 0 }, { label: "#4 - 90cm", price: SIZE_ONE_METER.priceCop, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop }], stock: 11 },
     // Floristeria
     { id: 601, name: "Ramo Rosas Rojas", price: 35000, image: "/images/floristeria/1.webp", category: "floristeria", variants: [{ label: "Mediano", price: 35000, wholesalePrice: 22000 }, { label: "Grande", price: 55000, wholesalePrice: 35000 }], stock: 25 },
     { id: 602, name: "Ramo Girasoles", price: 42000, originalPrice: 52000, image: "/images/floristeria/2.webp", category: "floristeria", variants: [{ label: "Mediano", price: 42000, wholesalePrice: 28000 }, { label: "Grande", price: 65000, wholesalePrice: 42000 }], stock: 18 },
@@ -994,6 +1281,9 @@ export async function getProductsWithStock(): Promise<Array<{
   return (result as any).rows
 }
 
+// Precio en dolares guardado por producto y por variante.
+const USD_SELECT = `p.price_usd, p.wholesale_price_usd, pv.price_usd as variant_price_usd, pv.wholesale_price_usd as variant_wholesale_usd,`
+
 export async function getProductsWithVariantsFromDB(categorySlug?: string): Promise<Array<{
   id: number
   name: string
@@ -1052,13 +1342,14 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
    SELECT 
           p.id, p.name, p.price, p.wholesale_price, p.original_price, p.image,
           p.category_id, p.is_new, p.is_sale, p.min_wholesale, p.rating_sum, p.rating_count, p.is_active,
+          ${USD_SELECT}
           c.name as category,
           pv.id as variant_id, pv.label as variant_label, pv.price as variant_price,
           pv.wholesale_price as variant_wholesale, pv.stock as variant_stock,
           pv.variant_type, pv.badge as variant_badge, pv.badge_color as variant_badge_color,
           pv.of_active, pv.of_price, pv.of_wholesale_price, pv.of_original_price, pv.of_stock, pv.of_badge, pv.of_badge_color
          FROM products p
-         INNER JOIN product_variants pv ON p.id = pv.product_id
+         LEFT JOIN product_variants pv ON p.id = pv.product_id
          LEFT JOIN categories c ON p.category_id = c.id
       `
 
@@ -1070,7 +1361,13 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
 
   sql += ` ORDER BY p.id, pv.id`
 
-  const result = await turso.execute({ sql, args })
+  let result
+  try {
+    result = await turso.execute({ sql, args })
+  } catch (error) {
+    // Base sin las columnas de moneda: el dolar se resuelve con la equivalencia fija.
+    result = await turso.execute({ sql: sql.replace(USD_SELECT, ""), args })
+  }
 
    const rows = (result as any).rows as any[]
   const productMap = new Map<number, any>()
@@ -1081,7 +1378,9 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
         id: row.id,
         name: row.name,
         price: row.price,
+        priceUsd: row.price_usd ?? null,
         wholesale_price: row.wholesale_price,
+        wholesalePriceUsd: row.wholesale_price_usd ?? null,
         original_price: row.original_price,
         image: row.image,
         images: [],
@@ -1120,7 +1419,9 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
     id: String(row.variant_id),
     label: row.variant_label,
     price: row.variant_price ?? row.price,
+    priceUsd: row.variant_price_usd ?? null,
     wholesale_price: row.variant_wholesale ?? row.wholesale_price,
+    wholesalePriceUsd: row.variant_wholesale_usd ?? null,
     stock: row.variant_stock ?? 0,
     badge: row.variant_badge,
     badge_color: row.variant_badge_color,
@@ -1144,25 +1445,30 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
   }
   }
 
+  // Escalera de tallas para todos los peluches: 40 cm, 60 cm y 1 metro salen de
+  // SIZE_LADDER, un solo sitio. La etiqueta se compara exacta para no tocar los
+  // arreglos que llevan un peluche dentro ("Peluche #2 - 40cm" es otro producto).
   for (const product of productMap.values()) {
     const isMiaSam = /Mia la Osa|Sam el Oso/.test(product.name || "")
-    if ([101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122].includes(product.id) || isMiaSam) {
-      for (const v of product.variants || []) {
-        if (v.label.includes("#2")) {
-          v.price = 60000
-          v.wholesale_price = 35000
-          if (isMiaSam) v.stock = 0
-        }
-        if (v.label.includes("#3")) {
-          v.price = 120000
-          v.wholesale_price = 55000
-          if (isMiaSam) v.stock = 0
-        }
-        if (v.label.includes("#4")) {
-          v.price = 150000
-          v.wholesale_price = 85000
-          if (isMiaSam) v.stock = 5
-        }
+    const isPeluche =
+      String(product.category || "").toLowerCase() === "peluches" || /^Peluche\b/.test(product.name || "")
+    if (!isPeluche) continue
+    for (const v of product.variants || []) {
+      const label = String(v.label || "").trim()
+      if (label === SIZE_LADDER.s40.label) {
+        v.price = SIZE_LADDER.s40.priceCop
+        v.wholesale_price = SIZE_LADDER.s40.wholesalePriceCop
+        if (isMiaSam) v.stock = 0
+      }
+      if (label === SIZE_LADDER.s60.label) {
+        v.price = SIZE_LADDER.s60.priceCop
+        v.wholesale_price = SIZE_LADDER.s60.wholesalePriceCop
+        if (isMiaSam) v.stock = 0
+      }
+      if (isOneMeterLabel(label)) {
+        v.price = SIZE_ONE_METER.priceCop
+        v.wholesale_price = SIZE_ONE_METER.wholesalePriceCop
+        if (isMiaSam) v.stock = 5
       }
     }
   }
@@ -1175,8 +1481,8 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
         product.variants.push({
           id: "v4-" + product.id,
           label: "#4 - 100cm",
-          price: 150000,
-          wholesale_price: 85000,
+          price: SIZE_ONE_METER.priceCop,
+          wholesale_price: SIZE_ONE_METER.wholesalePriceCop,
           stock: 5,
         })
       }
@@ -1189,14 +1495,35 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
     410: { name: "Cervical Te Extraño" },
     420: { image: "/images/cervicales/19.webp" },
   }
-  // Mimi, Milo y Bubu: el "#4 - 100cm" no es una opcion verificada (150.000 COP contradice los
-  // 85.000 COP confirmados por el dueño). El metro se consulta por WhatsApp, no se vende en carrito.
+  // Talla 4 (1 metro): todos los peluches la ofrecen. El precio sale de
+  // SIZE_ONE_METER, un solo sitio: cambiar ese valor lo cambia en todo el catalogo.
+  // Si el producto ya la tiene, se respeta su stock y se le pone el precio de la
+  // configuracion; si no la tiene, se crea.
   for (const product of productMap.values()) {
-    if (![101, 102, 103].includes(product.id)) continue
-    const removed = (product.variants || []).filter((v: any) => /#4/.test(v.label))
-    if (removed.length === 0) continue
-    product.variants = (product.variants || []).filter((v: any) => !/#4/.test(v.label))
-    product.stock -= removed.reduce((sum: number, v: any) => sum + (v.stock || 0), 0)
+    const isPeluche =
+      String(product.category || "").toLowerCase() === "peluches" || /^Peluche\b/.test(product.name || "")
+    if (!isPeluche) continue
+    product.variants = product.variants || []
+    const existing = product.variants.filter((v: any) => isOneMeterLabel(v.label))
+    if (existing.length > 0) {
+      for (const v of existing) {
+        v.price = SIZE_ONE_METER.priceCop
+        v.wholesale_price = SIZE_ONE_METER.wholesalePriceCop
+        v.priceUsd = null
+        v.wholesalePriceUsd = null
+      }
+      continue
+    }
+    product.variants.push({
+      id: `1m-${product.id}`,
+      label: SIZE_ONE_METER.label,
+      price: SIZE_ONE_METER.priceCop,
+      priceUsd: null,
+      wholesale_price: SIZE_ONE_METER.wholesalePriceCop,
+      wholesalePriceUsd: null,
+      stock: SIZE_ONE_METER.stock,
+    })
+    product.stock = (product.stock || 0) + SIZE_ONE_METER.stock
   }
 
   for (const product of productMap.values()) {
@@ -1206,12 +1533,71 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
     if (fix.image) product.image = fix.image
   }
 
+  // Ultimo paso: cada producto y cada variante sale con su precio en dolares,
+  // guardado si existe y si no con la equivalencia fija de siembra.
+  for (const product of productMap.values()) {
+    product.priceUsd = usdOf(product.price, product.priceUsd, product.price)
+    product.wholesalePriceUsd = usdOf(product.wholesale_price, product.wholesalePriceUsd, product.wholesale_price)
+    for (const key of ["variants", "adult_variants", "child_variants"] as const) {
+      for (const v of product[key] || []) {
+        v.priceUsd = usdOf(v.price, v.priceUsd, v.price)
+        v.wholesalePriceUsd = usdOf(v.wholesale_price, v.wholesalePriceUsd, v.wholesale_price)
+      }
+    }
+  }
+
   return Array.from(productMap.values())
 }
 
-export async function updateProductPrice(productId: number, price: number, wholesalePrice: number, originalPrice?: number): Promise<void> {
+/**
+ * Libro de precios en dolares para las pantallas que todavia llevan su propia
+ * copia de los precios en pesos (las paginas de categoria). Devuelve, por id de
+ * producto, el pesos y el dolar guardados, y lo mismo por etiqueta de variante.
+ */
+export async function getUsdPriceBook(): Promise<Record<string, {
+  price?: number
+  priceUsd?: number
+  wholesalePrice?: number
+  wholesalePriceUsd?: number
+  variants?: Record<string, { price?: number; priceUsd?: number; wholesalePrice?: number; wholesalePriceUsd?: number }>
+}>> {
   await initTables()
-  
+  const book: Record<string, any> = {}
+  try {
+    const products = await turso.execute({
+      sql: `SELECT id, price, price_usd, wholesale_price, wholesale_price_usd FROM products`,
+    })
+    for (const row of (products as any).rows) {
+      book[String(row.id)] = {
+        price: row.price,
+        priceUsd: row.price_usd,
+        wholesalePrice: row.wholesale_price,
+        wholesalePriceUsd: row.wholesale_price_usd,
+        variants: {},
+      }
+    }
+    const variants = await turso.execute({
+      sql: `SELECT product_id, label, price, price_usd, wholesale_price, wholesale_price_usd FROM product_variants`,
+    })
+    for (const row of (variants as any).rows) {
+      const entry = book[String(row.product_id)]
+      if (!entry) continue
+      entry.variants[String(row.label).trim()] = {
+        price: row.price,
+        priceUsd: row.price_usd,
+        wholesalePrice: row.wholesale_price,
+        wholesalePriceUsd: row.wholesale_price_usd,
+      }
+    }
+  } catch {
+    // Sin columnas de moneda: quien llama usa la equivalencia fija.
+  }
+  return book
+}
+
+export async function updateProductPrice(productId: number, price: number, wholesalePrice: number, originalPrice?: number, priceUsd?: number, wholesalePriceUsd?: number): Promise<void> {
+  await initTables()
+
   if (originalPrice !== undefined) {
     await turso.execute({
       sql: `UPDATE products SET price = ?, wholesale_price = ?, original_price = ? WHERE id = ?`,
@@ -1221,6 +1607,19 @@ export async function updateProductPrice(productId: number, price: number, whole
     await turso.execute({
       sql: `UPDATE products SET price = ?, wholesale_price = ? WHERE id = ?`,
       args: [price, wholesalePrice, productId]
+    })
+  }
+
+  if (typeof priceUsd === "number" && priceUsd > 0) {
+    await turso.execute({
+      sql: `UPDATE products SET price_usd = ? WHERE id = ?`,
+      args: [priceUsd, productId]
+    })
+  }
+  if (typeof wholesalePriceUsd === "number" && wholesalePriceUsd > 0) {
+    await turso.execute({
+      sql: `UPDATE products SET wholesale_price_usd = ? WHERE id = ?`,
+      args: [wholesalePriceUsd, productId]
     })
   }
 }
@@ -1252,13 +1651,26 @@ export async function updateVariantBadge(variantId: number, badge?: string, badg
   })
 }
 
-export async function updateVariantPrice(variantId: number, price: number, wholesalePrice: number): Promise<void> {
+export async function updateVariantPrice(variantId: number, price: number, wholesalePrice: number, priceUsd?: number, wholesalePriceUsd?: number): Promise<void> {
   await initTables()
   
   await turso.execute({
     sql: `UPDATE product_variants SET price = ?, wholesale_price = ? WHERE id = ?`,
     args: [price, wholesalePrice, variantId]
   })
+
+  if (typeof priceUsd === "number" && priceUsd > 0) {
+    await turso.execute({
+      sql: `UPDATE product_variants SET price_usd = ? WHERE id = ?`,
+      args: [priceUsd, variantId]
+    })
+  }
+  if (typeof wholesalePriceUsd === "number" && wholesalePriceUsd > 0) {
+    await turso.execute({
+      sql: `UPDATE product_variants SET wholesale_price_usd = ? WHERE id = ?`,
+      args: [wholesalePriceUsd, variantId]
+    })
+  }
 }
 
 export async function updateVariantStock(variantId: number, stock: number): Promise<void> {
@@ -1855,6 +2267,8 @@ export async function adminUpdateProduct(data: {
   price: number
   wholesalePrice: number
   originalPrice?: number
+  priceUsd?: number
+  wholesalePriceUsd?: number
   stock: number
   isNew: boolean
   isSale: boolean
@@ -1863,7 +2277,7 @@ export async function adminUpdateProduct(data: {
 }) {
   await requireAdmin()
   try {
-    await updateProductPrice(data.id, data.price, data.wholesalePrice, data.originalPrice)
+    await updateProductPrice(data.id, data.price, data.wholesalePrice, data.originalPrice, data.priceUsd, data.wholesalePriceUsd)
     await updateProductStock(data.id, data.stock)
     await updateProductBadge(data.id, data.isNew, data.isSale, data.badge, data.badgeColor)
     return { success: true }
@@ -1903,6 +2317,47 @@ export async function adminGetOrders() {
   } catch (error) {
     console.error("Error fetching orders:", error)
     return { error: "Error al obtener ordenes" }
+  }
+}
+
+/** Reenvia el correo con el codigo del pedido, desde el panel. */
+export async function adminResendOrderEmail(orderId: number) {
+  await requireAdmin()
+  try {
+    const result = await turso.execute({
+      sql: `SELECT id, order_number, email, tracking_code, total, currency FROM orders WHERE id = ? LIMIT 1`,
+      args: [orderId],
+    })
+    const order = (result as any).rows[0]
+    if (!order) return { error: "Pedido no encontrado" }
+    if (!order.tracking_code) return { error: "Ese pedido no tiene codigo" }
+
+    const itemsResult = await turso.execute({
+      sql: `SELECT product_name, quantity, product_price, variant_label FROM order_items WHERE order_id = ?`,
+      args: [orderId],
+    })
+    const items = ((itemsResult as any).rows || []).map((item: any) => ({
+      name: `${item.product_name}${item.variant_label ? ` (${item.variant_label})` : ""}`,
+      quantity: Number(item.quantity || 0),
+      price: Number(item.product_price || 0),
+    }))
+
+    const emailStatus = await sendOrderCodeEmail({
+      to: order.email || "",
+      code: order.tracking_code,
+      orderNumber: order.order_number,
+      total: Number(order.total || 0),
+      currency: order.currency || "COP",
+      items,
+    })
+    await turso.execute({
+      sql: `UPDATE orders SET email_status = ? WHERE id = ?`,
+      args: [emailStatus, orderId],
+    })
+    return { success: true, emailStatus }
+  } catch (error) {
+    console.error("Error reenviando el correo:", error)
+    return { error: "No se pudo reenviar" }
   }
 }
 

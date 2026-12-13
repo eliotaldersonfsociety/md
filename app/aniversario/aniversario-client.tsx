@@ -153,7 +153,7 @@ export default function AniversarioClient() {
               { question: "¿Cuándo debo hacer mi pedido para un aniversario?", answer: "Te recomendamos hacer tu pedido con al menos 5 días hábiles de anticipación para garantizar la entrega a tiempo." },
               { question: "¿Puedo personalizar el regalo con una fecha especial?", answer: "Sí, todos nuestros peluches y cojines se pueden personalizar con fechas, nombres o mensajes especiales." },
               { question: "¿Qué regalo es más popular para aniversario?", answer: "Los cojines con mensajes de amor y los peluches personalizados son los más elegidos para esta fecha." },
-              { question: "¿Hacen envíos a todo Colombia y Venezuela?", answer: "Sí, realizamos envíos a todas las ciudades. El envío es gratis a partir de $500.000 pesos." },
+              { question: "¿Hacen envíos a todo Colombia y Venezuela?", answer: "Sí, realizamos envíos a todas las ciudades. El envío se cotiza según tu ciudad y se suma al total." },
               { question: "¿Puedo pedir factura para mi regalo?", answer: "Sí, emitimos factura electrónica para todos los pedidos. Solo necesitas proporcionar tus datos fiscales." }
             ].map((faq, index) => (
               <details key={index} className="group bg-white rounded-xl border border-border overflow-hidden">

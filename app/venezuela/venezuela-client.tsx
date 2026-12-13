@@ -273,7 +273,7 @@ export default function VenezuelaClient() {
             {[
               {
                 question: "¿Hacen envíos a todo Venezuela?",
-                answer: "Sí, realizamos envíos a todas las ciudades y municipios de Venezuela. El envío es gratis a partir de $500.000 pesos."
+                answer: "Sí, realizamos envíos a todas las ciudades y municipios de Venezuela. El envío se cotiza según tu ciudad y se suma al total."
               },
               {
                 question: "¿Cuánto tiempo tarda la entrega?",

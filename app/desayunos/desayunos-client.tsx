@@ -260,8 +260,8 @@ export default function DesayunosClient({ city }: DesayunosClientProps) {
               {
                 question: `¿Hacen envios a ${city ? city.name : 'mi ciudad'}?`,
                 answer: city
-                  ? `Si, realizamos envios a ${city.name} y toda la region de ${departmentText}. El envio es gratis a partir de $500.000 pesos.`
-                  : "Si, realizamos envios a todas las ciudades de Colombia y Venezuela. El envio es gratis a partir de $500.000 pesos."
+                  ? `Si, realizamos envios a ${city.name} y toda la region de ${departmentText}. El envio se cotiza segun tu ciudad y se suma al total.`
+                  : "Si, realizamos envios a todas las ciudades de Colombia y Venezuela. El envio se cotiza segun tu ciudad y se suma al total."
               },
               {
                 question: "¿Cuanto tiempo tarda la entrega?",

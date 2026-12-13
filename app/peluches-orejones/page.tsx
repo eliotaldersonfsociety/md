@@ -1,5 +1,7 @@
+import { SIZE_LADDER } from "@/lib/catalog-config"
 import type { Metadata } from "next"
 import CategoryPage from "@/components/category-page"
+import { withUsdPrices } from "@/lib/usd-prices"
 import { allProducts } from "@/lib/products-data"
 
 export const metadata: Metadata = {
@@ -90,8 +92,8 @@ const fallbackProducts = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: 60000, wholesalePrice: 35000, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: 120000, wholesalePrice: 55000, stock: 15 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
     ],
     stock: 20,
   },
@@ -107,8 +109,8 @@ const fallbackProducts = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: 60000, wholesalePrice: 35000, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: 120000, wholesalePrice: 55000, stock: 15 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
     ],
     stock: 16,
   },
@@ -124,8 +126,8 @@ const fallbackProducts = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: 60000, wholesalePrice: 35000, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: 120000, wholesalePrice: 55000, stock: 15 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
     ],
     stock: 18,
   },
@@ -141,8 +143,8 @@ const fallbackProducts = [
     features: FEATURES,
     category: "peluches",
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: 60000, wholesalePrice: 35000, stock: 20 },
-      { id: "v3", label: "#3 - 60cm", price: 120000, wholesalePrice: 55000, stock: 15 },
+      { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
+      { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
     ],
     stock: 11,
   },
@@ -150,12 +152,12 @@ const fallbackProducts = [
 
 const products = orejonesProducts.length > 0 ? orejonesProducts : fallbackProducts
 
-export default function PeluchesOrejonesPage() {
+export default async function PeluchesOrejonesPage() {
   return (
     <CategoryPage
       title="Peluches Orejones"
       description="Peluches con orejas largas para consentir. Gatos, conejos, perros y más. El regalo ideal para niños, parejas y amantes de los animales."
-      products={products}
+      products={await withUsdPrices(products)}
       category="peluches"
       variantLabel="Tamaño"
       stockPerVariant

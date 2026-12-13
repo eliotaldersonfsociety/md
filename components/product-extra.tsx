@@ -11,16 +11,16 @@ interface ProductExtraProps {
   category: string
   description?: string
   price: number
-  variants: Array<{ label: string; price: number }>
+  variants: Array<{ label: string; price: number; priceUsd?: number }>
 }
 
 const topCities = ["caracas", "maracaibo", "cucuta"]
 
 export function ProductExtra({ name, category, description, price, variants }: ProductExtraProps) {
   const { isColombia } = useGeolocation()
-  const fmt = (n: number) => formatPriceCurrency(n, isColombia)
+  const fmt = (n: number, usd?: number) => formatPriceCurrency(n, isColombia, usd)
   const categoryName = category.charAt(0).toUpperCase() + category.slice(1)
-  const rows = variants.length > 0 ? variants : [{ label: "Precio", price }]
+  const rows = variants.length > 0 ? variants : [{ label: "Precio", price, priceUsd: undefined as number | undefined }]
 
   const faq = [
     {
@@ -64,7 +64,7 @@ export function ProductExtra({ name, category, description, price, variants }: P
                 {rows.map((r) => (
                   <tr key={r.label} className="border-t">
                     <td className="p-3">{r.label}</td>
-                    <td className="p-3 font-medium">{fmt(r.price)}</td>
+                    <td className="p-3 font-medium">{fmt(r.price, r.priceUsd)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -84,7 +84,7 @@ export function ProductExtra({ name, category, description, price, variants }: P
           <ul className="text-muted-foreground leading-relaxed list-disc pl-5 space-y-1">
             <li>Transportadoras: {ENVIO.transportadoras}</li>
             <li>
-              {ENVIO.gratisDesde}
+              {ENVIO.costo}
               {!isPendiente(PENDIENTE.tarifaEnvio) && <> Tarifa de envío: {PENDIENTE.tarifaEnvio}</>}
             </li>
             {!isPendiente(PENDIENTE.tiempoEntrega) && <li>Tiempo de entrega: {PENDIENTE.tiempoEntrega}</li>}

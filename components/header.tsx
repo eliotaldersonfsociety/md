@@ -63,7 +63,7 @@ export function Header() {
         <div className="hidden border-b border-[#f2eeef] bg-[#faf8f8] sm:block">
           <div className="container mx-auto px-4">
             <p className="py-1.5 text-center text-[11px] tracking-wide text-[#6f6866]">
-              Envíos a Colombia y Venezuela · Gratis desde $500.000 · Interrapidísimo, Servientrega y MRW
+              Envíos a Colombia y Venezuela · Interrapidísimo, Servientrega y MRW
             </p>
           </div>
         </div>

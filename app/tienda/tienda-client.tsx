@@ -1,5 +1,6 @@
 "use client"
 
+import { SIZE_ONE_METER } from "@/lib/catalog-config"
 import { useState, useEffect, useMemo } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -13,6 +14,7 @@ import { Product as ProductType, ProductVariant } from "@/components/category-pa
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { useGeolocation, formatPriceCurrency } from "@/lib/geolocation"
+import { usdOf } from "@/lib/money"
 import { WhatsAppModal } from "@/components/whatsapp-modal"
 import { buildProductSlug } from "@/lib/slugify"
 
@@ -54,15 +56,17 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
         let baseWholesale = staticVariant?.wholesalePrice ?? v.wholesale_price ?? p.wholesale_price ?? p.price
 
         if ((/Mia la Osa|Sam el Oso/.test(p.name || "") || [101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122].includes(Number(p.id))) && v.label.includes("#4")) {
-          basePrice = 150000
-          baseWholesale = 85000
+          basePrice = SIZE_ONE_METER.priceCop
+          baseWholesale = SIZE_ONE_METER.wholesalePriceCop
         }
 
         return {
           id: String(v.id ?? v.label),
           label: v.label,
           price: basePrice,
+          priceUsd: usdOf(basePrice, v.priceUsd ?? staticVariant?.priceUsd, v.price),
           wholesalePrice: baseWholesale,
+          wholesalePriceUsd: usdOf(baseWholesale, v.wholesalePriceUsd ?? staticVariant?.wholesalePriceUsd, v.wholesale_price),
         stock: v.stock ?? staticVariant?.stock ?? 0,
       }
       })
@@ -73,8 +77,10 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
           variants.push({
             id: "v4-" + p.id,
             label: "#4 - 100cm",
-            price: 150000,
-            wholesalePrice: 85000,
+            price: SIZE_ONE_METER.priceCop,
+            priceUsd: usdOf(SIZE_ONE_METER.priceCop),
+            wholesalePrice: SIZE_ONE_METER.wholesalePriceCop,
+            wholesalePriceUsd: usdOf(85000),
             stock: 5,
           })
         }
@@ -96,7 +102,9 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
           id: String(v.id ?? v.label),
           label: v.label,
           price: basePrice,
+          priceUsd: usdOf(basePrice, v.priceUsd ?? staticVariant?.priceUsd, v.price),
           wholesalePrice: baseWholesale,
+          wholesalePriceUsd: usdOf(baseWholesale, v.wholesalePriceUsd ?? staticVariant?.wholesalePriceUsd, v.wholesale_price),
           stock: v.stock ?? staticVariant?.stock ?? 0,
         }
       })
@@ -117,7 +125,9 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
           id: String(v.id ?? v.label),
           label: v.label,
           price: basePrice,
+          priceUsd: usdOf(basePrice, v.priceUsd ?? staticVariant?.priceUsd, v.price),
           wholesalePrice: baseWholesale,
+          wholesalePriceUsd: usdOf(baseWholesale, v.wholesalePriceUsd ?? staticVariant?.wholesalePriceUsd, v.wholesale_price),
           stock: v.stock ?? staticVariant?.stock ?? 0,
         }
       })
@@ -126,6 +136,7 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
       id: p.id,
       name: p.name,
       price: p.price,
+      priceUsd: usdOf(p.price, p.priceUsd),
       originalPrice: p.original_price,
       image: p.image,
       images: staticP?.images,
@@ -140,6 +151,7 @@ function mergeProducts(dbProducts: any[]): ProductType[] {
       features: staticP?.features || FEATURES_FALLBACK,
       stock: p.stock,
       wholesalePrice: p.wholesale_price ?? p.price,
+      wholesalePriceUsd: usdOf(p.wholesale_price ?? p.price, p.wholesalePriceUsd),
       isNew: !!p.is_new,
       isSale: !!p.is_sale,
       minWholesale: p.min_wholesale ?? 3,
@@ -159,6 +171,8 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
   const [showFilters, setShowFilters] = useState(false)
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 100000])
   const [showOnlyNew, setShowOnlyNew] = useState(false)
+  // El filtro "En oferta" queda oculto: hoy no hay ofertas y el filtro no cambia ningun precio.
+  const SHOW_SALE_FILTER = false
   const [showOnlySale, setShowOnlySale] = useState(false)
   const [favorites, setFavorites] = useState<number[]>([])
   const [addedProducts, setAddedProducts] = useState<Record<number, boolean>>({})
@@ -252,6 +266,18 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
     return purchaseMode === "wholesale" ? (product.wholesalePrice || Math.round(product.price * 0.7)) : product.price
   }
 
+  const getProductPriceUsd = (product: ProductType): number => {
+    const variant = getSelectedVariant(product)
+    if (variant) {
+      const cop = purchaseMode === "wholesale" ? variant.wholesalePrice : variant.price
+      const usd = purchaseMode === "wholesale" ? variant.wholesalePriceUsd : variant.priceUsd
+      return usdOf(cop, usd)
+    }
+    const cop = purchaseMode === "wholesale" ? (product.wholesalePrice || Math.round(product.price * 0.7)) : product.price
+    const usd = purchaseMode === "wholesale" ? product.wholesalePriceUsd : product.priceUsd
+    return usdOf(cop, usd)
+  }
+
   const handleAddToCart = (product: ProductType) => {
     const variant = getSelectedVariant(product)
     const price = getProductPrice(product)
@@ -267,18 +293,24 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
       const finalQty = maxStock !== Infinity ? Math.min(qty, maxStock) : qty
       addToWholesale({
         id: variant ? parseInt(`${product.id}${variant.id.replace(/\D/g, '')}`) : product.id,
+        productId: product.id,
         name: `${product.name}${variantLabel}`,
         price: price,
+        priceUsd: getProductPriceUsd(product),
         wholesalePrice: price,
+        wholesalePriceUsd: getProductPriceUsd(product),
         image: cartImage,
         category: product.category!
       }, finalQty)
     } else {
       addToCart({
         id: variant ? parseInt(`${product.id}${variant.id.replace(/\D/g, '')}`) : product.id,
+        productId: product.id,
         name: `${product.name}${variantLabel}`,
         price: price,
+        priceUsd: getProductPriceUsd(product),
         wholesalePrice: price,
+        wholesalePriceUsd: getProductPriceUsd(product),
         image: cartImage,
         category: product.category!
       })
@@ -459,6 +491,9 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                 <span className="text-sm">Solo nuevos</span>
               </label>
 
+              {/* Oculta hasta que haya ofertas de verdad: un filtro que dice
+                  "oferta" y muestra precio normal es una promesa que no se cumple. */}
+              {SHOW_SALE_FILTER && (
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox"
@@ -468,6 +503,7 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                 />
                 <span className="text-sm">En oferta</span>
               </label>
+              )}
 
               <Button
                 variant="ghost"
@@ -686,7 +722,7 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                       <div className="flex items-center gap-2 mb-3 flex-wrap">
                         <div className="flex items-center gap-2">
                           <span className={`text-lg md:text-xl font-semibold ${purchaseMode === "wholesale" ? "text-green-600" : "text-foreground"}`}>
-                            {formatPriceCurrency(currentPrice, isColombia)}
+                            {formatPriceCurrency(currentPrice, isColombia, getProductPriceUsd(product))}
                           </span>
                           
                         </div>
@@ -747,7 +783,7 @@ export default function TiendaClient({ initialProducts }: { initialProducts: any
                           variant="outline"
                           className="h-11 w-11 shrink-0 p-0 border-green-600 text-green-700 hover:bg-green-50"
                           onClick={() => {
-                            setWhatsAppMessage(encodeURIComponent(`Hola, quiero pedir: ${product.name}${selectedVariant?.label ? ` - ${selectedVariant.label}` : ""}\nPrecio: ${formatPriceCurrency(getProductPrice(product), isColombia)}\nModo: ${purchaseMode === "wholesale" ? "Al mayor" : "Al detal"}`))
+                            setWhatsAppMessage(encodeURIComponent(`Hola, quiero pedir: ${product.name}${selectedVariant?.label ? ` - ${selectedVariant.label}` : ""}\nPrecio: ${formatPriceCurrency(getProductPrice(product), isColombia, getProductPriceUsd(product))}\nModo: ${purchaseMode === "wholesale" ? "Al mayor" : "Al detal"}`))
                             setIsWhatsAppOpen(true)
                           }}
                         >

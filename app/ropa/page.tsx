@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import CategoryPage from "@/components/category-page"
+import { withUsdPrices } from "@/lib/usd-prices"
 import { getProductsWithStock, getVariantsByProductId } from "@/db/actions"
 
 export const metadata: Metadata = {
@@ -95,7 +96,7 @@ export default async function RopaPage() {
       <CategoryPage
         title="Ropa"
         description="Descubre nuestra coleccion de hoodies tiernos y suaves. Perfectos para regalar o para consentirte."
-        products={productsWithStock}
+        products={await withUsdPrices(productsWithStock)}
         category="ropa"
         variantLabel="Tamaño"
         stockPerVariant

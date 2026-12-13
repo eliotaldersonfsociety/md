@@ -6,7 +6,7 @@ import { ChevronDown } from "lucide-react"
 const faqs = [
   {
     question: "¿Hacen envíos a todo Colombia y Venezuela?",
-    answer: "Sí, realizamos envíos a todas las ciudades y municipios de Colombia y Venezuela. El envío es gratis a partir de $500.000 pesos."
+    answer: "Sí, realizamos envíos a todas las ciudades y municipios de Colombia y Venezuela. El envío se cotiza según tu ciudad y se suma al total."
   },
   {
     question: "¿Cuál es el tiempo de entrega?",

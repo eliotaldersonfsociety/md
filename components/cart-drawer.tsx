@@ -14,7 +14,7 @@ interface CartDrawerProps {
 }
 
 export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
-  const { items, removeFromCart, updateQuantity, getCartTotal, getCartCount } = useCart()
+  const { items, removeFromCart, updateQuantity, getCartTotal, getCartTotalUsd, getCartCount } = useCart()
   const { isColombia } = useGeolocation()
 
   if (!isOpen) return null
@@ -30,19 +30,19 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
       {/* Drawer */}
       <div className="fixed right-0 top-0 h-full w-full max-w-md bg-card z-50 shadow-2xl flex flex-col">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-border bg-[#5c2d91]">
-          <div className="flex items-center gap-2 text-white">
-            <ShoppingBag className="h-5 w-5" />
-            <h2 className="text-lg font-semibold">Tu Carrito</h2>
-            <span className="ml-2 px-2 py-0.5 bg-[#e91e8c] rounded-full text-xs font-medium">
-              {getCartCount()} items
+        <div className="flex items-center justify-between border-b border-border bg-card p-4">
+          <div className="flex items-center gap-2 text-foreground">
+            <ShoppingBag className="h-5 w-5 text-primary" />
+            <h2 className="text-lg font-semibold">Tu carrito</h2>
+            <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-white">
+              {getCartCount()} {getCartCount() === 1 ? "producto" : "productos"}
             </span>
           </div>
           <Button 
             variant="ghost" 
             size="icon" 
             onClick={onClose}
-            className="text-white hover:bg-white/10"
+            className="text-muted-foreground hover:bg-muted"
           >
             <X className="h-5 w-5" />
           </Button>
@@ -59,9 +59,9 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
               </p>
               <Button 
                 onClick={onClose}
-                className="bg-[#5c2d91] hover:bg-[#5c2d91]/90 text-white rounded-full"
+                className="rounded-full bg-[#1a1618] text-white hover:bg-[#1a1618]/90"
               >
-                Seguir Comprando
+                Seguir comprando
               </Button>
             </div>
           ) : (
@@ -89,8 +89,8 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
                     <p className="text-xs text-muted-foreground mb-2">
                       {item.category}
                     </p>
-                    <p className="text-sm font-bold text-[#e91e8c]">
-                      {formatPriceCurrency(item.price, isColombia)}
+                    <p className="text-sm font-bold text-primary">
+                      {formatPriceCurrency(item.price, isColombia, item.priceUsd)}
                     </p>
                   </div>
 
@@ -135,25 +135,25 @@ export function CartDrawer({ isOpen, onClose }: CartDrawerProps) {
 
         {/* Footer */}
         {items.length > 0 && (
-          <div className="border-t border-border p-4 bg-muted/30">
+          <div className="border-t border-border bg-card p-4">
             {/* Subtotal */}
             <div className="flex items-center justify-between mb-2">
               <span className="text-sm text-muted-foreground">Subtotal</span>
-              <span className="text-sm font-medium">{formatPriceCurrency(getCartTotal(), isColombia)}</span>
+              <span className="text-sm font-medium">{formatPriceCurrency(getCartTotal(), isColombia, getCartTotalUsd())}</span>
             </div>
             <div className="flex items-center justify-between mb-4">
               <span className="text-sm text-muted-foreground">Envio</span>
-              <span className="text-sm text-muted-foreground">Calculado en checkout</span>
+              <span className="text-sm text-muted-foreground">Se acuerda aparte</span>
             </div>
             <div className="flex items-center justify-between mb-4 pt-2 border-t border-border">
               <span className="text-base font-semibold">Total</span>
-              <span className="text-lg font-bold text-[#e91e8c]">{formatPriceCurrency(getCartTotal(), isColombia)}</span>
+              <span className="text-lg font-bold text-primary">{formatPriceCurrency(getCartTotal(), isColombia, getCartTotalUsd())}</span>
             </div>
 
             {/* Checkout Button */}
             <Link href="/checkout" onClick={onClose}>
-              <Button className="w-full bg-[#00bcd4] hover:bg-[#00acc1] text-white rounded-full h-12 text-base font-semibold">
-                Ir a Pagar
+              <Button className="h-12 w-full rounded-full bg-[#1a1618] text-base font-semibold text-white hover:bg-[#1a1618]/90">
+                Ir a pagar
               </Button>
             </Link>
             <Button

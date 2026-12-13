@@ -1,0 +1,35 @@
+// Configuracion del catalogo que el dueno cambia en un solo sitio.
+//
+// TALLA 4 (1 metro): todos los peluches la tienen que ofrecer. El precio vive
+// aqui y no escrito producto por producto, para que cuando el dueno confirme el
+// numero se cambie una vez y quede igual en todo el catalogo.
+//
+// El dueno dejo el metro en 115.000 al detal (13 dic 2026) y 85.000 al por mayor.
+// Queda 5.000 por debajo del de 60 cm (120.000): se le advirtio y lo decidio asi.
+
+export const SIZE_ONE_METER = {
+  label: "#4 - 100cm",
+  /** Precio al detal en pesos de la talla 4. Confirmado por el dueno: 13 dic 2026. */
+  priceCop: 115000,
+  /** Precio al por mayor en pesos de la talla 4. */
+  wholesalePriceCop: 85000,
+  /** Stock que se le pone a la talla 4 cuando hay que crearla. */
+  stock: 5,
+} as const
+
+/** Marca de la talla 4 dentro de una etiqueta de variante. */
+export function isOneMeterLabel(label: string): boolean {
+  return /#4/.test(label) || /100\s*cm/i.test(label) || /1\s*metro/i.test(label)
+}
+
+// ESCALERA DE TALLAS (13 dic 2026, decision del dueno por audio): 40 cm 45.000,
+// 60 cm 65.000, 1 metro 115.000 al detal. Los precios al por mayor no se movieron.
+export const SIZE_LADDER = {
+  s40: { label: "#2 - 40cm", priceCop: 45000, wholesalePriceCop: 35000 },
+  s60: { label: "#3 - 60cm", priceCop: 65000, wholesalePriceCop: 55000 },
+  oneMeter: {
+    label: SIZE_ONE_METER.label,
+    priceCop: SIZE_ONE_METER.priceCop,
+    wholesalePriceCop: SIZE_ONE_METER.wholesalePriceCop,
+  },
+} as const

@@ -5,7 +5,7 @@ export const rest3CityContent: Record<string, CityContent> = {
   sincelejo: {
     title: "Peluches y regalos con entrega en Sincelejo",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Sincelejo y Sucre. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Sincelejo y Sucre. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Sincelejo",
     lead: "Sincelejo recibe pedidos en 3 a 5 días hábiles por Interrapidísimo o Servientrega, con guía de seguimiento.",
     intro: [
@@ -22,7 +22,7 @@ export const rest3CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Pedidos al por mayor: caja rotulada y lista de contenido.",
       ],
       note: "Para revender, pregunta por la lista al por mayor antes de armar el pedido.",
@@ -44,7 +44,7 @@ export const rest3CityContent: Record<string, CityContent> = {
   popayan: {
     title: "Peluches y regalos con entrega en Popayán",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Popayán y el Cauca. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Popayán y el Cauca. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Popayán",
     lead: "Popayán recibe pedidos en 3 a 5 días hábiles. También despachamos al resto del Cauca.",
     intro: [
@@ -61,7 +61,7 @@ export const rest3CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Empaque reforzado para que el peluche conserve la forma.",
       ],
       note: "Para grados y temporadas, pide con dos semanas de margen.",
@@ -83,7 +83,7 @@ export const rest3CityContent: Record<string, CityContent> = {
   tunja: {
     title: "Peluches y regalos con entrega en Tunja",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Tunja y Boyacá. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Tunja y Boyacá. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Tunja",
     lead: "Tunja recibe pedidos en 3 a 5 días hábiles por Interrapidísimo o Servientrega, con guía y empaque reforzado.",
     intro: [
@@ -100,7 +100,7 @@ export const rest3CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Empaque reforzado para el trayecto.",
       ],
       note: "Para grados y temporadas, pide con dos semanas de margen.",
@@ -122,7 +122,7 @@ export const rest3CityContent: Record<string, CityContent> = {
   neiva: {
     title: "Peluches y regalos con entrega en Neiva",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Neiva y el Huila. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Neiva y el Huila. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Neiva",
     lead: "Neiva recibe pedidos en 3 a 5 días hábiles, con guía de Interrapidísimo o Servientrega.",
     intro: [
@@ -139,7 +139,7 @@ export const rest3CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Pedidos al por mayor: caja rotulada y lista de contenido.",
       ],
       note: "Para revender, pregunta por la lista al por mayor antes de armar el pedido.",
@@ -161,7 +161,7 @@ export const rest3CityContent: Record<string, CityContent> = {
   armenia: {
     title: "Peluches y regalos con entrega en Armenia y el Quindío",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Armenia, Salento y el Quindío. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Armenia, Salento y el Quindío. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Armenia",
     lead: "Armenia y el Quindío reciben pedidos en 3 a 5 días hábiles, con guía y empaque reforzado.",
     intro: [
@@ -178,7 +178,7 @@ export const rest3CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Pedidos de hotel o tienda: caja rotulada y lista de contenido.",
       ],
       note: "En temporada de cosecha y vacaciones, pide con dos semanas de margen.",
@@ -200,7 +200,7 @@ export const rest3CityContent: Record<string, CityContent> = {
   valledupar: {
     title: "Peluches y regalos con entrega en Valledupar",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Valledupar y el Cesar. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Valledupar y el Cesar. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Valledupar",
     lead: "Valledupar recibe pedidos en 3 a 5 días hábiles por Interrapidísimo o Servientrega, con guía de seguimiento.",
     intro: [
@@ -217,7 +217,7 @@ export const rest3CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Pedidos al por mayor: caja rotulada y lista de contenido.",
       ],
       note: "Para diciembre, pide con dos semanas de margen.",
@@ -278,7 +278,7 @@ export const rest3CityContent: Record<string, CityContent> = {
   florencia: {
     title: "Peluches y regalos con entrega en Florencia, Caquetá",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Florencia y el Caquetá. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Florencia y el Caquetá. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Florencia",
     lead: "Florencia recibe pedidos en 3 a 5 días hábiles. También despachamos al resto del Caquetá.",
     intro: [
@@ -295,7 +295,7 @@ export const rest3CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Empaque reforzado por el trayecto.",
       ],
       note: "Para fechas de temporada, pide con dos semanas de margen.",
@@ -317,7 +317,7 @@ export const rest3CityContent: Record<string, CityContent> = {
   riohacha: {
     title: "Peluches y regalos con entrega en Riohacha",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Riohacha y La Guajira. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Riohacha y La Guajira. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Riohacha",
     lead: "Riohacha recibe pedidos en 3 a 5 días hábiles por Interrapidísimo o Servientrega, con guía de seguimiento.",
     intro: [
@@ -334,7 +334,7 @@ export const rest3CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Pedidos al por mayor: caja rotulada y lista de contenido.",
       ],
       note: "Para revender, pregunta por la lista al por mayor antes de armar el pedido.",
@@ -356,7 +356,7 @@ export const rest3CityContent: Record<string, CityContent> = {
   yopal: {
     title: "Peluches y regalos con entrega en Yopal",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Yopal y Casanare. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Yopal y Casanare. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Yopal",
     lead: "Yopal recibe pedidos en 3 a 5 días hábiles. También despachamos a Aguazul y al resto de Casanare.",
     intro: [
@@ -373,7 +373,7 @@ export const rest3CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Pedidos de empresa: caja rotulada y lista de contenido.",
       ],
       note: "Para fechas de temporada, pide con dos semanas de margen.",
@@ -395,7 +395,7 @@ export const rest3CityContent: Record<string, CityContent> = {
   quibdo: {
     title: "Peluches y regalos con entrega en Quibdó",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Quibdó y el Chocó. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Quibdó y el Chocó. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Quibdó",
     lead: "Quibdó recibe pedidos en 3 a 5 días hábiles. También despachamos a Istmina y al resto del Chocó.",
     intro: [
@@ -412,7 +412,7 @@ export const rest3CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Empaque reforzado por el trayecto.",
       ],
       note: "Para fechas de temporada, pide con dos semanas de margen.",

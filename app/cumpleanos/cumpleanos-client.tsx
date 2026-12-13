@@ -153,7 +153,7 @@ export default function CumpleanosClient() {
               { question: "¿Cuándo debo hacer mi pedido para un cumpleaños?", answer: "Te recomendamos hacer tu pedido con al menos 5 días hábiles de anticipación para garantizar la entrega a tiempo." },
               { question: "¿Puedo personalizar el regalo con el nombre del cumpleañero?", answer: "Sí, todos nuestros peluches y cojines se pueden personalizar con nombres, fechas o mensajes especiales." },
               { question: "¿Qué regalo es más popular para cumpleaños?", answer: "Los peluches personalizados y los cojines con frases especiales son los más elegidos para cumpleaños." },
-              { question: "¿Hacen envíos a todo Colombia y Venezuela?", answer: "Sí, realizamos envíos a todas las ciudades. El envío es gratis a partir de $500.000 pesos." },
+              { question: "¿Hacen envíos a todo Colombia y Venezuela?", answer: "Sí, realizamos envíos a todas las ciudades. El envío se cotiza según tu ciudad y se suma al total." },
               { question: "¿Puedo pedir factura para mi regalo?", answer: "Sí, emitimos factura electrónica para todos los pedidos. Solo necesitas proporcionar tus datos fiscales." }
             ].map((faq, index) => (
               <details key={index} className="group bg-white rounded-xl border border-border overflow-hidden">

@@ -6,7 +6,7 @@ export const POR_CONFIRMAR = "Por confirmar"
 export const PENDIENTE = {
   // Dirección física real del negocio (para el dato estructurado y la página de contacto).
   direccion: POR_CONFIRMAR,
-  // Tarifa de envío exacta por zona (la web hoy solo dice "gratis desde $500.000").
+  // Tarifa de envío exacta por zona (hoy la web cobra un fijo y no promete envío gratis).
   tarifaEnvio: POR_CONFIRMAR,
   // Días hábiles de entrega por ciudad.
   tiempoEntrega: POR_CONFIRMAR,
@@ -21,5 +21,5 @@ export const isPendiente = (v: string) => v === POR_CONFIRMAR
 // Estos datos ya están en la página /envios del sitio.
 export const ENVIO = {
   transportadoras: "Colombia: Interrapidísimo y Servientrega. Venezuela: MRW, Zoom y Tealca.",
-  gratisDesde: "Envío gratis a partir de $500.000 pesos.",
+  costo: "El envío se cotiza según la ciudad y se suma al total.",
 }

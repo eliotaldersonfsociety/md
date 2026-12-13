@@ -19,7 +19,7 @@ export interface LineLanding extends PlushLanding {
 
 const SHIPPING_FAQ = {
   q: "¿Hacen envíos a Colombia y Venezuela?",
-  a: "Sí. En Colombia por Interrapidísimo y Servientrega; en Venezuela por MRW, Zoom y Tealca. El envío es gratis desde $500.000.",
+  a: "Sí. En Colombia por Interrapidísimo y Servientrega; en Venezuela por MRW, Zoom y Tealca. El envío se cotiza según la ciudad.",
 }
 
 const WHOLESALE_FAQ = {

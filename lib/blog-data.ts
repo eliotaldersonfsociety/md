@@ -17,7 +17,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "peluches-orejones-maracaibo",
     title: "Peluches Orejones en Maracaibo: Qué Son, Precios y Envío",
-    description: "Qué hace distinto a un peluche orejón, medidas de 40 y 60 cm, precios desde $60.000 y entrega en Maracaibo por MRW, Zoom o Tealca en 5 a 10 días.",
+    description: "Qué hace distinto a un peluche orejón, medidas de 40 y 60 cm, precios desde $45.000 y entrega en Maracaibo por MRW, Zoom o Tealca en 5 a 10 días.",
     content: `
       <p>En Maracaibo hay un tipo de peluche que se reconoce a metros de distancia: las orejas. Largas, caídas, casi del tamaño del cuerpo. Es el orejón, el modelo que más nos piden desde el Zulia después de los gigantes, y el que más preguntas genera: si es para niño o para niña, si las orejas se doblan, si aguanta el uso diario. Aquí van las respuestas con medidas y precios reales, y cómo llega el pedido a Maracaibo.</p>
 
@@ -31,10 +31,10 @@ export const blogPosts: BlogPost[] = [
           <tr><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Modelo</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Medidas</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Precio</th></tr>
         </thead>
         <tbody>
-          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-conejo-nino">Orejón Conejo Niño</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$60.000 y $120.000</td></tr>
-          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-coneja-nina">Orejón Coneja Niña</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$60.000 y $120.000</td></tr>
-          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-perro-nino">Orejón Perro Niño</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$60.000 y $120.000</td></tr>
-          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-perra-nina">Orejón Perra Niña</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$60.000 y $120.000</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-conejo-nino">Orejón Conejo Niño</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$45.000 y $65.000</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-coneja-nina">Orejón Coneja Niña</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$45.000 y $65.000</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-perro-nino">Orejón Perro Niño</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$45.000 y $65.000</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-perra-nina">Orejón Perra Niña</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$45.000 y $65.000</td></tr>
         </tbody>
       </table>
       <p>Precios en pesos colombianos, sujetos a disponibilidad. Los cuatro tienen relleno antialérgico, felpa suave y son de fácil lavado. Si quieres ver el catálogo completo, está en <a href="/peluches-orejones">peluches orejones</a>.</p>
@@ -54,7 +54,7 @@ export const blogPosts: BlogPost[] = [
       <p>Diciembre es la temporada fuerte, pero el orejón funciona todo el año: en un cumpleaños infantil compite con juguetes de moda y gana porque se abraza; en el regreso a clases de enero es el compañero que se queda en la cama después del primer día; en San Valentín reemplaza al ramo para quien no quiere flores; y en el Día del Niño es el regalo que los papás eligen sin preguntar demasiado. Si dudas de la fecha, el cumpleaños y el regreso a clases son las dos donde más se pide.</p>
 
       <h2>Cómo llega un orejón a Maracaibo</h2>
-      <p>Despachamos desde Cúcuta. Para Maracaibo y el resto del Zulia trabajamos con MRW, Zoom y Tealca, con entrega estimada de 5 a 10 días hábiles y número de guía para seguir el paquete. El envío es gratis desde $500.000 pesos; por debajo de ese monto se cotiza según peso y ciudad.</p>
+      <p>Despachamos desde Cúcuta. Para Maracaibo y el resto del Zulia trabajamos con MRW, Zoom y Tealca, con entrega estimada de 5 a 10 días hábiles y número de guía para seguir el paquete. El envío se cotiza según el peso y la ciudad, y se suma al total.</p>
       <p>Antes de despachar confirmamos la dirección completa: municipio, parroquia y punto de referencia. En Maracaibo, un dato mal escrito retrasa la entrega más que la transportadora. Toda la información de cobertura está en <a href="/envios">envíos y transportadoras</a> y en la página de <a href="/ciudad/maracaibo">peluches y regalos en Maracaibo</a>.</p>
 
       <h2>Cómo cuidar las orejas</h2>
@@ -121,7 +121,7 @@ export const blogPosts: BlogPost[] = [
       <p>El corazón es para afecto: pareja, mamá, amiga. El cuadrado es más neutro y aguanta un mensaje corto o una bandera; va mejor para oficinas, equipos y regalos entre hombres. Si dudas, el corazón grande de 35 cm es el que menos se equivoca.</p>
 
       <h2>Cuándo pedir para que llegue antes de Navidad</h2>
-      <p>Despachamos desde Cúcuta. A Bogotá llega con Interrapidísimo y Servientrega en 3 a 5 días hábiles, y el envío es gratis desde $500.000. Si el pedido es para el 24, conviene hacerlo con una semana de margen: en la última semana del año las transportadoras se saturan y la entrega puede correrse.</p>
+      <p>Despachamos desde Cúcuta. A Bogotá llega con Interrapidísimo y Servientrega en 3 a 5 días hábiles, y el envío se cotiza según la ciudad. Si el pedido es para el 24, conviene hacerlo con una semana de margen: en la última semana del año las transportadoras se saturan y la entrega puede correrse.</p>
       <p>Los detalles de cobertura y tiempos están en <a href="/envios">envíos y transportadoras</a>, y la información de entrega en Bogotá en la página de <a href="/ciudad/bogota">peluches y regalos en Bogotá</a>.</p>
 
       <h2>Para empresas y oficinas en Bogotá</h2>
@@ -147,7 +147,7 @@ export const blogPosts: BlogPost[] = [
       <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Se puede elegir el mensaje?</h3>
       <p>Tenemos mensajes de catálogo (Te amo, TQM, Feliz cumpleaños, Felicitaciones, Lo lograste y más). Si quieres otro texto, escríbenos y te decimos si se puede hacer y en cuánto tiempo.</p>
       <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Cuánto cuesta el envío a Bogotá?</h3>
-      <p>Gratis en pedidos desde $500.000. Por debajo de ese monto se cotiza según el peso y la ciudad.</p>
+      <p>El envío se cotiza según el peso y la ciudad, y se suma al total del pedido.</p>
       <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Se puede enviar directo a quien recibe?</h3>
       <p>Sí. Dinos la dirección y el nombre de quien recibe y despachamos allá. Te confirmamos el despacho para que avises.</p>
 
@@ -167,21 +167,20 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "peluches-gigantes-caracas-guia-tamanos-envio",
     title: "Peluches Gigantes en Caracas: Guía de Tamaños, Precios y Envío",
-    description: "Qué peluche gigante elegir en Caracas: 40, 60, 90 y 100 cm, precios de referencia y cómo llega tu pedido desde Cúcuta. Pide por WhatsApp.",
+    description: "Qué peluche gigante elegir en Caracas: 40, 60 y 100 cm, precios de referencia y cómo llega tu pedido desde Cúcuta. Pide por WhatsApp.",
     content: `
       <p>Un peluche de un metro no se guarda en un cajón. Se sienta en la cama, viaja en el asiento del carro y sale en todas las fotos del cumpleaños. En Caracas es de los pedidos que más nos llegan, y casi siempre con la misma duda: qué tamaño pedir y cómo llega hasta allá. Aquí van las dos respuestas con datos concretos: medidas, precios de referencia y tiempos de envío desde nuestra fábrica en Cúcuta.</p>
 
-      <h2>Los cuatro tamaños y para qué sirve cada uno</h2>
+      <h2>Los tres tamaños y para qué sirve cada uno</h2>
       <p>Fabricamos peluches desde 40 cm hasta 1 metro. La medida cambia el precio, el peso y, sobre todo, la persona a la que le queda bien.</p>
       <table style="width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.95rem">
         <thead>
           <tr><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Medida</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Precio de referencia</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Para quién funciona</th></tr>
         </thead>
         <tbody>
-          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$50.000 a $60.000</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Niños de 3 a 6 años, que lo cargan solos. También para acompañar un ramo o un arreglo.</td></tr>
-          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$100.000 a $120.000</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Cumpleaños, baby shower, sala. El tamaño que cabe en cualquier casa.</td></tr>
-          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">90 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$150.000</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Pareja y aniversario. Es el abrazo completo.</td></tr>
-          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">100 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$150.000</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">El regalo protagonista: fotos, vitrina de tienda, sorpresa grande.</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$45.000</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Niños de 3 a 6 años, que lo cargan solos. También para acompañar un ramo o un arreglo.</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$65.000</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Cumpleaños, baby shower, sala. El tamaño que cabe en cualquier casa.</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">100 cm (1 metro)</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$115.000</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Pareja y aniversario, y el regalo protagonista: fotos, vitrina de tienda, sorpresa grande.</td></tr>
         </tbody>
       </table>
       <p>Los precios están en pesos colombianos y son de referencia: cambian según el modelo y la disponibilidad. Cuando cotizas te confirmamos el valor exacto del que elijas.</p>
@@ -190,17 +189,17 @@ export const blogPosts: BlogPost[] = [
       <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para un niño pequeño</h3>
       <p>Entre 40 y 60 cm. Un peluche de un metro pesa y estorba cuando el niño quiere llevarlo de un lado a otro, y termina arrumado en un rincón. El de 40 cm es el que se abraza para dormir.</p>
       <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para tu pareja</h3>
-      <p>90 cm o 1 metro. Es el tamaño de las fotos y de los aniversarios. Si quieres sumar algo, un cojín con mensaje o una tarjeta escrita a mano funcionan mejor que un segundo peluche.</p>
+      <p>1 metro. Es el tamaño de las fotos y de los aniversarios. Si quieres sumar algo, un cojín con mensaje o una tarjeta escrita a mano funcionan mejor que un segundo peluche.</p>
       <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para una abuela, una tía o un amigo</h3>
       <p>60 cm. Es grande sin ser incómodo y se acomoda en una sala sin quitar espacio.</p>
       <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">Para una tienda o una floristería en Caracas</h3>
-      <p>Los gigantes de 90 cm y 1 metro son los que se ven desde la calle. Si vas a revender, revisa la sección de <a href="/ventas-al-mayor">ventas al mayor</a>: trabajamos desde 100 unidades con precio de fábrica.</p>
+      <p>Los gigantes de 1 metro son los que se ven desde la calle. Si vas a revender, revisa la sección de <a href="/ventas-al-mayor">ventas al mayor</a>: trabajamos desde 100 unidades con precio de fábrica.</p>
 
       <h2>Los gigantes que tenemos hoy</h2>
       <ul style="list-style:disc;padding-left:1.5rem;margin:1rem 0">
         <li style="margin:0.4rem 0"><a href="/peluches/peluche-drini-dragon">Peluche Drini Dragón</a>: 40, 60 y 100 cm. El de un metro es el más pedido para cumpleaños de niños.</li>
-        <li style="margin:0.4rem 0"><a href="/peluches/peluche-mia-la-osa">Peluche Mia la Osa</a>: 40, 60 y 90 cm. La osa de cara dulce, la favorita para aniversarios.</li>
-        <li style="margin:0.4rem 0"><a href="/peluches/peluche-sam-el-oso">Peluche Sam el Oso</a>: 40, 60 y 90 cm. El clásico que nunca falla en un baby shower.</li>
+        <li style="margin:0.4rem 0"><a href="/peluches/peluche-mia-la-osa">Peluche Mia la Osa</a>: 40, 60 y 100 cm. La osa de cara dulce, la favorita para aniversarios.</li>
+        <li style="margin:0.4rem 0"><a href="/peluches/peluche-sam-el-oso">Peluche Sam el Oso</a>: 40, 60 y 100 cm. El clásico que nunca falla en un baby shower.</li>
       </ul>
       <p>La disponibilidad se mueve rápido en diciembre y en San Valentín. Si el modelo que quieres aparece agotado, escríbenos: te decimos qué hay esta semana y te avisamos cuando llegue el que buscas.</p>
 
@@ -208,7 +207,7 @@ export const blogPosts: BlogPost[] = [
       <p>Todos los pedidos salen de Cúcuta. Dentro de Colombia despachamos con Interrapidísimo y Servientrega; para Venezuela trabajamos con MRW y Zoom.</p>
       <ul style="list-style:disc;padding-left:1.5rem;margin:1rem 0">
         <li style="margin:0.4rem 0">Tiempo de entrega a Venezuela: 5 a 10 días hábiles, según la transportadora y la ciudad.</li>
-        <li style="margin:0.4rem 0">Envío gratis desde $500.000 pesos.</li>
+        <li style="margin:0.4rem 0">El envío se cotiza según la ciudad.</li>
         <li style="margin:0.4rem 0">Por debajo de ese monto, el flete se cotiza según el peso y la ciudad.</li>
       </ul>
       <p>Antes de despachar confirmamos contigo la dirección completa: municipio, urbanización y punto de referencia. Un dato mal escrito retrasa la entrega. También nos dices si prefieres entrega a domicilio o retiro en la agencia de la transportadora, según lo que cubra tu zona.</p>
@@ -236,7 +235,7 @@ export const blogPosts: BlogPost[] = [
       <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Hacen envíos a Caracas?</h3>
       <p>Sí. Despachamos a Caracas y al resto de Venezuela desde Cúcuta, con entrega estimada de 5 a 10 días hábiles según la transportadora.</p>
       <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Cuánto cuesta el envío?</h3>
-      <p>Gratis en pedidos desde $500.000 pesos. Por debajo de ese monto se cotiza según peso y ciudad. Los detalles están en <a href="/envios">envíos y transportadoras</a>.</p>
+      <p>El envío se cotiza según el peso y la ciudad, y se suma al total. Los detalles están en <a href="/envios">envíos y transportadoras</a>.</p>
       <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Puedo personalizarlo?</h3>
       <p>Sí, con nombre o mensaje. Dinos el texto exacto al hacer el pedido y confirma cómo se escribe, con tildes y mayúsculas.</p>
       <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Venden al por mayor en Caracas?</h3>

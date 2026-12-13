@@ -250,7 +250,7 @@ export default function RegalosClient() {
               },
               {
                 question: "¿Hacen envíos a todo Colombia y Venezuela?",
-                answer: "Sí, realizamos envíos a todas las ciudades y municipios. El envío es gratis a partir de $500.000 pesos."
+                answer: "Sí, realizamos envíos a todas las ciudades y municipios. El envío se cotiza según tu ciudad y se suma al total."
               },
               {
                 question: "¿Puedo solicitar factura para mi regalo?",

@@ -30,9 +30,9 @@ export const cityContent: Record<string, CityContent> = {
   bogota: {
     title: "Peluches gigantes y regalos corporativos en Bogotá",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Bogotá. Pedidos para empresas, oficinas y eventos. Envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Bogotá. Pedidos para empresas, oficinas y eventos. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Bogotá",
-    lead: "Fabricamos en Cúcuta y despachamos a Bogotá con Interrapidísimo y Servientrega: 3 a 5 días hábiles y envío gratis desde $500.000.",
+    lead: "Fabricamos en Cúcuta y despachamos a Bogotá con Interrapidísimo y Servientrega: 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     intro: [
       "Bogotá es nuestra plaza de pedidos corporativos. Aquí la mayoría de los clientes no compra un peluche suelto: compra regalos para un equipo, un cierre de año, una feria o un evento de marca. Por eso en esta ciudad trabajamos sobre todo con peluches con logo, mascotas corporativas y cojines personalizados, además del peluche gigante que se pide para cumpleaños y San Valentín.",
       "Todo se produce en nuestro taller de Cúcuta y sale despachado a la dirección que nos indiques en Bogotá, sin intermediarios. Si el pedido es para una oficina, lo empacamos por persona y te enviamos la lista de empaque para que recepción no tenga que adivinar de quién es cada bolsa.",
@@ -47,7 +47,7 @@ export const cityContent: Record<string, CityContent> = {
       points: [
         "Interrapidísimo o Servientrega, con guía para seguir el pedido.",
         "3 a 5 días hábiles después de confirmar el pago y el arte.",
-        "Envío gratis desde $500.000; por debajo, la transportadora cotiza según la dirección.",
+        "El envío se cotiza según la dirección: la transportadora cobra según la ciudad y el peso.",
         "Pedidos grandes: despachamos por caja rotulada con el nombre de la empresa.",
       ],
       note: "Si necesitas una fecha exacta (evento, aniversario de la empresa), dínosla al cotizar y ajustamos la producción a esa fecha.",
@@ -87,7 +87,7 @@ export const cityContent: Record<string, CityContent> = {
       },
       {
         q: "¿Cuánto cuesta el envío a Bogotá?",
-        a: "Es gratis desde $500.000. Por debajo de ese valor, Interrapidísimo o Servientrega cotizan según la dirección y el peso.",
+        a: "Interrapidísimo o Servientrega cotizan el envío según la dirección y el peso, y se suma al total.",
       },
     ],
     nearby: ["medellin", "cali", "cartagena"],
@@ -96,7 +96,7 @@ export const cityContent: Record<string, CityContent> = {
   medellin: {
     title: "Peluches personalizados en Medellín con entrega a domicilio",
     description:
-      "Peluches gigantes, cojines y arreglos personalizados para Medellín y el Valle de Aburrá. Entrega a domicilio en 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y arreglos personalizados para Medellín y el Valle de Aburrá. Entrega a domicilio en 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Medellín",
     lead: "De nuestro taller en Cúcuta a Medellín y el Valle de Aburrá: 3 a 5 días hábiles por Interrapidísimo o Servientrega.",
     intro: [
@@ -113,7 +113,7 @@ export const cityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de aprobar el diseño.",
         "Interrapidísimo o Servientrega, con número de guía.",
-        "Envío gratis desde $500.000; debajo de eso, la transportadora cotiza.",
+        "El envío se cotiza según la ciudad y el peso.",
         "Empaque reforzado para que el peluche llegue con la forma intacta.",
       ],
       note: "Si el regalo es sorpresa, no incluimos la factura dentro de la caja.",
@@ -162,9 +162,9 @@ export const cityContent: Record<string, CityContent> = {
   cali: {
     title: "Peluches y arreglos con entrega en Cali",
     description:
-      "Peluches gigantes, cojines y arreglos personalizados para Cali y el Valle del Cauca. Entrega en 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y arreglos personalizados para Cali y el Valle del Cauca. Entrega en 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Cali",
-    lead: "Cali recibe nuestros pedidos en 3 a 5 días hábiles por Interrapidísimo o Servientrega, con envío gratis desde $500.000.",
+    lead: "Cali recibe nuestros pedidos en 3 a 5 días hábiles por Interrapidísimo o Servientrega, con envío que se cotiza según la ciudad.",
     intro: [
       "En Cali el pedido típico es el arreglo con peluche: un peluche grande acompañado de detalles para cumpleaños, aniversarios y grados. También nos buscan para baby showers y para regalos de empresa en el sur de la ciudad, donde hay más oficinas y clínicas.",
       "Fabricamos en Cúcuta y despachamos a Cali, Palmira, Yumbo y Jamundí con la misma transportadora. Cada peluche va con relleno antialérgico y tela lavable, algo que en esta ciudad nos preguntan mucho por el clima.",
@@ -179,7 +179,7 @@ export const cityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Peluches y cojines empacados para que no se deformen en el viaje.",
       ],
       note: "Para fechas especiales como Día de la Madre o San Valentín, conviene pedir con una semana de anticipación.",
@@ -219,7 +219,7 @@ export const cityContent: Record<string, CityContent> = {
       },
       {
         q: "¿Cuánto cuesta el envío a Cali?",
-        a: "Gratis desde $500.000. Por debajo, la transportadora cotiza según dirección y peso.",
+        a: "La transportadora lo cotiza según la dirección y el peso, y se suma al total.",
       },
     ],
     nearby: ["bogota", "medellin", "cartagena"],
@@ -228,7 +228,7 @@ export const cityContent: Record<string, CityContent> = {
   cartagena: {
     title: "Peluches gigantes y regalos con entrega en Cartagena",
     description:
-      "Peluches gigantes, cojines y regalos personalizados para Cartagena: hoteles, eventos y domicilios en Bocagrande, Manga y el Centro. Envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados para Cartagena: hoteles, eventos y domicilios en Bocagrande, Manga y el Centro. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Cartagena",
     lead: "Despachamos a Cartagena en 3 a 5 días hábiles. Hoteles, eventos y domicilios en Bocagrande, Manga y el Centro Histórico.",
     intro: [
@@ -245,7 +245,7 @@ export const cityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Para hoteles: entregamos con rótulo del establecimiento y lista de contenido.",
       ],
       note: "En temporada alta (diciembre y Semana Santa) conviene pedir con dos semanas de anticipación.",

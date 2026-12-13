@@ -19,15 +19,15 @@ interface OwnerPrice {
 
 /** Clave: nombre del producto normalizado + tamaño. */
 const OWN_PRICES: Record<string, OwnerPrice> = {
-  "peluche mimi gata|40": { cop: 60000, usd: 12 },
-  "peluche mimi gata|60": { cop: 120000, usd: 18 },
-  "peluche mimi gata|1 metro": { cop: 85000, usd: 30 },
-  "peluche milo gato|40": { cop: 60000, usd: 12 },
-  "peluche milo gato|60": { cop: 120000, usd: 18 },
-  "peluche milo gato|1 metro": { cop: 85000, usd: 30 },
-  "peluche bubu mono|40": { cop: 60000, usd: 12 },
-  "peluche bubu mono|60": { cop: 120000, usd: 18 },
-  "peluche bubu mono|1 metro": { cop: 85000, usd: 30 },
+  "peluche mimi gata|40": { cop: 45000, usd: 12 },
+  "peluche mimi gata|60": { cop: 65000, usd: 18 },
+  "peluche mimi gata|1 metro": { cop: 115000, usd: 28 },
+  "peluche milo gato|40": { cop: 45000, usd: 12 },
+  "peluche milo gato|60": { cop: 65000, usd: 18 },
+  "peluche milo gato|1 metro": { cop: 115000, usd: 28 },
+  "peluche bubu mono|40": { cop: 45000, usd: 12 },
+  "peluche bubu mono|60": { cop: 65000, usd: 18 },
+  "peluche bubu mono|1 metro": { cop: 115000, usd: 28 },
 }
 
 function normalize(value: string) {

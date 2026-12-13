@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import CategoryPage from "@/components/category-page"
+import { withUsdPrices } from "@/lib/usd-prices"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
@@ -352,7 +353,7 @@ export default async function CojinesPage() {
       <CategoryPage
         title="Cojines"
         description="Cojines decorativos y comodos para tu hogar. Diseños unicos que llenan de vida cualquier espacio."
-        products={productsWithStock}
+        products={await withUsdPrices(productsWithStock)}
         category="cojines"
         variantLabel="Tamaño"
         stockPerVariant
@@ -379,7 +380,7 @@ export default async function CojinesPage() {
       <CategoryPage
         title="Cojines"
         description="Cojines decorativos y comodos para tu hogar. Diseños unicos que llenan de vida cualquier espacio."
-        products={productsWithStock}
+        products={await withUsdPrices(productsWithStock)}
         category="cojines"
         variantLabel="Tamaño"
         stockPerVariant

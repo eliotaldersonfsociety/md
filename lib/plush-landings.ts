@@ -75,12 +75,12 @@ export const plushLandings: PlushLanding[] = [
       "La hacemos en tres tamaños: 40 cm para llevar de regalo, 60 cm para abrazar y 1 metro para el regalo grande. Es de las que más se piden para cumpleaños, para sorprender a la pareja y para regalar a una niña.",
     ],
     sizes: [
-      { label: "40 cm", cm: 40, price: 60000, usd: 12 },
-      { label: "60 cm", cm: 60, price: 120000, usd: 18 },
-      { label: "1 metro", cm: 100, price: 85000, usd: 30 },
+      { label: "40 cm", cm: 40, price: 45000, usd: 12 },
+      { label: "60 cm", cm: 60, price: 65000, usd: 18 },
+      { label: "1 metro", cm: 100, price: 115000, usd: 28 },
     ],
     sizeNote:
-      "Precios en dólares: 40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp.",
+      "Precios en pesos colombianos si compras desde Colombia y en dólares si compras desde fuera del país. Si tienes dudas, te confirmamos el valor por WhatsApp.",
     sizeHelp:
       "El de 40 cm es el que mejor carga un niño. El de 60 cm es para abrazar en la cama. El de 1 metro es el regalo grande, el que se ve apenas se abre la puerta.",
     includes: [
@@ -176,7 +176,7 @@ export const plushLandings: PlushLanding[] = [
       },
       {
         q: "¿Cuánto cuesta el Peluche Mimi Gata?",
-        a: "40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp; el metro son 85.000 pesos.",
+        a: "40 cm 45.000 pesos (12 USD), 60 cm 65.000 pesos (18 USD) y 1 metro 115.000 pesos (28 USD). En Colombia el precio se muestra en pesos y fuera de Colombia en dólares.",
       },
       {
         q: "¿Qué tamaño elijo, 40 cm o 60 cm?",
@@ -188,7 +188,7 @@ export const plushLandings: PlushLanding[] = [
       },
       {
         q: "¿Hacen envíos a Colombia y Venezuela?",
-        a: "Sí. En Colombia enviamos por Interrapidísimo y Servientrega; en Venezuela por MRW, Zoom y Tealca. El envío es gratis desde $500.000.",
+        a: "Sí. En Colombia enviamos por Interrapidísimo y Servientrega; en Venezuela por MRW, Zoom y Tealca. El envío se cotiza según la ciudad.",
       },
       {
         q: "¿Puedo pedirla al por mayor?",
@@ -245,12 +245,12 @@ export const plushLandings: PlushLanding[] = [
       "Lo hacemos en 40 cm, en 60 cm y en 1 metro. Por el color y por la ropa, es de los que más se piden para regalar a un niño y para acompañar una sorpresa de pareja.",
     ],
     sizes: [
-      { label: "40 cm", cm: 40, price: 60000, usd: 12 },
-      { label: "60 cm", cm: 60, price: 120000, usd: 18 },
-      { label: "1 metro", cm: 100, price: 85000, usd: 30 },
+      { label: "40 cm", cm: 40, price: 45000, usd: 12 },
+      { label: "60 cm", cm: 60, price: 65000, usd: 18 },
+      { label: "1 metro", cm: 100, price: 115000, usd: 28 },
     ],
     sizeNote:
-      "Precios en dólares: 40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp.",
+      "Precios en pesos colombianos si compras desde Colombia y en dólares si compras desde fuera del país. Si tienes dudas, te confirmamos el valor por WhatsApp.",
     sizeHelp:
       "El de 40 cm queda perfecto en las manos de un niño. El de 60 cm es el que se lleva abrazado. El de 1 metro es el que impresiona al abrir el regalo.",
     includes: [
@@ -346,7 +346,7 @@ export const plushLandings: PlushLanding[] = [
       },
       {
         q: "¿Cuánto cuesta el Peluche Milo Gato?",
-        a: "40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp; el metro son 85.000 pesos.",
+        a: "40 cm 45.000 pesos (12 USD), 60 cm 65.000 pesos (18 USD) y 1 metro 115.000 pesos (28 USD). En Colombia el precio se muestra en pesos y fuera de Colombia en dólares.",
       },
       {
         q: "¿Qué tamaño elijo, 40 cm o 60 cm?",
@@ -358,7 +358,7 @@ export const plushLandings: PlushLanding[] = [
       },
       {
         q: "¿Hacen envíos a Colombia y Venezuela?",
-        a: "Sí. En Colombia por Interrapidísimo y Servientrega; en Venezuela por MRW, Zoom y Tealca. El envío es gratis desde $500.000.",
+        a: "Sí. En Colombia por Interrapidísimo y Servientrega; en Venezuela por MRW, Zoom y Tealca. El envío se cotiza según la ciudad.",
       },
       {
         q: "¿Puedo pedirlo al por mayor?",
@@ -415,12 +415,12 @@ export const plushLandings: PlushLanding[] = [
       "Está en 40 cm, en 60 cm y en 1 metro. Funciona para un niño, para una pareja que quiere algo distinto y para el que ya tiene osos y conejos en casa.",
     ],
     sizes: [
-      { label: "40 cm", cm: 40, price: 60000, usd: 12 },
-      { label: "60 cm", cm: 60, price: 120000, usd: 18 },
-      { label: "1 metro", cm: 100, price: 85000, usd: 30 },
+      { label: "40 cm", cm: 40, price: 45000, usd: 12 },
+      { label: "60 cm", cm: 60, price: 65000, usd: 18 },
+      { label: "1 metro", cm: 100, price: 115000, usd: 28 },
     ],
     sizeNote:
-      "Precios en dólares: 40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp.",
+      "Precios en pesos colombianos si compras desde Colombia y en dólares si compras desde fuera del país. Si tienes dudas, te confirmamos el valor por WhatsApp.",
     sizeHelp:
       "Para un niño de 4 a 8 años, el de 40 cm es el que puede cargar. El de 60 cm es para dejarlo sentado en la cama. El de 1 metro ocupa una silla completa.",
     includes: [
@@ -516,7 +516,7 @@ export const plushLandings: PlushLanding[] = [
       },
       {
         q: "¿Cuánto cuesta el Peluche Bubu Mono?",
-        a: "40 cm 12 USD, 60 cm 18 USD y 1 metro 30 USD. Si compras en Colombia te confirmamos el valor en pesos por WhatsApp; el metro son 85.000 pesos.",
+        a: "40 cm 45.000 pesos (12 USD), 60 cm 65.000 pesos (18 USD) y 1 metro 115.000 pesos (28 USD). En Colombia el precio se muestra en pesos y fuera de Colombia en dólares.",
       },
       {
         q: "¿Qué tamaño elijo, 40 cm o 60 cm?",
@@ -528,7 +528,7 @@ export const plushLandings: PlushLanding[] = [
       },
       {
         q: "¿Hacen envíos a Colombia y Venezuela?",
-        a: "Sí. En Colombia por Interrapidísimo y Servientrega; en Venezuela por MRW, Zoom y Tealca. El envío es gratis desde $500.000.",
+        a: "Sí. En Colombia por Interrapidísimo y Servientrega; en Venezuela por MRW, Zoom y Tealca. El envío se cotiza según la ciudad.",
       },
       {
         q: "¿Puedo pedirlo al por mayor?",

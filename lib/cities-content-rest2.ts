@@ -6,7 +6,7 @@ export const rest2CityContent: Record<string, CityContent> = {
   manizales: {
     title: "Peluches y regalos con entrega en Manizales",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Manizales y el norte del eje cafetero. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Manizales y el norte del eje cafetero. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Manizales",
     lead: "Manizales recibe pedidos en 3 a 5 días hábiles por Interrapidísimo o Servientrega, con guía y empaque reforzado.",
     intro: [
@@ -23,7 +23,7 @@ export const rest2CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Empaque reforzado para que el peluche conserve la forma.",
       ],
       note: "Para grados y temporadas, pide con dos semanas de margen.",
@@ -45,7 +45,7 @@ export const rest2CityContent: Record<string, CityContent> = {
   ibague: {
     title: "Peluches y regalos con entrega en Ibagué",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Ibagué y el Tolima. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Ibagué y el Tolima. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Ibagué",
     lead: "Ibagué recibe nuestros pedidos en 3 a 5 días hábiles, con guía de Interrapidísimo o Servientrega.",
     intro: [
@@ -62,7 +62,7 @@ export const rest2CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Empaque individual si el pedido es para varias personas.",
       ],
       note: "Para grupos grandes, pide con dos semanas de margen.",
@@ -84,7 +84,7 @@ export const rest2CityContent: Record<string, CityContent> = {
   villavicencio: {
     title: "Peluches y regalos con entrega en Villavicencio",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Villavicencio y el Meta. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Villavicencio y el Meta. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Villavicencio",
     lead: "Villavicencio y el Meta reciben pedidos en 3 a 5 días hábiles, con guía y empaque reforzado.",
     intro: [
@@ -101,7 +101,7 @@ export const rest2CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Empaque reforzado por el trayecto.",
       ],
       note: "Para fechas de temporada, pide con dos semanas de margen.",
@@ -123,7 +123,7 @@ export const rest2CityContent: Record<string, CityContent> = {
   pasto: {
     title: "Peluches y regalos con entrega en Pasto",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Pasto y Nariño. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Pasto y Nariño. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Pasto",
     lead: "Pasto recibe pedidos en 3 a 5 días hábiles. También despachamos a Ipiales y al resto de Nariño.",
     intro: [
@@ -140,7 +140,7 @@ export const rest2CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Pedidos al por mayor: caja rotulada y lista de contenido.",
       ],
       note: "Para revender, pregunta por la lista al por mayor antes de armar el pedido.",
@@ -162,7 +162,7 @@ export const rest2CityContent: Record<string, CityContent> = {
   monteria: {
     title: "Peluches y regalos con entrega en Montería",
     description:
-      "Peluches gigantes, cojines y regalos personalizados con entrega en Montería y Córdoba. 3 a 5 días hábiles y envío gratis desde $500.000.",
+      "Peluches gigantes, cojines y regalos personalizados con entrega en Montería y Córdoba. 3 a 5 días hábiles. El envío se cotiza según la ciudad.",
     h1: "Peluches y regalos personalizados en Montería",
     lead: "Montería recibe pedidos en 3 a 5 días hábiles por Interrapidísimo o Servientrega, con guía de seguimiento.",
     intro: [
@@ -179,7 +179,7 @@ export const rest2CityContent: Record<string, CityContent> = {
       points: [
         "3 a 5 días hábiles después de confirmar el pedido.",
         "Interrapidísimo o Servientrega, con guía.",
-        "Envío gratis desde $500.000.",
+        "El envío se cotiza según la ciudad.",
         "Pedidos al por mayor: caja rotulada y lista de contenido.",
       ],
       note: "Para revender, pregunta por la lista al por mayor antes de armar el pedido.",
