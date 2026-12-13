@@ -134,7 +134,11 @@ export const allProducts: Product[] = [
   {
     id: 701,
     name: "Hoodie Dragona",
-    price: 45000,
+    // La tarjeta estaba en 45.000, por debajo de sus propias tallas (adulto
+    // 90.000, nino 60.000). El dueno la subio a 90.000 el 13 dic 2026. Las
+    // tallas no se tocan. Mismo valor que PRODUCT_CARD_PRICE en catalog-config.
+    price: 90000,
+    priceUsd: 22,
     originalPrice: 55000,
     image: "/images/ropa/1.webp",
     rating: 4.7,
