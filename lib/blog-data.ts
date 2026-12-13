@@ -15,6 +15,76 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "peluches-orejones-maracaibo",
+    title: "Peluches Orejones en Maracaibo: Qué Son, Precios y Envío",
+    description: "Qué hace distinto a un peluche orejón, medidas de 40 y 60 cm, precios desde $60.000 y entrega en Maracaibo por MRW, Zoom o Tealca en 5 a 10 días.",
+    content: `
+      <p>En Maracaibo hay un tipo de peluche que se reconoce a metros de distancia: las orejas. Largas, caídas, casi del tamaño del cuerpo. Es el orejón, el modelo que más nos piden desde el Zulia después de los gigantes, y el que más preguntas genera: si es para niño o para niña, si las orejas se doblan, si aguanta el uso diario. Aquí van las respuestas con medidas y precios reales, y cómo llega el pedido a Maracaibo.</p>
+
+      <h2>Qué es un peluche orejón</h2>
+      <p>Es un peluche de cuerpo redondo con orejas muy largas y caídas, estilo conejo o perro de orejas grandes. La diferencia con un peluche clásico no es solo estética: las orejas cambian cómo se usa. El niño las agarra para cargarlo, el peluche se apoya solo en la cama y en el sofá, y en las fotos se ve más grande de lo que es. Por eso funciona igual como juguete que como adorno.</p>
+
+      <h2>Los cuatro modelos y sus medidas</h2>
+      <p>Manejamos cuatro orejones, dos de conejo y dos de perro, cada uno en versión niño y niña. Todos vienen en 40 cm y 60 cm.</p>
+      <table style="width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.95rem">
+        <thead>
+          <tr><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Modelo</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Medidas</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Precio</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-conejo-nino">Orejón Conejo Niño</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$60.000 y $120.000</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-coneja-nina">Orejón Coneja Niña</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$60.000 y $120.000</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-perro-nino">Orejón Perro Niño</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$60.000 y $120.000</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top"><a href="/peluches/peluche-orejon-perra-nina">Orejón Perra Niña</a></td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">40 cm y 60 cm</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">$60.000 y $120.000</td></tr>
+        </tbody>
+      </table>
+      <p>Precios en pesos colombianos, sujetos a disponibilidad. Los cuatro tienen relleno antialérgico, felpa suave y son de fácil lavado. Si quieres ver el catálogo completo, está en <a href="/peluches-orejones">peluches orejones</a>.</p>
+
+      <h2>Por qué gusta tanto</h2>
+      <ul style="list-style:disc;padding-left:1.5rem;margin:1rem 0">
+        <li style="margin:0.4rem 0">Se ve grande sin ocupar el espacio de un gigante: el de 60 cm se apoya en una cama y no estorba.</li>
+        <li style="margin:0.4rem 0">Las orejas son el asa. Un niño de tres años lo carga del extremo sin que se le caiga.</li>
+        <li style="margin:0.4rem 0">Es un regalo que no se repite. En una casa donde ya hay osos y gatos, el orejón es el que falta.</li>
+        <li style="margin:0.4rem 0">Funciona para niño y para niña sin cambiar el mensaje, solo el modelo.</li>
+      </ul>
+
+      <h2>Orejón o peluche clásico</h2>
+      <p>Si el regalo es para un bebé o para un niño que apenas empieza a cargar cosas, el clásico de 40 cm es más liviano. Si es para alguien que ya tiene varios peluches, el orejón de 60 cm es el que sorprende. Y si es para decorar una habitación o la sala, el orejón se ve mejor porque se sostiene solo. Puedes comparar con el resto del catálogo en <a href="/peluches">peluches</a>.</p>
+
+      <h2>Cuatro ocasiones para regalarlo</h2>
+      <p>Diciembre es la temporada fuerte, pero el orejón funciona todo el año: en un cumpleaños infantil compite con juguetes de moda y gana porque se abraza; en el regreso a clases de enero es el compañero que se queda en la cama después del primer día; en San Valentín reemplaza al ramo para quien no quiere flores; y en el Día del Niño es el regalo que los papás eligen sin preguntar demasiado. Si dudas de la fecha, el cumpleaños y el regreso a clases son las dos donde más se pide.</p>
+
+      <h2>Cómo llega un orejón a Maracaibo</h2>
+      <p>Despachamos desde Cúcuta. Para Maracaibo y el resto del Zulia trabajamos con MRW, Zoom y Tealca, con entrega estimada de 5 a 10 días hábiles y número de guía para seguir el paquete. El envío es gratis desde $500.000 pesos; por debajo de ese monto se cotiza según peso y ciudad.</p>
+      <p>Antes de despachar confirmamos la dirección completa: municipio, parroquia y punto de referencia. En Maracaibo, un dato mal escrito retrasa la entrega más que la transportadora. Toda la información de cobertura está en <a href="/envios">envíos y transportadoras</a> y en la página de <a href="/ciudad/maracaibo">peluches y regalos en Maracaibo</a>.</p>
+
+      <h2>Cómo cuidar las orejas</h2>
+      <p>Las orejas son la parte que más sufre, porque es de donde se agarra el peluche. Tres cosas ayudan: no colgarlo nunca de una oreja, revisar la costura de la base cada tanto y lavarlo a mano con jabón neutro, secándolo a la sombra. Si la oreja se abre, se cose por dentro y no se nota. El paso a paso del lavado está en <a href="/blog/como-cuidar-lavar-peluche">cómo cuidar y lavar un peluche</a>.</p>
+
+      <h2>Para tiendas y floristerías del Zulia</h2>
+      <p>Si vendes peluches en Maracaibo, el orejón es un producto que rota bien en temporada escolar y en San Valentín. Trabajamos desde 100 unidades con precio de fábrica y margen de hasta 200%. Los detalles están en <a href="/ventas-al-mayor">ventas al mayor</a>.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Las orejas se doblan con el uso?</h3>
+      <p>Se doblan un poco, es normal en un peluche de uso diario. Vuelven a su forma si lo dejas reposar y lo acomodas con la mano.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Cuál elijo, 40 o 60 cm?</h3>
+      <p>40 cm para niños pequeños o para un detalle; 60 cm si el regalo es la sorpresa principal o si va a quedar en una cama.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Se puede personalizar?</h3>
+      <p>Sí, con nombre o mensaje. Dinos el texto exacto al hacer el pedido y confirma cómo se escribe.</p>
+
+      <h2>Para cerrar</h2>
+      <p>El orejón es el peluche que se elige por cómo se ve y se queda por cómo se abraza. Mira los cuatro modelos en <a href="/peluches-orejones">peluches orejones</a> y escríbenos por WhatsApp al +57 321 343 8063 o al +58 422 178 2843: te decimos qué hay disponible y cuánto tarda en llegar a Maracaibo.</p>
+    `,
+    image: "/images/arreglos/peluches/18.webp",
+    category: "Peluches",
+    date: "2026-12-13",
+    author: "Fábrica de Peluches",
+    relatedProducts: [
+      { name: "Peluches orejones", href: "/peluches-orejones" },
+      { name: "Regalos en Maracaibo", href: "/ciudad/maracaibo" },
+      { name: "Envíos y transportadoras", href: "/envios" },
+    ],
+  },
+  {
     slug: "cojines-mensaje-navidad-bogota",
     title: "Cojines con Mensaje para Navidad en Bogotá: Guía y Precios",
     description: "Cojines de corazón y cuadrados con mensaje desde $10.000: tamaños, ideas de texto y entrega en Bogotá en 3 a 5 días hábiles. Pide por WhatsApp.",
