@@ -5,7 +5,7 @@ import { Buffer } from "buffer"
 import { cookies } from "next/headers"
 import { turso } from "@/db"
 import { USD_PER_COP, usdOf, seedUsd } from "@/lib/money"
-import { SIZE_LADDER, SIZE_ONE_METER, isOneMeterLabel } from "@/lib/catalog-config"
+import { SIZE_LADDER, SIZE_ONE_METER, isOneMeterLabel, ladderUsdFor } from "@/lib/catalog-config"
 import { allProducts as STATIC_PRODUCTS } from "@/lib/products-data"
 
 const SESSION_COOKIE = "admin_session"
@@ -1470,6 +1470,19 @@ export async function getProductsWithVariantsFromDB(categorySlug?: string): Prom
         v.wholesale_price = SIZE_ONE_METER.wholesalePriceCop
         if (isMiaSam) v.stock = 5
       }
+      // Dolar fijo por talla: no se recalcula desde el peso.
+      const fixedUsd = ladderUsdFor(label)
+      if (fixedUsd !== null) {
+        v.priceUsd = fixedUsd
+        v.price_usd = fixedUsd
+      }
+    }
+    // La tarjeta del catalogo muestra la talla de 40 cm: mismo peso y mismo dolar
+    // que su fila, para que la tarjeta y la ficha no digan numeros distintos.
+    const base = (product.variants || []).find((v: any) => String(v.label || "").trim() === SIZE_LADDER.s40.label)
+    if (base) {
+      product.price = base.price
+      product.priceUsd = base.priceUsd ?? SIZE_LADDER.s40.usd
     }
   }
 

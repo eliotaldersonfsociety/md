@@ -24,12 +24,27 @@ export function isOneMeterLabel(label: string): boolean {
 
 // ESCALERA DE TALLAS (13 dic 2026, decision del dueno por audio): 40 cm 45.000,
 // 60 cm 65.000, 1 metro 115.000 al detal. Los precios al por mayor no se movieron.
+// El dolar de cada talla esta FIJO a proposito, no se calcula desde el peso.
+// Razon: el dueno fijo 12, 18 y 28 y el 13 dic 2026 se comprobo que atarlo al
+// peso hacia que el dolar se moviera solo cada vez que se movia el peso (el
+// catalogo quedo en 11/16/28 y las landings en 12/18/28, dos precios para el
+// mismo peluche). No volver a atar el dolar al peso.
 export const SIZE_LADDER = {
-  s40: { label: "#2 - 40cm", priceCop: 45000, wholesalePriceCop: 35000 },
-  s60: { label: "#3 - 60cm", priceCop: 65000, wholesalePriceCop: 55000 },
+  s40: { label: "#2 - 40cm", priceCop: 45000, usd: 12, wholesalePriceCop: 35000 },
+  s60: { label: "#3 - 60cm", priceCop: 65000, usd: 18, wholesalePriceCop: 55000 },
   oneMeter: {
     label: SIZE_ONE_METER.label,
     priceCop: SIZE_ONE_METER.priceCop,
+    usd: 28,
     wholesalePriceCop: SIZE_ONE_METER.wholesalePriceCop,
   },
 } as const
+
+/** Dolar fijo de una talla de la escalera, o null si la etiqueta no es de la escalera. */
+export function ladderUsdFor(label: string): number | null {
+  const l = String(label || "").trim()
+  if (l === SIZE_LADDER.s40.label) return SIZE_LADDER.s40.usd
+  if (l === SIZE_LADDER.s60.label) return SIZE_LADDER.s60.usd
+  if (l === SIZE_LADDER.oneMeter.label || /#4/.test(l)) return SIZE_LADDER.oneMeter.usd
+  return null
+}
