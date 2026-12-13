@@ -98,8 +98,8 @@ export default function ContactoPage() {
                 <Mail className="w-6 h-6 text-primary" />
               </div>
               <h3 className="font-semibold text-foreground mb-2">Email</h3>
-              <p className="text-muted-foreground text-[12px] leading-5 break-words max-w-full">
-                fabricadepeluchesmundodisney@gmail.com<br />
+              <p className="text-muted-foreground text-[11px] leading-5 break-words max-w-full">
+                fabricadepeluchesmundodisney@<wbr />gmail.com<br />
               </p>
             </div>
 
