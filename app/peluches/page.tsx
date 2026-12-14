@@ -269,8 +269,7 @@ const products = [
   {
     id: 116,
     name: "Peluche Drini Dragon",
-    price: 42000,
-    originalPrice: 50000,
+    price: 45000,
     image: "/images/arreglos/peluches/16.webp",
     rating: 4.7,
     reviews: 71,
@@ -278,7 +277,7 @@ const products = [
     badgeColor: "bg-orange-500",
     features: FEATURES,
     variants: [
-      { id: "v2", label: "#2 - 40cm", price: 50000, wholesalePrice: 35000 },
+      { id: "v2", label: "#2 - 40cm", price: 45000, wholesalePrice: 35000 },
       { id: "v3", label: "#3 - 60cm", price: 100000, wholesalePrice: 55000 },
       { id: "v4", label: "#4 - 100cm", price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop },
     ]
@@ -463,5 +462,4 @@ export default async function PeluchesPage() {
     )
   }
 }
-
 
