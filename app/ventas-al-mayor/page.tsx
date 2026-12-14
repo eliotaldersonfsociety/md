@@ -8,7 +8,7 @@ import { Store, Rocket, TrendingUp, Users, Package, Truck, Shield, Clock, Messag
 import { WholesaleSection } from "@/components/wholesale-section"
 
 export const metadata: Metadata = {
-  title: { absolute: "Peluches al Mayor desde 100 Unidades" },
+  title: { absolute: "Peluches al mayor desde 100 unidades | Colombia y Venezuela" },
   description: "Compra peluches al por mayor para tu tienda, floristería o empresa. Desde 100 unidades y margen de hasta 200%. Cotiza hoy por WhatsApp.",
   keywords: [
     "peluches al mayor",
