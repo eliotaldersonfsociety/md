@@ -15,6 +15,76 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "llaveros-regalos-empresa-medellin",
+    title: "Llaveros de Peluche para Regalos de Empresa en Medellín",
+    description: "Regalos de empresa en Medellín con llaveros de peluche personalizados: mínimos, logo, empaque y entrega en 3 a 5 días hábiles. Cotiza por WhatsApp.",
+    content: `
+      <p>Diciembre es el mes en que las empresas de Medellín salen a buscar regalos para clientes, proveedores y equipo. Y casi siempre chocan con lo mismo: el presupuesto por persona es bajo, la lista de nombres es larga y la fecha no se mueve. El llavero de peluche resuelve ese cruce mejor que una agenda o una taza, porque se personaliza con el logo, se puede empacar bonito y cuesta menos por unidad de lo que la gente supone. Aquí va cómo se pide, qué mínimos hay y cuánto tarda en llegar a Medellín.</p>
+
+      <h2>Por qué un llavero y no otro regalo corporativo</h2>
+      <p>Un llavero de peluche se guarda. La taza se rompe, la agenda se llena y el bolígrafo se pierde; el llavero termina colgado de una mochila o de las llaves del carro, y ahí sigue seis meses después con el logo de la empresa a la vista. Para un regalo de fin de año con muchas unidades, esa permanencia es la que justifica el gasto.</p>
+      <p>Además se adapta al presupuesto: si el equipo es grande, se entrega un llavero por persona; si es un grupo pequeño de clientes clave, se combina con un peluche o un cojín. Los dos caminos salen del mismo taller.</p>
+
+      <h2>Qué se puede personalizar</h2>
+      <ul style="list-style:disc;padding-left:1.5rem;margin:1rem 0">
+        <li style="margin:0.4rem 0"><strong>Logo o mascota:</strong> bordado o aplicado sobre el peluche, según el diseño.</li>
+        <li style="margin:0.4rem 0"><strong>Color y personaje:</strong> se elige entre los modelos del catálogo o se desarrolla la mascota de la marca.</li>
+        <li style="margin:0.4rem 0"><strong>Empaque:</strong> bolsa individual, tarjeta con mensaje o caja para entrega en oficina.</li>
+        <li style="margin:0.4rem 0"><strong>Cantidad:</strong> desde 50 unidades en llaveros; los pedidos corporativos con desarrollo propio arrancan en 200 unidades.</li>
+      </ul>
+      <p>El llavero estándar mide 10 x 10 cm, que es el tamaño que cabe en un bolsillo y aguanta el uso diario sin deformarse. El catálogo está en <a href="/llaveros">llaveros de peluche</a> y la línea corporativa completa en <a href="/empresas">peluches para empresas</a>.</p>
+
+      <h2>Mínimos y cómo se arma el pedido</h2>
+      <table style="width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.95rem">
+        <thead>
+          <tr><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Tipo de pedido</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Desde</th><th style="text-align:left;padding:10px 12px;border-bottom:2px solid #e5e7eb;background:#f9fafb;font-weight:700">Para qué sirve</th></tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Llaveros surtidos</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Paquetes de 20 y 40 unidades</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Detalles para equipo, eventos y clientes frecuentes</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Llaveros con logo</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">50 unidades</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Regalo de marca con empaque individual</td></tr>
+          <tr><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Mascota corporativa o peluche con logo</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">200 unidades</td><td style="padding:10px 12px;border-bottom:1px solid #f3f4f6;vertical-align:top">Campañas, ferias y regalos de fin de año</td></tr>
+        </tbody>
+      </table>
+      <p>Los precios se mueven según cantidad, tamaño y empaque, así que se cotizan: no hay una tarifa única. Lo que sí es fijo es el proceso: se envía la cotización el mismo día, se aprueba el diseño con una muestra y después se produce. En <a href="/ventas-al-mayor">ventas al mayor</a> están las condiciones para tiendas y distribuidores, que son distintas a las de un pedido corporativo.</p>
+
+      <h2>Cuánto tarda en llegar a Medellín</h2>
+      <p>Despachamos desde Cúcuta a Medellín y el Valle de Aburrá en 3 a 5 días hábiles por Interrapidísimo o Servientrega. El envío es gratis desde $500.000 pesos; por debajo de ese monto se cotiza según la ciudad y el peso. Los detalles están en <a href="/envios">envíos y transportadoras</a> y en la página de <a href="/ciudad/medellin">peluches y regalos en Medellín</a>.</p>
+      <p>Lo importante para diciembre: el tiempo de producción corre aparte del tiempo de transporte. Un pedido corporativo con logo no se produce el mismo día que se aprueba. Si la entrega es para la última semana del año, el pedido tiene que estar aprobado con semanas de margen, no días.</p>
+
+      <h2>Qué necesitamos de la empresa para cotizar</h2>
+      <ol style="list-style:decimal;padding-left:1.5rem;margin:1rem 0">
+        <li style="margin:0.4rem 0">Cantidad de unidades y fecha en que se necesitan entregadas.</li>
+        <li style="margin:0.4rem 0">Logo en alta resolución, o la idea de la mascota si hay que diseñarla.</li>
+        <li style="margin:0.4rem 0">Si el regalo va con empaque individual o se entrega en un solo punto.</li>
+        <li style="margin:0.4rem 0">Ciudad de entrega: Medellín, el área metropolitana o varias sedes.</li>
+      </ol>
+      <p>Con eso se responde la cotización el mismo día y se confirma si la fecha alcanza. Si no alcanza, se propone una alternativa: un modelo del catálogo sin desarrollo nuevo, que se produce más rápido.</p>
+
+      <h2>Errores que se repiten en los pedidos de diciembre</h2>
+      <p>Pedir el logo en una imagen de WhatsApp que no sirve para producción. Dejar la lista de destinatarios para el final y descubrir que faltan unidades. Y confundir el regalo del equipo con el del cliente: al cliente se le manda algo que se pueda guardar en la oficina, al equipo algo que se pueda usar. El llavero funciona en los dos casos, pero el empaque cambia.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Hacen llaveros con el logo de mi empresa?</h3>
+      <p>Sí, desde 50 unidades. Se define el modelo, el color y el empaque en la cotización.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Se puede combinar con peluches o cojines?</h3>
+      <p>Sí. Muchas empresas arman un kit: llavero para todo el equipo y un <a href="/peluches">peluche</a> o un <a href="/cojines">cojín</a> para los clientes principales.</p>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.4rem 0 0.5rem">¿Entregan en varias sedes de Medellín?</h3>
+      <p>Sí, se puede despachar a varias direcciones. Conviene decirlo al cotizar para calcular el envío.</p>
+
+      <h2>Para cerrar</h2>
+      <p>Un regalo de empresa se juzga por dos cosas: si llegó a tiempo y si la gente lo conservó. El llavero de peluche cumple las dos sin salirse del presupuesto. Mira el catálogo en <a href="/llaveros">llaveros</a> y escríbenos por WhatsApp al +57 321 343 8063 o al +58 422 178 2843 con la cantidad y la fecha: te cotizamos el mismo día. Si ya tienes claro el regalo pero quieres ver opciones de marca, en <a href="/blog/regalos-personalizados-empresas">regalos personalizados para empresas</a> hay más ideas.</p>
+    `,
+    image: "/images/llaveros/1.webp",
+    category: "Regalos corporativos",
+    date: "2026-12-14",
+    author: "Fábrica de Peluches",
+    relatedProducts: [
+      { name: "Llaveros de peluche", href: "/llaveros" },
+      { name: "Peluches para empresas", href: "/empresas" },
+      { name: "Regalos en Medellín", href: "/ciudad/medellin" },
+    ],
+  },
+  {
     slug: "peluches-orejones-maracaibo",
     title: "Peluches Orejones en Maracaibo: Qué Son, Precios y Envío",
     description: "Qué hace distinto a un peluche orejón, medidas de 40 y 60 cm, precios desde $45.000 y entrega en Maracaibo por MRW, Zoom o Tealca en 5 a 10 días.",
