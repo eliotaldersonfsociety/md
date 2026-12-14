@@ -119,29 +119,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   }
 
-  // Landings de producto (peluches, cojines y cervicales).
-  for (const plush of plushLandings) {
-    sitemap.push({
-      url: `${BASE_URL}/peluche/${plush.slug}`,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    })
-  }
-  for (const item of getLineLandings("cojines")) {
-    sitemap.push({
-      url: `${BASE_URL}/cojin/${item.slug}`,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    })
-  }
-  for (const item of getLineLandings("cervicales")) {
-    sitemap.push({
-      url: `${BASE_URL}/cervical/${item.slug}`,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    })
-  }
-
+  // 14 dic 2026: las landings /peluche/, /cojin/ y /cervical/ ahora redirigen
+  // con 301 a la ficha canonica de cada producto, asi que dejan de listarse.
   // Sin duplicados y con lastModified.
   const out: MetadataRoute.Sitemap = []
   for (const entry of sitemap) {
