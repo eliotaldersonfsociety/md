@@ -6,8 +6,8 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 
 export const metadata: Metadata = {
-  title: { absolute: "Peluches para Empresas con tu Logo" },
-  description: "Peluches personalizados con el logo de tu empresa para regalos corporativos, colegios y eventos. Cotización el mismo día y envío nacional.",
+  title: { absolute: "Peluches para empresas con tu logo | Colombia y Venezuela" },
+  description: "Peluches personalizados con el logo de tu empresa para regalos corporativos, colegios y eventos. Cotización el mismo día y envío a Colombia y Venezuela.",
   canonical: "/empresas",
 }
 
