@@ -72,7 +72,7 @@ export const blogPosts: BlogPost[] = [
       <p>Sí, se puede despachar a varias direcciones. Conviene decirlo al cotizar para calcular el envío.</p>
 
       <h2>Para cerrar</h2>
-      <p>Un regalo de empresa se juzga por dos cosas: si llegó a tiempo y si la gente lo conservó. El llavero de peluche cumple las dos sin salirse del presupuesto. Mira el catálogo en <a href="/llaveros">llaveros</a> y escríbenos por WhatsApp al +57 321 343 8063 o al +58 422 178 2843 con la cantidad y la fecha: te cotizamos el mismo día. Si ya tienes claro el regalo pero quieres ver opciones de marca, en <a href="/blog/regalos-personalizados-empresas">regalos personalizados para empresas</a> hay más ideas.</p>
+      <p>Un regalo de empresa se juzga por dos cosas: si llegó a tiempo y si la gente lo conservó. El llavero de peluche cumple las dos sin salirse del presupuesto. Mira el catálogo en <a href="/llaveros">llaveros</a> y escríbenos por WhatsApp al <a href="https://wa.me/573112814787">+57 311 281 4787</a> o al <a href="https://wa.me/584221782843">+58 422 178 2843</a> con la cantidad y la fecha: te cotizamos el mismo día. Si ya tienes claro el regalo pero quieres ver opciones de marca, en <a href="/blog/regalos-personalizados-empresas">regalos personalizados para empresas</a> hay más ideas.</p>
     `,
     image: "/images/llaveros/1.webp",
     category: "Regalos corporativos",
@@ -142,7 +142,7 @@ export const blogPosts: BlogPost[] = [
       <p>Sí, con nombre o mensaje. Dinos el texto exacto al hacer el pedido y confirma cómo se escribe.</p>
 
       <h2>Para cerrar</h2>
-      <p>El orejón es el peluche que se elige por cómo se ve y se queda por cómo se abraza. Mira los cuatro modelos en <a href="/peluches-orejones">peluches orejones</a> y escríbenos por WhatsApp al +57 321 343 8063 o al +58 422 178 2843: te decimos qué hay disponible y cuánto tarda en llegar a Maracaibo.</p>
+      <p>El orejón es el peluche que se elige por cómo se ve y se queda por cómo se abraza. Mira los cuatro modelos en <a href="/peluches-orejones">peluches orejones</a> y escríbenos por WhatsApp al <a href="https://wa.me/573112814787">+57 311 281 4787</a> o al <a href="https://wa.me/584221782843">+58 422 178 2843</a>: te decimos qué hay disponible y cuánto tarda en llegar a Maracaibo.</p>
     `,
     image: "/images/arreglos/peluches/18.webp",
     category: "Peluches",
@@ -222,7 +222,7 @@ export const blogPosts: BlogPost[] = [
       <p>Sí. Dinos la dirección y el nombre de quien recibe y despachamos allá. Te confirmamos el despacho para que avises.</p>
 
       <h2>Para cerrar</h2>
-      <p>Un cojín con mensaje es el regalo que se abre y se queda: no se guarda en un cajón ni se olvida en la oficina. Mira todos los <a href="/cojines">cojines con mensaje</a> y, si quieres acompañarlo con algo más grande, revisa los <a href="/peluches">peluches</a>. Escríbenos por WhatsApp al +57 321 343 8063 o al +58 422 178 2843 y te ayudamos a escoger el mensaje.</p>
+      <p>Un cojín con mensaje es el regalo que se abre y se queda: no se guarda en un cajón ni se olvida en la oficina. Mira todos los <a href="/cojines">cojines con mensaje</a> y, si quieres acompañarlo con algo más grande, revisa los <a href="/peluches">peluches</a>. Escríbenos por WhatsApp al <a href="https://wa.me/573112814787">+57 311 281 4787</a> o al <a href="https://wa.me/584221782843">+58 422 178 2843</a> y te ayudamos a escoger el mensaje.</p>
     `,
     image: "/images/cojines/20.webp",
     category: "Cojines",
@@ -312,7 +312,7 @@ export const blogPosts: BlogPost[] = [
       <p>Sí. Desde 100 unidades, con precio de fábrica y margen de hasta 200% para tu negocio. Mira <a href="/ventas-al-mayor">peluches al mayor</a>.</p>
 
       <h2>Para cerrar</h2>
-      <p>Un peluche gigante se recuerda porque ocupa espacio: en la cama, en el sofá, en la foto. Elige la medida pensando en quién lo va a cargar y dónde va a vivir, no solo en el precio. Si te queda la duda, escríbenos por WhatsApp al +57 321 343 8063 o al +58 422 178 2843 y te ayudamos a escoger. También puedes ver todos los <a href="/peluches">peluches</a>, los <a href="/cojines">cojines</a> y la página de <a href="/ciudad/caracas">peluches en Caracas</a>.
+      <p>Un peluche gigante se recuerda porque ocupa espacio: en la cama, en el sofá, en la foto. Elige la medida pensando en quién lo va a cargar y dónde va a vivir, no solo en el precio. Si te queda la duda, escríbenos por WhatsApp al <a href="https://wa.me/573112814787">+57 311 281 4787</a> o al <a href="https://wa.me/584221782843">+58 422 178 2843</a> y te ayudamos a escoger. También puedes ver todos los <a href="/peluches">peluches</a>, los <a href="/cojines">cojines</a> y la página de <a href="/ciudad/caracas">peluches en Caracas</a>.
       </p>
     `,
     image: "/images/arreglos/peluches/21.webp",
