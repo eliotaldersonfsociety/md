@@ -8,7 +8,7 @@ export function HeroSection() {
           {/* Left content */}
           <div className="text-primary-foreground space-y-6">
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
-              ¿QUE TE OFRECEMOS COMO ALIADOS CORPORATIVOS?
+              Peluches para empresas con tu logo
             </h1>
             <p className="text-lg text-primary-foreground/90 max-w-lg">
               Creamos cualquier idea corporativa a través del diseño y fabricación de productos que impulsen la imagen, proyección y promoción de tu compañía.
