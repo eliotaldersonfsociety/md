@@ -88,8 +88,8 @@ export default function ContactoPage() {
               </div>
               <h3 className="font-semibold text-foreground mb-2">Teléfono</h3>
               <p className="text-muted-foreground text-sm">
-                +57 321 343 8063<br />
-                +58 422 178 2843
+                <a href="tel:+573112814787" className="hover:text-primary transition-colors underline-offset-2 hover:underline">+57 311 281 4787</a><br />
+                <a href="tel:+584221782843" className="hover:text-primary transition-colors underline-offset-2 hover:underline">+58 422 178 2843</a>
               </p>
             </div>
 
@@ -99,7 +99,7 @@ export default function ContactoPage() {
               </div>
               <h3 className="font-semibold text-foreground mb-2">Email</h3>
               <p className="text-muted-foreground text-[11px] leading-5 break-words max-w-full">
-                fabricadepeluchesmundodisney@<wbr />gmail.com<br />
+                <a href="mailto:fabricadepeluchesmundodisney@gmail.com" className="hover:text-primary transition-colors break-words underline-offset-2 hover:underline">fabricadepeluchesmundodisney@gmail.com</a><br />
               </p>
             </div>
 
