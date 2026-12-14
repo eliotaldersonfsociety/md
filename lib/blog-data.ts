@@ -236,7 +236,7 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "peluches-gigantes-caracas-guia-tamanos-envio",
-    title: "Peluches Gigantes en Caracas: Guía de Tamaños, Precios y Envío",
+    title: "Peluches gigantes en Caracas",
     description: "Qué peluche gigante elegir en Caracas: 40, 60 y 100 cm, precios de referencia y cómo llega tu pedido desde Cúcuta. Pide por WhatsApp.",
     content: `
       <p>Un peluche de un metro no se guarda en un cajón. Se sienta en la cama, viaja en el asiento del carro y sale en todas las fotos del cumpleaños. En Caracas es de los pedidos que más nos llegan, y casi siempre con la misma duda: qué tamaño pedir y cómo llega hasta allá. Aquí van las dos respuestas con datos concretos: medidas, precios de referencia y tiempos de envío desde nuestra fábrica en Cúcuta.</p>
