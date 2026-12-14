@@ -15,6 +15,39 @@ const nextConfig = {
         destination: '/ciudad/:city',
         statusCode: 301,
       },
+      // 14 dic 2026: Search Console marcaba 404 /peluches/milo-gato y duplicados
+      // en /peluche/, /cojin/ y /cervical/. Una sola direccion canonica por
+      // producto: la de la categoria con el prefijo del producto en el slug.
+      {
+        source: '/peluches/:slug((?!peluche-)[^/]+)',
+        destination: '/peluches/peluche-:slug',
+        statusCode: 301,
+      },
+      {
+        source: '/cojines/:slug((?!cojin-)[^/]+)',
+        destination: '/cojines/cojin-:slug',
+        statusCode: 301,
+      },
+      {
+        source: '/cervicales/:slug((?!cervical-)[^/]+)',
+        destination: '/cervicales/cervical-:slug',
+        statusCode: 301,
+      },
+      {
+        source: '/peluche/:slug',
+        destination: '/peluches/peluche-:slug',
+        statusCode: 301,
+      },
+      {
+        source: '/cojin/:slug',
+        destination: '/cojines/cojin-:slug',
+        statusCode: 301,
+      },
+      {
+        source: '/cervical/:slug',
+        destination: '/cervicales/:slug',
+        statusCode: 301,
+      },
     ]
   },
   async headers() {
