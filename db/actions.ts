@@ -937,7 +937,7 @@ export async function submitContactForm(data: {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        from: "Fábrica de Peluches <onboarding@resend.dev>",
+        from: "Fábrica de Peluches <pedidos@send.fabricadepeluchesmundodisney.com>",
         to: ["fabricadepeluchesmundodisney@gmail.com"],
         subject: "Nuevo contacto: " + data.subject,
         html: "<h2>Nuevo mensaje de contacto</h2><p><strong>Nombre:</strong> " + data.name + "</p><p><strong>Email:</strong> " + data.email + "</p><p><strong>Telefono:</strong> " + (data.phone || "No especificado") + "</p><p><strong>Asunto:</strong> " + data.subject + "</p><p><strong>Mensaje:</strong> " + data.message + "</p>"
@@ -2630,4 +2630,4 @@ export async function getAllCategories() {
   })
 
   return (result as any).rows as { id: number; name: string; slug: string }[]
-    }
+          }
