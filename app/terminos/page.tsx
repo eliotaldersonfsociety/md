@@ -3,8 +3,8 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 
 export const metadata: Metadata = {
-  title: "Términos de Uso",
-  description: "Términos y condiciones de uso de Fábrica de Peluches.",
+  title: "Términos de uso | Fábrica de Peluches Mundo Disney",
+  description: "Términos y condiciones de compra, envíos y devoluciones de Fábrica de Peluches Mundo Disney en Colombia y Venezuela.",
   canonical: "/terminos",
 }
 
