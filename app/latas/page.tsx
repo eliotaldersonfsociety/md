@@ -4,8 +4,8 @@ import { withUsdPrices } from "@/lib/usd-prices"
 import { getProductsWithStock, getVariantsByProductId, upsertProductVariants } from "@/db/actions"
 
 export const metadata: Metadata = {
-  title: { absolute: "Latas de Peluche con Sorpresa" },
-  description: "Latas de peluche con sorpresa dentro: el detalle económico que sorprende. Ideales para amigo secreto y detalles de oficina. Envío a Venezuela.",
+  title: { absolute: "Latas de peluche con sorpresa | Colombia y Venezuela" },
+  description: "Latas de peluche con sorpresa dentro: el detalle económico que sorprende. Ideales para amigo secreto y detalles de oficina. Envío a Colombia y Venezuela.",
   canonical: "/latas",
 }
 
