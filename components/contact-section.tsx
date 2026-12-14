@@ -15,7 +15,7 @@ const contactInfo = [
   {
     icon: Phone,
     title: "Teléfonos",
-    details: ["Ventas: +58 422 178 2843", "Col: +57 321 343 8063"]
+    details: ["Ventas: +58 422 178 2843", "Col: +57 311 281 4787"]
   },
   {
     icon: Mail,
@@ -108,15 +108,26 @@ export function ContactSection() {
                         {/* CAMBIO: text-sm en móvil */}
                         {info.title}
                       </h3>
-                      {info.details.map((detail, idx) => (
-                        <p 
-                          key={idx} 
-                          className="text-xs md:text-sm text-muted-foreground break-words leading-relaxed"
-                        >
-                          {/* CAMBIO: text-xs en móvil, break-words forzado */}
-                          {detail}
-                        </p>
-                      ))}
+                      {info.details.map((detail, idx) => {
+                        const telMatch = detail.match(/\+?\d[\d\s]{7,}/)
+                        const href = detail.includes("@")
+                          ? "mailto:" + detail
+                          : telMatch
+                            ? "tel:+" + detail.replace(/\D/g, "")
+                            : undefined
+                        return (
+                          <p 
+                            key={idx} 
+                            className="text-xs md:text-sm text-muted-foreground break-words leading-relaxed"
+                          >
+                            {href ? (
+                              <a href={href} className="hover:text-primary transition-colors underline-offset-2 hover:underline">{detail}</a>
+                            ) : (
+                              detail
+                            )}
+                          </p>
+                        )
+                      })}
                     </div>
                   </div>
                 </div>
