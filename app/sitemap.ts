@@ -8,8 +8,6 @@ import { buildProductSlug } from "@/lib/slugify"
 import { plushLandings } from "@/lib/plush-landings"
 import { getLineLandings } from "@/lib/line-landings"
 
-const LAST_MOD = new Date()
-
 const BASE_URL = "https://www.fabricadepeluchesmundodisney.com"
 
 const STATIC_ROUTES: MetadataRoute.Sitemap[0][] = [
@@ -103,6 +101,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${BASE_URL}/blog/${post.slug}`,
         changeFrequency: "weekly",
         priority: 0.7,
+        // lastmod real: la fecha de publicacion del post, no la del build.
+        lastModified: new Date(post.date),
       })
     }
   } catch (error) {
@@ -121,12 +121,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 14 dic 2026: las landings /peluche/, /cojin/ y /cervical/ ahora redirigen
   // con 301 a la ficha canonica de cada producto, asi que dejan de listarse.
-  // Sin duplicados y con lastModified.
+  // Sin duplicados. 14 dic 2026: se deja de estampar la fecha del build en
+  // todas las paginas. Google usa lastmod como senal: si cada despliegue dice
+  // "todo cambio hoy", la senal se vuelve ruido. Solo llevan lastmod los posts,
+  // que tienen fecha propia; el resto se sirve sin lastmod.
   const out: MetadataRoute.Sitemap = []
   for (const entry of sitemap) {
     if (seen.has(entry.url) && !STATIC_ROUTES.includes(entry)) continue
     seen.add(entry.url)
-    out.push({ ...entry, lastModified: LAST_MOD })
+    out.push(entry)
   }
   return out
 }
