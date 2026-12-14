@@ -88,8 +88,7 @@ const fallbackProducts = [
   {
     id: 116,
     name: "Peluche Drini Dragon",
-    price: 42000,
-    originalPrice: 50000,
+    price: 45000,
     image: "/images/arreglos/peluches/16.webp",
     rating: 4.7,
     reviews: 71,
