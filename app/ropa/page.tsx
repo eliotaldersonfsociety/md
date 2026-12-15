@@ -15,8 +15,7 @@ const products = [
   {
     id: 701,
     name: "Hoodie Dragona",
-    price: 99000,
-    originalPrice: 99000,
+    price: 90000,
     image: "/images/ropa/1.webp",
     rating: 4.7,
     reviews: 85,
