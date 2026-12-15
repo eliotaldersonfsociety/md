@@ -27,13 +27,12 @@ const products = [
       { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
       { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
       { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
     id: 102,
     name: "Peluche Mimi Gata",
-    price: 52000,
+    price: 45000,
     image: "/images/arreglos/peluches/2.webp",
     rating: 4.7,
     reviews: 95,
@@ -44,13 +43,12 @@ const products = [
       { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
       { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
       { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
     id: 103,
     name: "Peluche Bubu Mono",
-    price: 68000,
+    price: 45000,
     image: "/images/arreglos/peluches/3.webp",
     rating: 4.6,
     reviews: 82,
@@ -61,13 +59,12 @@ const products = [
       { id: "v2", label: "#2 - 40cm", price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop, stock: 20 },
       { id: "v3", label: "#3 - 60cm", price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop, stock: 15 },
       { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
-      { id: "v4", label: SIZE_ONE_METER.label, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop, stock: SIZE_ONE_METER.stock },
     ]
   },
   {
     id: 104,
     name: "Peluche Lala Mona",
-    price: 55000,
+    price: 45000,
     image: "/images/arreglos/peluches/4.webp",
     rating: 4.5,
     reviews: 67,
@@ -83,7 +80,7 @@ const products = [
   {
     id: 105,
     name: "Peluche Dodo Conejo",
-    price: 48000,
+    price: 45000,
     image: "/images/arreglos/peluches/5.webp",
     rating: 4.6,
     reviews: 73,
