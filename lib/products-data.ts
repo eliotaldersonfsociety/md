@@ -139,7 +139,6 @@ export const allProducts: Product[] = [
     // tallas no se tocan. Mismo valor que PRODUCT_CARD_PRICE en catalog-config.
     price: 90000,
     priceUsd: 22,
-    originalPrice: 55000,
     image: "/images/ropa/1.webp",
     rating: 4.7,
     reviews: 85,
