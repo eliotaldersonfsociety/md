@@ -1143,7 +1143,33 @@ export async function seedProductsAndVariants(): Promise<void> {
     { id: 701, name: "Hoodie Dragona", price: 45000, originalPrice: 55000, image: "/images/ropa/1.webp", category: "ropa", stock: 90, variants: [], adultVariants: [{ label: "S", price: 90000, wholesalePrice: 60000 }, { label: "M", price: 90000, wholesalePrice: 60000 }, { label: "L", price: 90000, wholesalePrice: 60000 }, { label: "XL", price: 90000, wholesalePrice: 60000 }], childVariants: [{ label: "4", price: 60000, wholesalePrice: 40000 }, { label: "6", price: 60000, wholesalePrice: 40000 }, { label: "8", price: 60000, wholesalePrice: 40000 }, { label: "10", price: 60000, wholesalePrice: 40000 }, { label: "12", price: 60000, wholesalePrice: 40000 }] },
   ]
 
-  for (const p of allProducts) {
+  // Regla del dueno (14 dic 2026): ningun "antes" si no hay descuento real y un
+  // solo precio por talla en toda la tienda. La siembra traia precios viejos y
+  // originalPrice inventados (un tachado que no corresponde a ningun descuento);
+  // se limpian aqui, antes de escribir en la base, para que una resiembra no los
+  // reviva. Los precios de las tallas de peluche salen de SIZE_LADDER.
+  const seededProducts = allProducts.map((p: any) => {
+    const rest: any = { ...p }
+    delete rest.originalPrice
+    const isPeluche = String(p.category || "").toLowerCase() === "peluches" || /^Peluche\b/.test(p.name || "")
+    if (!isPeluche) return rest
+    const variants = (p.variants || []).map((v: any) => {
+      const label = String(v.label || "").trim()
+      if (label === SIZE_LADDER.s40.label) {
+        return { ...v, price: SIZE_LADDER.s40.priceCop, priceUsd: SIZE_LADDER.s40.usd, wholesalePrice: SIZE_LADDER.s40.wholesalePriceCop }
+      }
+      if (label === SIZE_LADDER.s60.label) {
+        return { ...v, price: SIZE_LADDER.s60.priceCop, priceUsd: SIZE_LADDER.s60.usd, wholesalePrice: SIZE_LADDER.s60.wholesalePriceCop }
+      }
+      if (isOneMeterLabel(label)) {
+        return { ...v, price: SIZE_ONE_METER.priceCop, priceUsd: SIZE_LADDER.oneMeter.usd, wholesalePrice: SIZE_ONE_METER.wholesalePriceCop }
+      }
+      return v
+    })
+    return { ...rest, price: SIZE_LADDER.s40.priceCop, variants }
+  })
+
+  for (const p of seededProducts) {
     const existing = await turso.execute({
       sql: `SELECT id FROM products WHERE id = ?`,
       args: [p.id],
@@ -2630,4 +2656,4 @@ export async function getAllCategories() {
   })
 
   return (result as any).rows as { id: number; name: string; slug: string }[]
-          }
+    }
