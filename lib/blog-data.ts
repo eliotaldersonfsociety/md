@@ -60,10 +60,10 @@ export const blogPosts: BlogPost[] = [
         </tbody>
       </table>
 
-      <h3>Si el niño tiene menos de tres años</h3>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.6rem 0 0.6rem;color:#3f3a38">Si el niño tiene menos de tres años</h3>
       <p>Conviene el de 40 cm y un personaje de cara simple. Milo y Mimi tienen ojos bordados y orejas largas, así que la atención del niño se va a la cara, que es lo que reconoce a esa edad. Bubu, con su expresión de mono, genera más risa que calma: es el que eligen los adultos para regalar en un baby shower, no siempre el que el bebé abraza primero.</p>
 
-      <h3>Si ya tiene edad de elegir</h3>
+      <h3 style="font-size:1.15rem;font-weight:700;margin:1.6rem 0 0.6rem;color:#3f3a38">Si ya tiene edad de elegir</h3>
       <p>A partir de los cinco años, la mejor jugada es dejar que el niño escoja el personaje y que el adulto fije la talla. Un niño que eligió a Mimi va a cuidarla más que uno que recibió un peluche bonito pero ajeno. Y si duda entre dos, el de 60 cm es el que menos se equivoca: no es tan pequeño como para aburrir ni tan grande como para estorbar.</p>
 
       <h2>Precio: lo que cuesta cada talla</h2>
