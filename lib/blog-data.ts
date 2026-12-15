@@ -128,7 +128,7 @@ export const blogPosts: BlogPost[] = [
       <p>Los precios se mueven según cantidad, tamaño y empaque, así que se cotizan: no hay una tarifa única. Lo que sí es fijo es el proceso: se envía la cotización el mismo día, se aprueba el diseño con una muestra y después se produce. En <a href="/ventas-al-mayor">ventas al mayor</a> están las condiciones para tiendas y distribuidores, que son distintas a las de un pedido corporativo.</p>
 
       <h2>Cuánto tarda en llegar a Medellín</h2>
-      <p>Despachamos desde Cúcuta a Medellín y el Valle de Aburrá en 3 a 5 días hábiles por Interrapidísimo o Servientrega. El envío es gratis desde $500.000 pesos; por debajo de ese monto se cotiza según la ciudad y el peso. Los detalles están en <a href="/envios">envíos y transportadoras</a> y en la página de <a href="/ciudad/medellin">peluches y regalos en Medellín</a>.</p>
+      <p>Despachamos desde Cúcuta a Medellín y el Valle de Aburrá en 3 a 5 días hábiles por Interrapidísimo o Servientrega. El envío se cotiza según la ciudad y el peso, y se suma al total del pedido. Los detalles están en <a href="/envios">envíos y transportadoras</a> y en la página de <a href="/ciudad/medellin">peluches y regalos en Medellín</a>.</p>
       <p>Lo importante para diciembre: el tiempo de producción corre aparte del tiempo de transporte. Un pedido corporativo con logo no se produce el mismo día que se aprueba. Si la entrega es para la última semana del año, el pedido tiene que estar aprobado con semanas de margen, no días.</p>
 
       <h2>Qué necesitamos de la empresa para cotizar</h2>
