@@ -21,6 +21,8 @@ const footerLinks = {
     { name: "Llaveros", href: "/llaveros" },
     { name: "Ropa", href: "/ropa" },
     { name: "Floristeria", href: "/floristeria" },
+    { name: "Sorpresas", href: "/sorpresas" },
+    { name: "Ramos y Arreglos", href: "/arreglos" },
   ],
   empresa: [
     { name: "Nosotros", href: "/nosotros" },
@@ -153,6 +155,8 @@ export function Footer() {
                 ["Caracas", "caracas"], ["Maracaibo", "maracaibo"], ["Valencia", "valencia"],
                 ["Maracay", "maracay"], ["Margarita", "margarita"], ["Mérida", "merida"],
                 ["San Cristóbal", "san-cristobal"], ["Rubio", "rubio"], ["Trujillo", "trujillo"],
+                ["Miami", "miami"], ["Houston", "houston"], ["Austin", "austin"],
+                ["Nueva York", "nueva-york"], ["Denver", "denver"], ["Dallas", "dallas"],
               ].map(([name, slug]) => (
                 <li key={slug}>
                   <Link href={`/ciudad/${slug}`} className="text-card/60 hover:text-primary text-sm transition-colors">{name}</Link>
