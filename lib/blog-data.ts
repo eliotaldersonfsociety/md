@@ -15,6 +15,86 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "peluches-valencia-milo-mimi-bubu-edad",
+    title: "Milo, Mimi o Bubu: qué peluche elegir según la edad",
+    description: "En Valencia y toda Venezuela: cómo elegir entre Milo, Mimi y Bubu según la edad del niño, qué talla conviene y cuánto tarda el envío.",
+    content: `
+      <p>En Valencia hay una escena que se repite cada diciembre y cada cumpleaños: el niño entra a la tienda, ve tres peluches en fila y elige por impulso. El adulto, en cambio, tiene que decidir con otras reglas: que aguante el uso, que la talla tenga sentido para la edad y que el regalo no se quede en un rincón a la semana siguiente. Los tres peluches clásicos de la fábrica, Milo, Mimi y Bubu, se parecen en lo importante (felpa suave, relleno antialérgico, costuras reforzadas) y se diferencian en carácter. Esta guía es para elegir personaje y talla sin adivinar.</p>
+
+      <h2>Los tres personajes, uno por uno</h2>
+      <p><strong>Milo</strong> es el gato. El <a href="/peluches/peluche-milo-gato">Peluche Milo Gato</a> tiene ojos expresivos y orejas largas, y está hecho con felpa ultrasónica blanda. Es el que suele elegir un niño que ya tiene un peluche favorito y busca uno parecido para la casa de la abuela o para el colegio.</p>
+      <p><strong>Mimi</strong> es la gata. La <a href="/peluches/peluche-mimi-gata">Peluche Mimi Gata</a> comparte las orejas largas con Milo, pero su rasgo son los ojos brillantes y una felpa de tacto más parejo. Funciona muy bien como primer peluche "de nombre propio": el niño la bautiza y la trata como parte de la familia.</p>
+      <p><strong>Bubu</strong> es el mono. El <a href="/peluches/peluche-bubu-mono">Peluche Bubu Mono</a> tiene expresión divertida y patas flexibles, y es el que la fábrica recomienda para baby shower. Si el regalo es para una mamá que todavía no sabe qué le va a gustar al bebé, Bubu es la apuesta segura.</p>
+
+      <h2>Qué talla conviene según la edad</h2>
+      <p>La talla manda más que el personaje. Un peluche demasiado grande para un niño de dos años termina en el clóset; uno demasiado pequeño para uno de ocho se pierde entre los juguetes. Esta es la tabla que usamos en la fábrica cuando nos preguntan por WhatsApp:</p>
+      <table style="width:100%;border-collapse:collapse;margin:1.5rem 0;font-size:0.95rem">
+        <thead>
+          <tr style="background:#fdf2f8">
+            <th style="text-align:left;padding:0.6rem;border-bottom:2px solid #f9a8d4">Edad</th>
+            <th style="text-align:left;padding:0.6rem;border-bottom:2px solid #f9a8d4">Talla</th>
+            <th style="text-align:left;padding:0.6rem;border-bottom:2px solid #f9a8d4">Por qué</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:0.6rem;border-bottom:1px solid #f3e8ee">0 a 2 años</td>
+            <td style="padding:0.6rem;border-bottom:1px solid #f3e8ee">40 cm</td>
+            <td style="padding:0.6rem;border-bottom:1px solid #f3e8ee">Se carga con una mano y cabe en la cuna o en el coche.</td>
+          </tr>
+          <tr>
+            <td style="padding:0.6rem;border-bottom:1px solid #f3e8ee">3 a 5 años</td>
+            <td style="padding:0.6rem;border-bottom:1px solid #f3e8ee">40 cm o 60 cm</td>
+            <td style="padding:0.6rem;border-bottom:1px solid #f3e8ee">El de 40 viaja al jardín; el de 60 ya se abraza con los dos brazos.</td>
+          </tr>
+          <tr>
+            <td style="padding:0.6rem;border-bottom:1px solid #f3e8ee">6 a 8 años</td>
+            <td style="padding:0.6rem;border-bottom:1px solid #f3e8ee">60 cm</td>
+            <td style="padding:0.6rem;border-bottom:1px solid #f3e8ee">Es la edad en que el peluche pasa a ser decoración del cuarto y compañero de lectura.</td>
+          </tr>
+          <tr>
+            <td style="padding:0.6rem">9 años o más</td>
+            <td style="padding:0.6rem">1 metro</td>
+            <td style="padding:0.6rem">El regalo que se recuerda: ocupa la cama y sale en todas las fotos.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Si el niño tiene menos de tres años</h3>
+      <p>Conviene el de 40 cm y un personaje de cara simple. Milo y Mimi tienen ojos bordados y orejas largas, así que la atención del niño se va a la cara, que es lo que reconoce a esa edad. Bubu, con su expresión de mono, genera más risa que calma: es el que eligen los adultos para regalar en un baby shower, no siempre el que el bebé abraza primero.</p>
+
+      <h3>Si ya tiene edad de elegir</h3>
+      <p>A partir de los cinco años, la mejor jugada es dejar que el niño escoja el personaje y que el adulto fije la talla. Un niño que eligió a Mimi va a cuidarla más que uno que recibió un peluche bonito pero ajeno. Y si duda entre dos, el de 60 cm es el que menos se equivoca: no es tan pequeño como para aburrir ni tan grande como para estorbar.</p>
+
+      <h2>Precio: lo que cuesta cada talla</h2>
+      <p>Los tres personajes comparten escalera de precios, así que la decisión no cambia por costo entre Milo, Mimi y Bubu. Como referencia, el de 40 cm arranca desde $45.000, el de 60 cm está alrededor de $65.000 y el de un metro llega hasta $115.000. Los precios se mueven con el catálogo, por eso conviene confirmarlos al momento de pedir y no guiarse por una publicación vieja.</p>
+      <p>Si el presupuesto es el límite, hay dos caminos que no sacrifican calidad: bajar una talla (un 60 cm sigue siendo un regalo grande) o mirar los <a href="/peluches-gigantes">peluches gigantes</a> solo cuando la ocasión justifica el de un metro.</p>
+
+      <h2>El envío a Valencia</h2>
+      <p>Valencia se despacha por MRW y el trayecto desde Cúcuta está entre 5 y 10 días hábiles, según la transportadora y la dirección. El flete se cotiza por ciudad y se suma al total del pedido, así que el número final depende de dónde se entrega: no es lo mismo el centro de Valencia que una urbanización en las afueras. En <a href="/envios">envíos</a> están las transportadoras y los tiempos por país, y en <a href="/ciudad/valencia">peluches en Valencia</a> lo que se entrega en la ciudad.</p>
+      <p>Para diciembre, la cuenta es simple: si el regalo tiene que estar el 24, el pedido debería salir con margen suficiente para los diez días hábiles más el tiempo de la transportadora en temporada alta. Pedir el 20 de diciembre un peluche que tarda diez días es pedirlo para Año Nuevo.</p>
+
+      <h2>Antes de entregarlo: lavado y cuidado</h2>
+      <p>Los tres se lavan a mano con agua fría y jabón suave, y se secan al aire lejos del sol directo. Nada de secadora: el calor apelmaza el relleno y el peluche pierde la forma que lo hace abrazable. En <a href="/blog/como-cuidar-lavar-peluche">cómo cuidar y lavar un peluche</a> está el paso a paso completo, incluido qué hacer con una mancha de chocolate.</p>
+
+      <h2>Un detalle que casi nadie pregunta</h2>
+      <p>El nombre importa más de lo que parece. Milo, Mimi y Bubu suenan a personaje, no a producto, y eso hace que el niño los trate distinto: un peluche con nombre se presenta, se corrige y se extravía con drama. Si el regalo es para un sobrino o un nieto, decirle el nombre del peluche al entregarlo vale más que el empaque.</p>
+
+      <h2>Cómo pedirlo</h2>
+      <p>Escríbenos por WhatsApp al <a href="https://wa.me/573112814787">+57 311 281 4787</a> o al <a href="https://wa.me/584221782843">+58 422 178 2843</a> con el personaje, la talla y la ciudad. Te confirmamos disponibilidad y precio del día el mismo día, y si la fecha aprieta te decimos con franqueza si alcanza o no. Si todavía dudas de la talla, en <a href="/blog/como-elegir-tamano-peluche-regalar">cómo elegir el tamaño de un peluche para regalar</a> hay una guía más larga, y en <a href="/peluches">todos los peluches</a> está el catálogo completo con las medidas.</p>
+    `,
+    image: "/images/arreglos/peluches/1.webp",
+    category: "Peluches",
+    date: "2026-12-15",
+    author: "Fábrica de Peluches",
+    relatedProducts: [
+      { name: "Peluche Milo Gato", href: "/peluches/peluche-milo-gato" },
+      { name: "Peluche Mimi Gata", href: "/peluches/peluche-mimi-gata" },
+      { name: "Peluche Bubu Mono", href: "/peluches/peluche-bubu-mono" },
+      { name: "Peluches en Valencia", href: "/ciudad/valencia" },
+    ],
+  },
+  {
     slug: "llaveros-regalos-empresa-medellin",
     title: "Llaveros de Peluche para Regalos de Empresa en Medellín",
     description: "Regalos de empresa en Medellín con llaveros de peluche personalizados: mínimos, logo, empaque y entrega en 3 a 5 días hábiles. Cotiza por WhatsApp.",
