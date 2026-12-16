@@ -58,6 +58,8 @@ export const cities: City[] = [
   { name: 'Puerto Ayacucho', slug: 'puerto-ayacucho', country: 'venezuela', state: 'Amazonas' },
   { name: 'San Antonio del Táchira', slug: 'san-antonio-del-tachira', country: 'venezuela', state: 'Táchira' },
   { name: 'Rubio', slug: 'rubio', country: 'venezuela', state: 'Táchira' },
+  { name: 'Capacho', slug: 'capacho', country: 'venezuela', state: 'Táchira' },
+  { name: 'Táchira', slug: 'tachira', country: 'venezuela', state: 'Táchira' },
 
   // Estados Unidos: compradores de la diáspora que envían el regalo a Venezuela.
   { name: 'Miami', slug: 'miami', country: 'estados-unidos', state: 'Florida' },
