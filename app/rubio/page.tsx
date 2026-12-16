@@ -9,7 +9,9 @@ import { MapPin, Phone, MessageCircle, Package, Truck, Star } from "lucide-react
 export const metadata: Metadata = {
   title: "Peluches en Rubio",
   description: "Fábrica de peluches y regalos personalizados en Rubio, Táchira, Venezuela. Cojines, cervicales, llaveros y más. Envíos locales y nacionales.",
-  canonical: "/rubio",
+  // La ficha de ciudad trae el contenido completo: esta pagina apunta ahi para no
+  // competir con ella en Google.
+  canonical: "/ciudad/rubio",
 }
 
 export default function RubioPage() {
