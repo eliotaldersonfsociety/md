@@ -314,4 +314,136 @@ export const restCityContent: Record<string, CityContent> = {
     ],
     nearby: ["san-cristobal", "rubio", "cucuta"],
   },
+
+  capacho: {
+    title: "Peluches en Capacho, Táchira: entrega en el municipio Independencia",
+    description:
+      "Peluches, cojines y regalos personalizados en Capacho Nuevo y Capacho Viejo. Entrega coordinada en el municipio Independencia y despacho a todo el Táchira por MRW.",
+    h1: "Peluches y regalos en Capacho, Táchira",
+    lead: "Capacho Nuevo está a minutos de San Cristóbal y a un paso de la frontera: por eso aquí el pedido se coordina por WhatsApp, sin esperar transportadora.",
+    intro: [
+      "Capacho es el municipio Independencia del Táchira, con Capacho Nuevo como capital y Capacho Viejo al lado, en el municipio Libertad. Está a 1.285 metros sobre el nivel del mar, en plena cordillera, y el área metropolitana de San Cristóbal queda a pocos minutos: Peribeca a 3,5 km y Palmira a 9,1 km. Por eso el pedido se puede coordinar en la zona sin depender de una transportadora, y lo que va al resto del estado sale por MRW con guía.",
+      "Los pedidos de Capacho se parecen a los del resto del Táchira: peluches para cumpleaños y baby showers, cojines con mensaje para el Día de la Madre y Amor y Amistad, y detalles para grados. También atendemos tiendas y revendedores del municipio con precio al por mayor, que recogen en Rubio o reciben en su local.",
+    ],
+    zones: {
+      title: "Zonas donde entregamos en Capacho",
+      items: ["Capacho Nuevo (casco central)", "Capacho Viejo", "Peribeca", "Palmira", "Resto del municipio Independencia", "Área metropolitana de San Cristóbal"],
+      note: "En Capacho y en el área metropolitana de San Cristóbal coordinamos la entrega directo por WhatsApp, sin costo de transportadora.",
+    },
+    delivery: {
+      title: "Cómo llega el pedido a Capacho",
+      points: [
+        "Capacho Nuevo y Capacho Viejo: entrega coordinada por WhatsApp.",
+        "Peribeca, Palmira y el resto del municipio: acordamos punto y hora.",
+        "Resto del Táchira: MRW, Zoom o Tealca desde Cúcuta, con número de guía.",
+        "También puedes retirar en la sucursal de Rubio o en la fábrica de Cúcuta.",
+      ],
+      note: "El envío se cotiza según la ciudad y se suma al total del pedido.",
+    },
+    angles: [
+      {
+        title: "Peluches de 40 cm a 1 metro",
+        text: "Los mismos tamaños y precios que en el resto del catálogo, con entrega en Capacho.",
+        href: "/peluches",
+        cta: "Ver peluches",
+      },
+      {
+        title: "Cojines con mensaje",
+        text: "Para cumpleaños, Día de la Madre y Amor y Amistad, con el texto que elijas.",
+        href: "/cojines",
+        cta: "Ver cojines",
+      },
+      {
+        title: "Precio al por mayor",
+        text: "Para tiendas y revendedores del municipio Independencia y de todo el Táchira.",
+        href: "/ventas-al-mayor",
+        cta: "Ver ventas al mayor",
+      },
+    ],
+    faqs: [
+      {
+        q: "¿Entregan a domicilio en Capacho?",
+        a: "Sí. En Capacho Nuevo, Capacho Viejo y el resto del municipio Independencia coordinamos la entrega por WhatsApp, sin transportadora.",
+      },
+      {
+        q: "¿Cuánto tarda un pedido a Capacho?",
+        a: "En la zona se coordina en pocos días según disponibilidad del modelo. Si el peluche hay que pedirlo a la fábrica de Cúcuta, se avisa la fecha antes de confirmar.",
+      },
+      {
+        q: "¿Puedo retirar en vez de esperar la entrega?",
+        a: "Sí, en la sucursal de Rubio o en la fábrica de Cúcuta. Escribes primero por WhatsApp y confirmamos disponibilidad y hora.",
+      },
+      {
+        q: "¿Venden al por mayor en Capacho?",
+        a: "Sí, con lista al por mayor por volumen, para tiendas y revendedores del municipio.",
+      },
+    ],
+    nearby: ["san-cristobal", "rubio", "san-antonio-del-tachira"],
+  },
+
+  tachira: {
+    title: "Peluches en el Táchira: entrega en todo el estado",
+    description:
+      "Peluches, cojines y regalos personalizados para todo el Táchira: entrega coordinada en San Cristóbal, Rubio y Capacho, y despacho por MRW a los 29 municipios.",
+    h1: "Peluches y regalos para todo el Táchira",
+    lead: "El Táchira es nuestra casa: fábrica en Cúcuta, sucursal en Rubio y entrega coordinada en el área metropolitana de San Cristóbal.",
+    intro: [
+      "El Táchira es un estado de la región andina de Venezuela, con San Cristóbal como capital y 29 municipios. Limita al oeste con el departamento colombiano de Norte de Santander, y esa frontera es lo que hace corto el camino de un pedido: la fábrica está en Cúcuta, del otro lado.",
+      "Desde ahí sale lo que se entrega en el área metropolitana de San Cristóbal y en Rubio, y lo que se despacha por MRW, Zoom o Tealca al resto del estado. Para tiendas y revendedores hay lista al por mayor con retiro en Rubio o entrega en el local.",
+    ],
+    zones: {
+      title: "Zonas del Táchira donde entregamos",
+      items: ["San Cristóbal y su área metropolitana", "Rubio (sucursal)", "Capacho Nuevo y Capacho Viejo", "San Antonio del Táchira y Ureña", "Táriba y Cordero", "La Grita, Colón y el resto de los municipios"],
+      note: "Fuera del área metropolitana el pedido va por transportadora, con número de guía para seguirlo.",
+    },
+    delivery: {
+      title: "Entrega en el estado",
+      points: [
+        "Área metropolitana de San Cristóbal: entrega coordinada por WhatsApp.",
+        "Rubio: retiro en la sucursal o entrega local.",
+        "Resto del estado: MRW, Zoom o Tealca desde Cúcuta.",
+        "Desde Cúcuta también puedes retirar en la fábrica si cruzas la frontera.",
+      ],
+      note: "El envío se cotiza según la ciudad y se suma al total; conviene pedirlo con días de anticipación en temporada.",
+    },
+    angles: [
+      {
+        title: "Peluches de 40 cm a 1 metro",
+        text: "El catálogo completo, con entrega en el Táchira y precio al por mayor para tiendas.",
+        href: "/peluches",
+        cta: "Ver peluches",
+      },
+      {
+        title: "Ventas al mayor en el Táchira",
+        text: "Para revendedores de San Cristóbal, Rubio, Capacho y San Antonio.",
+        href: "/ventas-al-mayor",
+        cta: "Ver ventas al mayor",
+      },
+      {
+        title: "Envíos y transportadoras",
+        text: "Tiempos reales por transportadora y qué pasa si el pedido va al interior.",
+        href: "/envios",
+        cta: "Ver envíos",
+      },
+    ],
+    faqs: [
+      {
+        q: "¿A qué ciudades del Táchira entregan?",
+        a: "A todo el estado: entrega coordinada en San Cristóbal y su área metropolitana, retiro en la sucursal de Rubio, y despacho por transportadora a los demás municipios.",
+      },
+      {
+        q: "¿Cuánto tarda el envío dentro del Táchira?",
+        a: "En el área metropolitana se coordina por WhatsApp en pocos días. Por transportadora desde Cúcuta, el plazo habitual es de 5 a 10 días hábiles según la empresa y la ruta.",
+      },
+      {
+        q: "¿Tienen sucursal en el estado?",
+        a: "Sí, en Rubio. Allí puedes retirar tu pedido o coordinar la entrega en la zona.",
+      },
+      {
+        q: "¿Venden al por mayor a tiendas del Táchira?",
+        a: "Sí. Hay lista al por mayor por volumen, con retiro en Rubio o entrega en tu local.",
+      },
+    ],
+    nearby: ["san-cristobal", "rubio", "capacho", "san-antonio-del-tachira", "cucuta"],
+  },
 }
