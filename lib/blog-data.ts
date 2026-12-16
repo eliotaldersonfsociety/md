@@ -19,6 +19,94 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "cervicales-cali-regalo-trabajo-viaje",
+    title: "Cervicales en Cali: el regalo útil para quien trabaja sentado",
+    description: "Cervicales de peluche con antifaz o sin antifaz: un regalo útil para quien trabaja sentado o viaja. Materiales, precios y envío a Cali.",
+    content: `
+      <p>Hay regalos que se abren, se miran y se guardan en un cajón. Y hay otros que la persona usa todos los días sin acordarse de quién se los dio. El cervical de peluche es de los segundos: es la almohadilla que va en el cuello cuando uno lleva ocho horas frente al computador, cuando sale de viaje en bus, o cuando se duerme en el sofá un domingo. En Cali, donde el trabajo de oficina y el trabajo en casa se mezclan con las visitas al centro, es uno de los detalles que más se repiten de diciembre a enero.</p>
+      <p>Esta guía es para quien quiere regalar algo que de verdad se use: qué es un cervical, qué formatos hay, cómo se cuida y qué tener en cuenta antes de pedirlo con envío a Cali.</p>
+
+      <h2>Qué es un cervical de peluche</h2>
+      <p>Un cervical es una almohada pequeña en forma de herradura o de aro que se apoya en el cuello. La versión de peluche suma dos cosas: la tela exterior es de felpa suave y el relleno mantiene la forma lo suficiente para sostener la cabeza sin apretar. No es un cojín para dormir toda la noche, es un apoyo para ratos largos sentado.</p>
+      <p>En la fábrica se trabaja con tela hipoalergénica, pensada para uso diario y para lavadas frecuentes. Ese es el dato que más preguntan las mamás y los que regalan a un compañero de trabajo: si se puede lavar. Sí se puede, y la tela aguanta el uso sin pelarse.</p>
+
+      <h2>Los dos formatos: con antifaz y sin antifaz</h2>
+      <p>La misma pieza viene en dos versiones, y la diferencia no es solo estética: cambia el uso y cambia el precio.</p>
+      <table style="width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem">
+        <thead>
+          <tr style="background:#f8f5f7;text-align:left">
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Formato</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Para qué sirve</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">A quién le queda mejor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4"><strong>Sin antifaz</strong></td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Sostener el cuello mientras se trabaja, se lee o se ve televisión</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Oficina, escritorio en casa, sala</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4"><strong>Con antifaz</strong></td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Sostener el cuello y tapar los ojos para descansar en un viaje o entre reuniones</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Viajeros, turnos largos, quien duerme siestas cortas</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Si el regalo es para alguien que viaja seguido, el antifaz hace la diferencia: se resuelve el cuello y el sueño en una sola pieza. Si es para el escritorio, el formato sencillo es el que más se usa.</p>
+
+      <h2>Para quién es un buen regalo en Cali</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Quien trabaja sentado todo el día.</strong> Es el caso más común: dolor de cuello al final de la jornada, sobre todo si la silla no es la mejor.</li>
+        <li><strong>Quien viaja por carretera.</strong> De Cali a Bogotá o a la costa son horas de bus; el cervical evita dormir con la cabeza colgando.</li>
+        <li><strong>Quien estudia o hace turnos de noche.</strong> El antifaz permite un descanso corto sin buscar una cama.</li>
+        <li><strong>Un compañero de trabajo o un jefe.</strong> Es un detalle de oficina que no se repite tanto como la taza o el termo, y se percibe como algo pensado.</li>
+      </ul>
+
+      <h2>Cuánto cuesta y cómo elegir</h2>
+      <p>Los cervicales arrancan <strong>desde 15.000 pesos</strong> en la versión sencilla; la versión con antifaz queda por encima, porque lleva más tela y más trabajo. Los precios se mueven por temporada, así que conviene confirmarlos por WhatsApp el día del pedido en lugar de guiarse por una cifra vieja.</p>
+      <p>Hay dos criterios que ayudan a decidir:</p>
+      <ol style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>El uso manda sobre el diseño.</strong> Si la persona viaja, antifaz. Si trabaja sentada, sencillo.</li>
+        <li><strong>El mensaje.</strong> Muchos cervicales se personalizan con una frase bordada o impresa: "para que dejes de dormir en la silla", "te quiero", el nombre del equipo. Es lo que convierte el regalo en algo de esa persona y no en uno más.</li>
+      </ol>
+      <p>Si el regalo es para una empresa o para un grupo de trabajo, se puede pedir por volumen con precio al por mayor: en <a href="/ventas-al-mayor">ventas al mayor</a> está la lista y el mínimo por pedido.</p>
+
+      <h2>Envío a Cali: cuánto tarda</h2>
+      <p>Los pedidos a Cali salen por Interrapidísimo o Servientrega. Los tiempos publicados en la página de <a href="/envios">envíos</a> son:</p>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li>Cúcuta: 2 a 3 días hábiles.</li>
+        <li>Otras ciudades de Colombia, Cali incluida: 3 a 5 días hábiles.</li>
+        <li>Venezuela: 5 a 10 días hábiles según la transportadora.</li>
+      </ul>
+      <p>El envío se cotiza según la ciudad y se suma al total del pedido. Si el regalo es para una fecha exacta, lo práctico es pedirlo con una semana de margen: en diciembre las transportadoras se congestionan y un pedido del 20 puede llegar después del 24.</p>
+
+      <h2>Cómo se cuida</h2>
+      <p>Lavado a mano con agua fría y jabón suave, sin blanqueador, y secado a la sombra. Nada de secadora a temperatura alta: el relleno pierde forma y la felpa se apelmaza. Con eso, un cervical de uso diario aguanta años.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿El cervical sirve para dormir toda la noche?</h3>
+      <p>No es su función. Es un apoyo para ratos largos sentado o para un viaje. Para dormir, lo que corresponde es un cojín o una almohada.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede personalizar con un nombre o una frase?</h3>
+      <p>Sí. Se puede poner una frase corta o el nombre de la persona. Conviene pedirlo antes de confirmar el envío, porque la personalización suma un día de trabajo.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Hacen pedidos para toda una oficina en Cali?</h3>
+      <p>Sí, con precio al por mayor por volumen y un solo despacho a la dirección de la empresa. Para eso se coordina por <a href="/contacto">contacto</a>.</p>
+
+      <h2>Para cerrar</h2>
+      <p>Un cervical no compite con el ramo de flores ni con el peluche gigante en emoción, pero gana en otra cosa: se usa. Si buscas un detalle para alguien que pasa el día sentado o que viaja seguido, en <a href="/cervicales">cervicales</a> están los modelos y los dos formatos. Y si quieres combinarlo con algo más, un <a href="/cojines">cojín con mensaje</a> o un <a href="/peluches">peluche</a> pequeño hacen el paquete sin disparar el presupuesto.</p>
+    `,
+    image: "/images/cervicales/6.webp",
+    category: "Ideas de regalos",
+    date: "2026-12-16",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Cervicales", href: "/cervicales" },
+      { name: "Cojines con mensaje", href: "/cojines" },
+      { name: "Peluches", href: "/peluches" },
+      { name: "Envíos y transportadoras", href: "/envios" },
+    ],
+  },
+  {
     slug: "peluches-valencia-milo-mimi-bubu-edad",
     title: "Milo, Mimi o Bubu: qué peluche elegir según la edad",
     description: "En Valencia y toda Venezuela: cómo elegir entre Milo, Mimi y Bubu según la edad del niño, qué talla conviene y cuánto tarda el envío.",
