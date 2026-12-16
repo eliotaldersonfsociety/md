@@ -21,6 +21,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "cervicales-cali-regalo-trabajo-viaje",
     title: "Cervicales en Cali: el regalo útil para quien trabaja sentado",
+    metaTitle: "Cervicales en Cali: el regalo útil para quien trabaja sentado",
     description: "Cervicales de peluche con antifaz o sin antifaz: un regalo útil para quien trabaja sentado o viaja. Materiales, precios y envío a Cali.",
     content: `
       <p>Hay regalos que se abren, se miran y se guardan en un cajón. Y hay otros que la persona usa todos los días sin acordarse de quién se los dio. El cervical de peluche es de los segundos: es la almohadilla que va en el cuello cuando uno lleva ocho horas frente al computador, cuando sale de viaje en bus, o cuando se duerme en el sofá un domingo. En Cali, donde el trabajo de oficina y el trabajo en casa se mezclan con las visitas al centro, es uno de los detalles que más se repiten de diciembre a enero.</p>
