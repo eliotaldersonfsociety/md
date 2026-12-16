@@ -1,7 +1,11 @@
 export interface BlogPost {
   slug: string
   title: string
+  /** Titulo para la etiqueta <title> cuando tiene que salir sin la marca del sitio. */
+  metaTitle?: string
   description: string
+  /** Preguntas que ya estan respondidas en el texto, para el marcado FAQPage. */
+  faq?: Array<{ q: string; a: string }>
   content: string
   image: string
   category: string
@@ -407,8 +411,27 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "nombres-para-peluches-tiernos",
-    title: "50 Nombres para Peluches Tiernos y Bonitos: Guía Completa",
-    description: "Descubre 50 nombres perfectos para tu peluche. Nombres de oso, gato, conejo, perro y muchos más. Ideal para regalar y consentir.",
+    title: "50 Nombres para Peluches Tiernos y Bonitos (Guía 2026)",
+    metaTitle: "50 Nombres para Peluches Tiernos y Bonitos (Guía 2026)",
+    description: "50 nombres para peluches tiernos con su significado, por tipo (oso, gato, conejo) y por personalidad. Guía rápida para elegir el nombre de tu peluche.",
+    faq: [
+      {
+        q: "¿Cómo elijo el nombre de mi peluche?",
+        a: "Con cinco pasos: mira su personalidad, su apariencia (color, forma y tamaño), la ocasión del regalo, que el nombre sea divertido y que quede personalizado con algo del destinatario. En la guía los cincuenta nombres están agrupados por animal, por estilo y por ocasión.",
+      },
+      {
+        q: "¿Qué nombres le puedo poner a un oso de peluche?",
+        a: "La guía trae diez para osos: Mia, Sam, Polar, Baloo, Ursula, Winnie, Paddington, Corazón, Huguito y Ronroneo. Los de película son los más pedidos y los cortos quedan bien en cualquier tamaño.",
+      },
+      {
+        q: "¿Hay nombres para peluches de gato, conejo o perro?",
+        a: "Sí. Hay una lista para gatos, otra para conejos y otra para perros, además de los animales exóticos y de los nombres románticos, divertidos y religiosos.",
+      },
+      {
+        q: "¿Qué nombre le pongo a un peluche para mi pareja?",
+        a: "En la sección romántica están Amor, Corazón, Besos, Caricias, Rosado, Alma Gemela, Media Luna y Abrazo. En la de Amor y Amistad: Mi Vida, Mi Amor, Amiguito, Compinche y Media Vida.",
+      },
+    ],
     content: `
       <p>Elegir el nombre perfecto para un peluche puede ser todo un reto. Un buen nombre le da personalidad, carácter y un toque único a tu compañero de peluja. En esta guía encontrarás 50 nombres organizados por tipo de animal y estilo, para que elijas el que mejor se adapte a tu peluche.</p>
 
@@ -547,6 +570,16 @@ export const blogPosts: BlogPost[] = [
       <p>
         5. <strong>Personalízalo</strong>: Agrega detalles del destinatario para hacerlo único.
       </p>
+
+      <h2>Preguntas frecuentes sobre nombres para peluches</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cómo elijo el nombre de mi peluche?</h3>
+      <p>Con cinco pasos: mira su personalidad, su apariencia (color, forma y tamaño), la ocasión del regalo, que el nombre sea divertido y que quede personalizado con algo del destinatario. En esta guía los cincuenta nombres están agrupados por animal, por estilo y por ocasión, así que puedes empezar por el grupo que corresponda y quedarte con el que te suene mejor.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Qué nombres le puedo poner a un oso de peluche?</h3>
+      <p>La guía trae diez para osos: <strong>Mia, Sam, Polar, Baloo, Ursula, Winnie, Paddington, Corazón, Huguito y Ronroneo</strong>. Los de película son los más pedidos y los cortos quedan bien en cualquier tamaño, desde el de 40 cm hasta el gigante de 1 metro.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Hay nombres para peluches de gato, conejo o perro?</h3>
+      <p>Sí. Hay una lista para gatos, otra para conejos y otra para perros, además de los animales exóticos y de los nombres románticos, divertidos y religiosos. Cada lista trae el nombre con una frase corta que dice para qué peluche queda.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Qué nombre le pongo a un peluche para mi pareja?</h3>
+      <p>En la sección romántica están <strong>Amor, Corazón, Besos, Caricias, Rosado, Alma Gemela, Media Luna y Abrazo</strong>. En la de Amor y Amistad: <strong>Mi Vida, Mi Amor, Amiguito, Compinche y Media Vida</strong>. Si el peluche va con cojín o con tarjeta, el nombre puede ser el mismo del mensaje.</p>
 
       <h2>Conclusión</h2>
       <p>
