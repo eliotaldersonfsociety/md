@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Calendar, User, Tag, ArrowLeft, MessageCircle } from "lucide-react"
 import { getPostBySlug, getAllPosts } from "@/lib/blog-data"
-import { JsonLd, articleSchema, breadcrumbSchema } from "@/components/json-ld"
+import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from "@/components/json-ld"
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
   return {
     // El layout raíz agrega "| Fábrica de Peluches"; con absolute evitamos el título duplicado.
-    title: { absolute: `${post.title} | Blog | Fábrica de Peluches` },
+    title: { absolute: post.metaTitle ?? `${post.title} | Blog | Fábrica de Peluches` },
     description: post.description,
     canonical: `/blog/${post.slug}`,
     openGraph: {
@@ -66,6 +66,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           url: `https://www.fabricadepeluchesmundodisney.com/blog/${post.slug}`,
         })}
       />
+      {post.faq && post.faq.length > 0 ? <JsonLd data={faqSchema(post.faq)} /> : null}
       <JsonLd
         data={breadcrumbSchema([
           { name: "Inicio", item: "https://www.fabricadepeluchesmundodisney.com/" },
