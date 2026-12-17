@@ -16,6 +16,7 @@ const STATIC_ROUTES: MetadataRoute.Sitemap[0][] = [
   { url: `${BASE_URL}/peluches-gigantes`, changeFrequency: "daily", priority: 0.9 },
   { url: `${BASE_URL}/peluches-orejones`, changeFrequency: "weekly", priority: 0.8 },
   { url: `${BASE_URL}/cojines`, changeFrequency: "daily", priority: 0.9 },
+  { url: `${BASE_URL}/cojines-capibara`, changeFrequency: "weekly", priority: 0.9 },
   { url: `${BASE_URL}/cervicales`, changeFrequency: "daily", priority: 0.8 },
   { url: `${BASE_URL}/llaveros`, changeFrequency: "daily", priority: 0.8 },
   { url: `${BASE_URL}/latas`, changeFrequency: "daily", priority: 0.8 },
