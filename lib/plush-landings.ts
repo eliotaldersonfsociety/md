@@ -68,7 +68,7 @@ export const plushLandings: PlushLanding[] = [
         },
       ],
     },
-    heroImage: "/images/arreglos/peluches/2.webp",
+    heroImage: "/images/peluches/2.webp",
     heroImageAlt: "Peluche Mimi Gata, gatita de felpa verde con moño lila",
     intro: [
       "La Mimi es un personaje nuestro. No es un peluche licenciado ni una copia de una marca conocida: lo diseñamos y lo fabricamos nosotros, y no lo vas a encontrar en otras tiendas.",
@@ -238,7 +238,7 @@ export const plushLandings: PlushLanding[] = [
         },
       ],
     },
-    heroImage: "/images/arreglos/peluches/1.webp",
+    heroImage: "/images/peluches/1.webp",
     heroImageAlt: "Peluche Milo Gato, gato de felpa lila con pantalón rosado",
     intro: [
       "El Milo es un personaje nuestro. No es un peluche licenciado ni una copia de una marca conocida: lo diseñamos y lo fabricamos nosotros, y no lo vas a encontrar en otras tiendas.",
@@ -408,7 +408,7 @@ export const plushLandings: PlushLanding[] = [
         },
       ],
     },
-    heroImage: "/images/arreglos/peluches/3.webp",
+    heroImage: "/images/peluches/3.webp",
     heroImageAlt: "Peluche Bubu Mono, personaje de felpa con camisa morada y pantalón amarillo",
     intro: [
       "El Bubu es un personaje nuestro. No es un peluche licenciado ni una copia de una marca conocida: lo diseñamos y lo fabricamos nosotros, y no lo vas a encontrar en otras tiendas.",
