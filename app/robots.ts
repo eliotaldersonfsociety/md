@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin/", "/checkout/", "/api/", "/_next/static/media/"],
+        disallow: ["/admin/", "/checkout/", "/api/"],
       },
     ],
     sitemap: "https://www.fabricadepeluchesmundodisney.com/sitemap.xml",
