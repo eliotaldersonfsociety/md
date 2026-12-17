@@ -6,7 +6,7 @@ const SITE = "https://www.fabricadepeluchesmundodisney.com"
 export const metadata: Metadata = {
   title: { absolute: "Arreglos de Peluche con Globo en San Cristóbal" },
   description:
-    "Arreglo de peluche con globo, papel y moño para San Cristóbal y todo Táchira. 40 cm 55.000 COP, 60 cm 75.000 COP y 1 metro 125.000 COP, arreglo incluido. Sucursal en Rubio.",
+    "Arreglo de peluche con globo, papel y moño para San Cristóbal y todo Táchira, con pago contra entrega. 40 cm 55.000 COP, 60 cm 75.000 COP y 1 metro 125.000 COP. Sucursal en Rubio.",
   keywords: [
     "arreglos de peluche san cristobal",
     "peluches san cristobal tachira",
@@ -67,7 +67,7 @@ const faq = [
   },
   {
     q: "¿Cómo se entrega en San Cristóbal?",
-    a: "Se despacha por MRW, Zoom o Tealca, y el valor del envío se cotiza según la zona. Si estás en el estado, escríbenos por WhatsApp y te decimos la opción que más te conviene para la fecha que necesitas.",
+    a: "Con MRW o Zoom, las dos transportadoras con las que trabajamos en Táchira, y con pago contra entrega: pagas cuando recibes el arreglo. El valor del envío se cotiza según la zona.",
   },
   {
     q: "¿Se puede retirar en Rubio?",
@@ -79,7 +79,7 @@ const faq = [
   },
   {
     q: "¿Cómo se paga desde Venezuela?",
-    a: "En bolívares, en dólares o en Binance/USDT. Te confirmamos el monto al momento del pedido.",
+    a: "En Táchira puedes pagar contra entrega, cuando recibes el arreglo. Si prefieres pagar antes, se recibe en bolívares, en dólares o en Binance/USDT.",
   },
 ]
 

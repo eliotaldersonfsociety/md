@@ -68,7 +68,18 @@ export default function ArreglosSanCristobal({ faq }: Props) {
                 Táchira sale desde nuestra sucursal de Rubio, así que el pedido no da la vuelta larga.
               </p>
 
-              <div className="mt-5 rounded-xl border border-primary/30 bg-secondary/40 p-4">
+              <div className="mt-5 rounded-xl border-2 border-primary bg-primary/5 p-4">
+                <p className="flex items-center gap-2 text-base font-bold">
+                  <Check className="h-5 w-5 text-primary" />
+                  Contra entrega en Táchira
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Pagas cuando recibes el arreglo, no por adelantado. Se despacha con MRW o Zoom y el pago se
+                  hace al momento de la entrega.
+                </p>
+              </div>
+
+              <div className="mt-3 rounded-xl border border-primary/30 bg-secondary/40 p-4">
                 <p className="flex items-center gap-2 text-sm font-semibold">
                   <MapPin className="h-4 w-4 text-primary" />
                   Sucursal en Rubio, estado Táchira
@@ -118,8 +129,8 @@ export default function ArreglosSanCristobal({ faq }: Props) {
               },
               {
                 icon: Truck,
-                title: "Transportadora a tu zona",
-                text: "MRW, Zoom y Tealca llegan al estado. El valor del envío se cotiza según la zona donde estés.",
+                title: "MRW y Zoom",
+                text: "Son las dos transportadoras con las que trabajamos en Táchira. El valor del envío se cotiza según la zona donde estés.",
               },
               {
                 icon: Clock,
@@ -144,7 +155,7 @@ export default function ArreglosSanCristobal({ faq }: Props) {
           <h2 className="text-2xl font-bold">Para qué se piden estos arreglos en San Cristóbal</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { title: "Cumpleaños", text: "Globo «feliz cumpleaños» o el número de la edad, con el peluche que elijas." },
+              { title: "Cumpleaños", text: "Globo «feliz cumpleaños» o el número de la edad, con el peluche que elijas y pago contra entrega." },
               { title: "Aniversarios", text: "Globo de corazón con «te amo» o «te quiero», en 40 cm o 60 cm." },
               { title: "Graduaciones", text: "Globo de estrella con «felicitaciones», para bachilleres y universitarios." },
               { title: "Detalles sin motivo", text: "El arreglo de 40 cm es el que más se manda cuando no hay fecha especial." },
