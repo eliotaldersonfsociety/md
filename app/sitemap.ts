@@ -52,6 +52,7 @@ const STATIC_ROUTES: MetadataRoute.Sitemap[0][] = [
   { url: `${BASE_URL}/navidad`, changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE_URL}/san-valentin`, changeFrequency: "monthly", priority: 0.7 },
   { url: `${BASE_URL}/envios`, changeFrequency: "monthly", priority: 0.5 },
+  { url: `${BASE_URL}/ofertas`, changeFrequency: "daily", priority: 0.9 },
   { url: `${BASE_URL}/devoluciones`, changeFrequency: "monthly", priority: 0.4 },
   { url: `${BASE_URL}/terminos`, changeFrequency: "monthly", priority: 0.4 },
 ]
@@ -69,7 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ])
 
     for (const category of categories) {
-      if (category.slug === "ofertas") continue // /ofertas devuelve 404
+      if (category.slug === "ofertas") continue // /ofertas ya va en STATIC_ROUTES (pagina de ofertas)
       sitemap.push({
         url: `${BASE_URL}/${category.slug}`,
         changeFrequency: "daily",
