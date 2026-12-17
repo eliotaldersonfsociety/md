@@ -21,9 +21,9 @@ const products = [
     reviews: 32,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -36,9 +36,9 @@ const products = [
     reviews: 28,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 12 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 12 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -50,9 +50,9 @@ const products = [
     reviews: 22,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -65,9 +65,9 @@ const products = [
     reviews: 19,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 12 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 12 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -79,9 +79,9 @@ const products = [
     reviews: 25,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -94,9 +94,9 @@ const products = [
     reviews: 18,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 12 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 12 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -108,9 +108,9 @@ const products = [
     reviews: 20,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -123,9 +123,9 @@ const products = [
     reviews: 16,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 12 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 12 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -137,9 +137,9 @@ const products = [
     reviews: 21,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -152,9 +152,9 @@ const products = [
     reviews: 17,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 12 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 12 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -166,9 +166,9 @@ const products = [
     reviews: 23,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -181,9 +181,9 @@ const products = [
     reviews: 15,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 12 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 12 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -195,9 +195,9 @@ const products = [
     reviews: 19,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -210,9 +210,9 @@ const products = [
     reviews: 14,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 12 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 12 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -224,9 +224,9 @@ const products = [
     reviews: 24,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -239,9 +239,9 @@ const products = [
     reviews: 27,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -253,9 +253,9 @@ const products = [
     reviews: 20,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -268,9 +268,9 @@ const products = [
     reviews: 16,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 12 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 12 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -282,9 +282,9 @@ const products = [
     reviews: 22,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -297,9 +297,9 @@ const products = [
     reviews: 17,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 12 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 12 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -311,9 +311,9 @@ const products = [
     reviews: 30,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
   {
@@ -326,9 +326,9 @@ const products = [
     reviews: 29,
     features: FEATURES,
     variants: [
-      { id: "v1", label: "Peluche #2 - 40cm", price: 50000, wholesalePrice: 25000, stock: 10 },
-      { id: "v2", label: "Peluche #3 - 60cm", price: 70000, wholesalePrice: 40000, stock: 8 },
-      { id: "v3", label: "Peluche #4 - 100cm", price: 115000, wholesalePrice: 60000, stock: 5 },
+      { id: "v1", label: "Peluche #2 - 40cm", price: 55000, wholesalePrice: 25000, stock: 10 },
+      { id: "v2", label: "Peluche #3 - 60cm", price: 75000, wholesalePrice: 40000, stock: 8 },
+      { id: "v3", label: "Peluche #4 - 100cm", price: 125000, wholesalePrice: 60000, stock: 5 },
     ]
   },
 ]
