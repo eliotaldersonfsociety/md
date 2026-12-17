@@ -19,6 +19,167 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "peluche-para-bebe-recien-nacido-cual-elegir",
+    title: "Peluche para bebé recién nacido: cuál sí y cuál esperar",
+    metaTitle: "Peluche para bebé recién nacido: cuál sí y cuál esperar",
+    description: "Qué peluche sí se le puede regalar a un recién nacido: tela hipoalergénica, sin partes sueltas, 40 cm y lavable. Cuál esperar y desde cuándo usarlo.",
+    content: `
+      <p><strong>Para un recién nacido, el peluche que sirve es el de 40 cm, con tela hipoalergénica, sin ojos ni piezas de plástico que se puedan soltar, y lavable.</strong> Cuesta 45.000 pesos y se usa para decorar la habitación o para la foto, no dentro de la cuna mientras el bebé duerme. El de 60 cm y el de un metro son para más adelante: hoy solo ocupan espacio.</p>
+
+      <h2>Lo primero es la seguridad, no el tamaño</h2>
+      <p>Un peluche para un bebé tiene que cumplir tres cosas: que no haya nada que se despegue (ojos, nariz, botones, cintas sueltas), que la tela no irrite la piel y que se pueda lavar seguido, porque todo lo que entra a una casa con recién nacido se lava. Los peluches de la fábrica llevan relleno antialérgico y tela hipoalergénica, y se lavan a mano con agua fría.</p>
+      <p>Y una regla que no depende del peluche: dentro de la cuna, mientras el bebé duerme, no va nada blando. El peluche se usa en la habitación, en el coche o en brazos, con un adulto mirando.</p>
+
+      <h2>Qué tamaño pedir</h2>
+      <table style="width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem">
+        <thead>
+          <tr style="background:#f8f5f7;text-align:left">
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Tamaño</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Precio</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Para qué momento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">40 cm</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">45.000 COP / US$12</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Recién nacido: decoración, foto y primer peluche</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">60 cm</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">65.000 COP / US$18</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Desde que gatea y lo puede abrazar</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">1 metro</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">115.000 COP / US$30</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Cuando ya camina; es el que se queda años en la cama</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>El de 40 cm es el que más se regala en un nacimiento porque cabe en la canastilla y en la foto del primer mes. En <a href="/peluches">el catálogo de peluches</a> están todos los modelos con los tres tamaños.</p>
+
+      <h2>Qué regalar junto</h2>
+      <p>El peluche solo queda corto en un nacimiento. Lo que funciona es el conjunto: un cojín con el nombre bordado, un llavero de peluche para la pañalera y el peluche de 40 cm. En <a href="/baby-shower">baby shower y nacimientos</a> está la selección pensada para esa fecha, y los <a href="/cojines">cojines con mensaje</a> se hacen con el nombre o la fecha.</p>
+
+      <h2>Cómo se lava</h2>
+      <p>A mano, con agua fría y jabón suave, sin blanqueador, y secado a la sombra. Nada de secadora caliente: el relleno pierde forma. Un peluche de bebé se lava cada vez que se ensucia, así que conviene tener dos: uno en uso y otro limpio.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Desde qué edad se le puede dar un peluche a un bebé?</h3>
+      <p>Para decorar y para la foto, desde el primer día. Para que lo tenga en la mano sin supervisión, cuando ya se sienta solo y puede sostenerlo, cerca de los seis meses.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede lavar?</h3>
+      <p>Sí, a mano con agua fría y jabón suave. No va a la lavadora con centrifugado fuerte ni a la secadora caliente.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuál es el tamaño seguro para un recién nacido?</h3>
+      <p>El de 40 cm, y siempre fuera de la cuna mientras duerme. Los grandes son para cuando el niño ya camina.</p>
+    `,
+    image: "/images/arreglos/peluches/2.webp",
+    category: "Ideas de regalos",
+    date: "2026-12-18",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Baby shower y nacimientos", href: "/baby-shower" },
+      { name: "Peluches", href: "/peluches" },
+      { name: "Cojines con mensaje", href: "/cojines" },
+    ],
+  },
+  {
+    slug: "como-envolver-un-peluche-grande",
+    title: "Cómo envolver un peluche grande sin que quede un bulto",
+    metaTitle: "Cómo envolver un peluche grande sin que quede un bulto",
+    description: "Cómo envolver un peluche grande paso a paso: papel, celofán, moño y cuánto material lleva. Sin aplastarlo y sin que se vea como un bulto.",
+    content: `
+      <p><strong>Para envolver un peluche grande hay que envolverlo suelto, con dos vueltas de papel y el globo por fuera, nunca apretado.</strong> Un peluche de 60 cm lleva alrededor de dos pliegos de papel de regalo; uno de un metro, tres o cuatro, o una bolsa de celofán grande. El error que arruina el regalo es comprimirlo: la felpa se marca y queda un bulto que no parece un peluche.</p>
+
+      <h2>Qué necesitas</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li>Papel de regalo (dos pliegos para 60 cm, tres o cuatro para un metro) o celofán transparente.</li>
+        <li>Cinta transparente y cinta de tela para el moño.</li>
+        <li>Una bolsa grande, si el peluche va a viajar.</li>
+        <li>Si lleva globo: el globo metálico inflado y la cinta para atarlo.</li>
+      </ul>
+
+      <h2>Paso a paso</h2>
+      <ol style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li>Si el peluche trae bolsa, sácalo. La bolsa de fábrica se ve como empaque, no como regalo.</li>
+        <li>Pon el papel en el piso, con el peluche encima y la cara hacia arriba: la cara no se cubre.</li>
+        <li>Sube los dos lados del papel y únelos con cinta por detrás, sin apretar. El papel tiene que quedar con aire.</li>
+        <li>Dobla las puntas de arriba y abajo hacia el centro y pégalas. Otra vez: suave.</li>
+        <li>Si va con globo, átalo al peluche con la cinta antes de cerrar el papel, y deja el globo afuera.</li>
+        <li>El moño va en el punto donde se cruzan las cintas, no encima de la cara del peluche.</li>
+      </ol>
+
+      <h2>El truco del celofán</h2>
+      <p>Si quieres que se vea qué es, envuélvelo en celofán transparente en vez de papel. Se ve el peluche, se ve el globo y no hace falta adivinar el regalo. Con un peluche de un metro, el celofán se cierra arriba con un moño grande y queda como una bolsa de feria, que es justo el efecto que se busca.</p>
+
+      <h2>Cuánto material lleva</h2>
+      <p>Un peluche de 40 cm se envuelve con un pliego; el de 60 cm necesita dos; el de un metro, tres o cuatro, o una bolsa de celofán de un metro y medio. Si compras el papel por metros, calcula el doble del alto del peluche en cada dirección.</p>
+
+      <h2>Si prefieres no envolverlo tú</h2>
+      <p>Los arreglos con globo se entregan armados, con papel y moño incluidos: desde 50.000 pesos con peluche de 40 cm y 70.000 con el de 60 cm. Están publicados por ciudad en <a href="/arreglos-peluches-rubio">Rubio</a>, <a href="/arreglos-peluches-san-cristobal">San Cristóbal</a> y <a href="/arreglos-peluches-barquisimeto">Barquisimeto</a>, y el catálogo completo en <a href="/arreglos">arreglos</a>. Si el peluche lo compras suelto, en <a href="/peluches">peluches</a> están los modelos y los tamaños.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuánto papel necesito para uno de un metro?</h3>
+      <p>Tres o cuatro pliegos, o una bolsa de celofán grande. Es mejor que sobre: si falta papel, el peluche queda apretado y se marca.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede envolver con el globo puesto?</h3>
+      <p>Sí, y es lo que se hace: el globo se ata antes y queda por fuera del papel. Si envuelves el globo junto con el peluche, se arruga.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Y si el regalo tiene que viajar?</h3>
+      <p>Entonces no lo envuelvas: va en bolsa, y el papel y el moño van aparte para armarlo al llegar. Así no se aplasta en el camino.</p>
+    `,
+    image: "/images/arreglos/peluches/3.webp",
+    category: "Ideas de regalos",
+    date: "2026-12-18",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Arreglos de peluche con globo en Rubio", href: "/arreglos-peluches-rubio" },
+      { name: "Arreglos", href: "/arreglos" },
+      { name: "Peluches", href: "/peluches" },
+    ],
+  },
+  {
+    slug: "comprar-peluches-al-mayor-venezuela",
+    title: "Comprar peluches al mayor en Venezuela: cómo y desde cuándo",
+    metaTitle: "Comprar peluches al mayor en Venezuela: cómo y desde cuándo",
+    description: "Cómo comprar peluches al mayor en Venezuela: mínimo 100 unidades, cómo se pide la lista de precios, qué modelos rotan y cómo llega el pedido.",
+    content: `
+      <p><strong>Al mayor se compra desde 100 unidades, con una lista de precios distinta a la del detal, y el pedido se arma por WhatsApp modelo por modelo.</strong> No hay un catálogo mayorista publicado con precios: la lista se envía cuando el comprador dice qué quiere y cuánto, porque el precio baja según la mezcla y la cantidad. Lo que sí es fijo es el mínimo y que el despacho se cotiza aparte, según la ciudad.</p>
+
+      <h2>Cómo funciona el precio al mayor</h2>
+      <p>El precio de fábrica por volumen es más bajo que el del detal, y por eso la lista no se publica: cambia con la cantidad y con la mezcla de tamaños. Se pide por <a href="/contacto">contacto</a> o por WhatsApp, se arma la lista con los modelos elegidos y se confirma antes de pagar. La página de <a href="/ventas-al-mayor">ventas al mayor</a> tiene el detalle del proceso y de lo que incluye.</p>
+
+      <h2>Qué modelos rotan más</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Clásicos de 40 y 60 cm.</strong> Son los que se venden solos todo el año: gato, perro, oso, conejo.</li>
+        <li><strong>Orejones.</strong> Los de orejas largas se mueven fuerte en temporada de regalos y en febrero.</li>
+        <li><strong>El de un metro.</strong> Rota menos en cantidad pero deja más margen: es el que se exhibe y el que se vende en una sola unidad.</li>
+        <li><strong>Cojines y cervicales.</strong> No son peluches, pero se venden en el mismo local y suben el ticket promedio.</li>
+      </ul>
+
+      <h2>Cuánto pedir de cada uno</h2>
+      <p>La regla práctica para una tienda de barrio o una floristería: la mitad del pedido en clásicos de 40 y 60 cm, un cuarto en orejones y un cuarto en un metro y cojines. Si es la primera compra, conviene pedir el mínimo y reponer lo que se agote primero: el inventario que sobra es el que se queda seis meses en la estantería.</p>
+
+      <h2>Cómo llega el pedido</h2>
+      <p>El pedido va por transportadora y el costo se cotiza según la ciudad: Interrapidísimo y Servientrega en Colombia (2 a 3 días hábiles en Cúcuta, 3 a 5 en el resto) y MRW en Venezuela (5 a 10 días hábiles). En <a href="/envios">envíos</a> están las transportadoras y los tiempos. Para pedidos grandes conviene avisar con dos semanas de margen antes de la temporada.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Hay un mínimo de compra?</h3>
+      <p>Sí, 100 unidades. Se pueden mezclar modelos y tamaños dentro de ese mínimo.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Los precios al mayor están publicados?</h3>
+      <p>No. La lista se envía por WhatsApp porque el precio depende de la cantidad y de la mezcla. Se confirma antes de pagar.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede revender en otra ciudad?</h3>
+      <p>Sí. Se despacha a cualquier ciudad de Colombia y Venezuela, y el comprador define a qué dirección llega.</p>
+    `,
+    image: "/images/arreglos/peluches/4.webp",
+    category: "Precios y compras",
+    date: "2026-12-18",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Ventas al mayor", href: "/ventas-al-mayor" },
+      { name: "Envíos", href: "/envios" },
+      { name: "Contacto", href: "/contacto" },
+    ],
+  },
+  {
     slug: "que-regalar-24-diciembre-nino-nina",
     title: "Qué regalar el 24 de diciembre a un niño y a una niña",
     metaTitle: "Qué regalar el 24 de diciembre: ideas para niño y niña",
