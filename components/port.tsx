@@ -29,7 +29,7 @@ export function HeroSection() {
               </li>
               <li className="flex items-start gap-2">
                 <span className="text-accent font-bold">•</span>
-                +30 años de experiencia
+                15 años de experiencia
               </li>
             </ul>
           </div>
