@@ -148,6 +148,57 @@ export const blogPosts: BlogPost[] = [
     ],
   },
   {
+    slug: "arreglo-peluche-con-globo-como-se-hace",
+    title: "Arreglo de peluche con globo: cómo se hace y cuánto cuesta",
+    description: "Qué lleva un arreglo de peluche con globo, cómo se arma paso a paso y cuánto cuesta: desde 55.000 con peluche de 40 cm y 75.000 con el de 60.",
+    content: `
+      <p><strong>Un arreglo de peluche con globo lleva cinco cosas: el peluche, un globo metálico, papel de regalo o celofán, un moño y cinta.</strong> Armado en casa cuesta el peluche más el globo y el papel; comprado hecho cuesta desde 55.000 pesos con peluche de 40 cm y 75.000 con el de 60 cm, ya armado y listo para entregar. Abajo está el paso a paso y en qué se va el dinero.</p>
+
+      <h2>Qué lleva</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>El peluche.</strong> 40 cm para un arreglo de escritorio, 60 cm para uno que se vea grande.</li>
+        <li><strong>El globo.</strong> Metálico, no de látex: dura semanas y no se desinfla en el camino.</li>
+        <li><strong>Papel.</strong> Celofán transparente si quieres que el peluche se vea, papel de regalo si va a ser sorpresa.</li>
+        <li><strong>Moño y cinta.</strong> Lo que ata el globo al peluche y cierra el paquete.</li>
+      </ul>
+
+      <h2>Paso a paso, en casa</h2>
+      <ol style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li>Infla el globo metálico y ata el nudo a la cinta del peluche, no al peluche directo: la cinta evita que el globo roce la felpa.</li>
+        <li>Envuelve el peluche con el globo ya puesto, dejando el globo por fuera del papel. Si envuelves todo junto, el globo se arruga.</li>
+        <li>Fija el globo a la base con cinta transparente por detrás, donde no se vea.</li>
+        <li>Cierra con el moño en el punto donde se juntan peluche y globo.</li>
+        <li>Si lleva tarjeta, va pegada por fuera, nunca dentro del papel.</li>
+      </ol>
+      <p>El error más común es apretar el peluche al envolverlo: queda un bulto y la felpa se marca. El papel va suelto, con dos vueltas y no cinco.</p>
+
+      <h2>Cuánto cuesta comprarlo hecho</h2>
+      <p>En la fábrica el arreglo se cobra por el tamaño del peluche que lleva: <strong>desde 55.000 pesos con el de 40 cm y 75.000 con el de 60 cm</strong>, con globo metálico, papel y moño incluidos. Comprarlo por partes cuesta el peluche (45.000 o 65.000), más el globo, el papel y la cinta: la diferencia es de pocos miles y el trabajo de armado corre por tu cuenta.</p>
+      <p>Los arreglos armados están publicados por ciudad, con entrega local: <a href="/arreglos-peluches-rubio">Rubio</a>, <a href="/arreglos-peluches-san-cristobal">San Cristóbal</a> y <a href="/arreglos-peluches-barquisimeto">Barquisimeto</a>. En el resto del país se despacha el arreglo armado por transportadora, y en <a href="/arreglos">arreglos</a> está el catálogo completo.</p>
+
+      <h2>Cómo viaja sin dañarse</h2>
+      <p>El globo metálico se infla y se transporta desinflado cuando el envío es largo: se entrega con la pajilla para inflarlo en destino. El peluche va dentro de una bolsa, no comprimido, y el papel va aparte. Si el arreglo es para el mismo día, se entrega armado y no hace falta desarmarlo.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿El globo viene inflado?</h3>
+      <p>En entrega local sí, armado. En envío a otra ciudad viaja desinflado con la pajilla para inflarlo al recibirlo, porque el globo metálico no soporta el transporte inflado.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuánto dura el globo?</h3>
+      <p>Un globo metálico bien inflado dura semanas. No es como el de látex, que se desinfla en dos días.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede pedir con un peluche de un metro?</h3>
+      <p>Sí, y queda como pieza grande para una fecha especial. El precio se cotiza por WhatsApp porque el de un metro viaja como bulto propio y cambia el envío.</p>
+    `,
+    image: "/images/arreglos/peluches/1.webp",
+    category: "Ideas de regalos",
+    date: "2026-12-17",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Arreglos de peluche con globo en Rubio", href: "/arreglos-peluches-rubio" },
+      { name: "Arreglos de peluche con globo en San Cristóbal", href: "/arreglos-peluches-san-cristobal" },
+      { name: "Arreglos de peluche con globo en Barquisimeto", href: "/arreglos-peluches-barquisimeto" },
+      { name: "Peluches", href: "/peluches" },
+    ],
+  },
+  {
     slug: "cervicales-cali-regalo-trabajo-viaje",
     title: "Cervicales en Cali: el regalo útil para quien trabaja sentado",
     metaTitle: "Cervicales en Cali: el regalo útil para quien trabaja sentado",
