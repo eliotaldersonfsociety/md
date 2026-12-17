@@ -19,6 +19,135 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "cuanto-cuesta-un-peluche-2026",
+    title: "Cuánto cuesta un peluche en 2026: precios por tamaño",
+    metaTitle: "Cuánto cuesta un peluche en 2026: precios por tamaño",
+    description: "Un peluche de 40 cm cuesta 45.000 pesos, el de 60 cm 65.000 y el de 1 metro 115.000. Precios reales 2026 en Colombia y su equivalente en dólares.",
+    content: `
+      <p><strong>Un peluche de 40 cm cuesta 45.000 pesos, el de 60 cm cuesta 65.000 pesos y el de 1 metro cuesta 115.000 pesos.</strong> Esos son los tres precios que hay hoy en la fábrica, sin letra pequeña: el mismo peluche vale lo mismo en la ficha del producto, en la tarjeta del catálogo y en la factura. En Venezuela y fuera de Colombia se paga en dólares: 12, 18 y 30 respectivamente. Debajo está la tabla completa y por qué el de un metro cuesta lo que cuesta.</p>
+
+      <h2>Precios por tamaño, en pesos y en dólares</h2>
+      <table style="width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem">
+        <thead>
+          <tr style="background:#f8f5f7;text-align:left">
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Tamaño</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Precio en pesos</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">En dólares</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Qué representa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">40 cm</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4"><strong>45.000 COP</strong></td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">US$12</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">El de escritorio y el de detalle: cabe en una mochila y se abraza con una mano</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">60 cm</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4"><strong>65.000 COP</strong></td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">US$18</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">El regalo estándar: ocupa una silla y se ve grande sin estorbar</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">1 metro</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4"><strong>115.000 COP</strong></td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">US$30</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">El gigante: ocupa media cama y es el que sale en las fotos</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Los tres tamaños están disponibles en todos los modelos de peluche. En <a href="/peluches">el catálogo de peluches</a> se ve cada modelo con su precio y en <a href="/peluches-gigantes">peluches gigantes</a> están los de un metro.</p>
+
+      <h2>Por qué el de 1 metro cuesta 115.000 y no el triple</h2>
+      <p>Porque el precio no crece con la altura sino con la tela y el relleno. Un peluche de un metro lleva cerca de dos veces y media la tela del de 60 cm, y el relleno sube en la misma proporción. Lo que no sube igual es el trabajo de armado: coser y rematar un modelo grande no lleva tres veces más tiempo que uno mediano.</p>
+      <p>Hay una razón más, práctica: el de un metro no cabe en un bulto normal. Viaja como bulto propio, y eso encarece el despacho, no el peluche. Por eso el envío se cotiza aparte, según la ciudad, y se suma al total del pedido.</p>
+
+      <h2>Qué cambia el precio de un peluche</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>El tamaño.</strong> Es lo que más pesa: 45.000, 65.000 o 115.000.</li>
+        <li><strong>El relleno.</strong> Todos llevan relleno antialérgico; uno más firme aguanta mejor el uso diario.</li>
+        <li><strong>Si es personalizado.</strong> Un cojín con diseño propio cuesta US$35 y un peluche personalizado llega hasta US$100, porque se hace de a uno y no en serie.</li>
+        <li><strong>La cantidad.</strong> Al por mayor el precio baja: se trabaja desde 100 unidades, con lista propia en <a href="/ventas-al-mayor">ventas al mayor</a>.</li>
+      </ul>
+
+      <h2>El envío no está incluido</h2>
+      <p>El precio de la tabla es del peluche. El despacho se cotiza según la ciudad y se suma al total: no hay envío gratis en ninguna compra, porque el costo cambia según la transportadora y la distancia. En <a href="/envios">envíos</a> están las transportadoras y los tiempos: Interrapidísimo y Servientrega en Colombia (2 a 3 días hábiles en Cúcuta, 3 a 5 en el resto), y MRW en Venezuela (5 a 10 días hábiles).</p>
+
+      <h2>Cómo se paga</h2>
+      <p>En Colombia se paga en pesos; en Venezuela y fuera de Colombia, en dólares. El pedido se cierra por WhatsApp con la persona que atiende: se confirma el modelo, el tamaño, la dirección y el valor del envío antes de pagar. Si tienes dudas de qué tamaño pedir, en <a href="/contacto">contacto</a> te responden con el detalle del modelo que te interese.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Por qué en Venezuela se paga en dólares?</h3>
+      <p>Porque la tienda cobra en la moneda del país del visitante: Colombia ve pesos y Venezuela, dólares. El precio en dólares no se recalcula todos los días; es un valor fijo por tamaño.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿El envío está incluido en esos precios?</h3>
+      <p>No. El envío se cotiza por ciudad y se suma al total. Los tiempos y las transportadoras están en la página de envíos.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Hay peluches más baratos que 45.000?</h3>
+      <p>El peluche más económico es el de 40 cm, a 45.000 pesos. Si buscas un detalle de menor valor, están los <a href="/llaveros">llaveros de peluche</a> y los cojines pequeños, que son otro producto.</p>
+    `,
+    image: "/images/arreglos/peluches/1.webp",
+    category: "Precios y compras",
+    date: "2026-12-17",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Peluches", href: "/peluches" },
+      { name: "Peluches gigantes", href: "/peluches-gigantes" },
+      { name: "Ventas al mayor", href: "/ventas-al-mayor" },
+      { name: "Envíos", href: "/envios" },
+    ],
+  },
+  {
+    slug: "que-peluche-regalar-a-un-hombre",
+    title: "Qué peluche regalarle a un hombre (y cuáles no)",
+    description: "Perro, dragón o el del equipo: qué peluches funcionan para regalar a un hombre, en qué tamaño y desde cuánto cuestan. Con modelos reales y precios.",
+    content: `
+      <p><strong>Para regalarle a un hombre funcionan tres tipos: un animal con carácter (perro, dragón, toro), el peluche de su equipo y el que va montado en un arreglo con globo.</strong> El tamaño que mejor cae es el de 60 cm, que se ve como regalo y no como souvenir; el de 40 cm sirve cuando el detalle va acompañado de otra cosa. Los precios arrancan en 45.000 pesos y no cambian por ser para hombre.</p>
+
+      <h2>Por qué el peluche no es solo para mujeres</h2>
+      <p>La idea de que un peluche es regalo de niña se cae sola cuando el peluche es de un perro, un dragón o el escudo del equipo. Lo que cambia no es el objeto, es el modelo: un oso con moño rosa no le dice nada a un hombre de treinta años, y un perro de felpa de 60 cm sí. En la fábrica se venden igual a hombres y mujeres; lo que se elige distinto es el modelo.</p>
+
+      <h2>Los modelos que mejor funcionan</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Perro.</strong> El <a href="/peluches/peluche-max-perro">Peluche Max Perro</a> es el que más se pide para hombres: cara de perro real, no de dibujo, y aguanta el uso.</li>
+        <li><strong>Dragón.</strong> El <a href="/peluches/peluche-drini-dragon">Peluche Drini Dragón</a> funciona para quien juega o le gusta la fantasía, y en un metro queda como pieza de exhibición.</li>
+        <li><strong>El del equipo.</strong> Los peluches con camiseta de fútbol, y los arreglos con globo del color del equipo, son el regalo que menos se equivoca si sabes de qué equipo es.</li>
+        <li><strong>Animal con oficio.</strong> Toro, león, oso polar: los que tienen cara seria en vez de cara tierna.</li>
+      </ul>
+
+      <h2>Qué tamaño elegir</h2>
+      <p>Para un compañero de trabajo o un amigo, 40 cm: 45.000 pesos. Para novio, hermano o papá, 60 cm: 65.000 pesos, que es el que se ve como regalo principal. Para un cumpleaños que tiene que impresionar, un metro: 115.000 pesos. La tabla completa de tamaños está en <a href="/peluches">peluches</a>.</p>
+
+      <h2>Qué acompañarlo</h2>
+      <p>Un peluche solo, para un hombre, a veces sabe a poco. Lo que funciona es el conjunto: el peluche con un globo metálico y una nota escrita a mano, o el arreglo ya armado que incluye globo, papel y moño. En <a href="/arreglos">arreglos</a> están los que se arman con peluche, y en <a href="/floristeria">floristería</a> lo que combina flores con peluche si el regalo va para una pareja.</p>
+      <p>Si el regalo es para una fecha de pareja, el peluche con un cojín del mismo mensaje cierra mejor que dos regalos sueltos.</p>
+
+      <h2>Qué evitar</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li>Los modelos con corazón bordado y lazo, salvo que él lo haya pedido.</li>
+        <li>El tamaño de 40 cm cuando es el regalo principal: se ve pequeño.</li>
+        <li>Personajes de marcas licenciadas: la fábrica no las hace y no se pueden personalizar.</li>
+      </ul>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Un hombre sí usa un peluche?</h3>
+      <p>Sí, sobre todo si el modelo tiene carácter o va con un arreglo. Lo que se guarda en un cajón es el peluche genérico, no el que tiene que ver con él.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuál le regalo a un novio?</h3>
+      <p>Un perro o un dragón de 60 cm, o el arreglo con globo si quieres que se vea en la foto. Con una nota escrita a mano funciona mejor que el peluche solo.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Y a un papá?</h3>
+      <p>Un peluche de su equipo o un animal de cara seria, en 60 cm. Si es para el Día del Padre, el arreglo con globo se percibe más como regalo y menos como juguete.</p>
+    `,
+    image: "/images/arreglos/peluches/7.webp",
+    category: "Ideas de regalos",
+    date: "2026-12-17",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Peluche Max Perro", href: "/peluches/peluche-max-perro" },
+      { name: "Peluche Drini Dragón", href: "/peluches/peluche-drini-dragon" },
+      { name: "Arreglos", href: "/arreglos" },
+      { name: "Peluches", href: "/peluches" },
+    ],
+  },
+  {
     slug: "cervicales-cali-regalo-trabajo-viaje",
     title: "Cervicales en Cali: el regalo útil para quien trabaja sentado",
     metaTitle: "Cervicales en Cali: el regalo útil para quien trabaja sentado",
