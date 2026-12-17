@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Calendar, User, Tag, ArrowLeft, MessageCircle } from "lucide-react"
 import { getPostBySlug, getAllPosts } from "@/lib/blog-data"
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from "@/components/json-ld"
+import PromoCountdown from "@/components/promo-countdown"
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>
@@ -76,6 +77,11 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       />
 
       <article className="py-8">
+        {post.slug === "que-regalar-24-diciembre-nino-nina" && (
+          <div className="container mx-auto px-4 pb-2 max-w-3xl">
+            <PromoCountdown serverNowIso={new Date().toISOString()} />
+          </div>
+        )}
         <div className="container mx-auto px-4 max-w-3xl">
           <nav className="flex items-center gap-2 text-sm text-muted-foreground mb-6">
             <Link href="/" className="hover:text-primary transition-colors">Inicio</Link>

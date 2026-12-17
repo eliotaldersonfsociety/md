@@ -21,6 +21,7 @@ const STATIC_ROUTES: MetadataRoute.Sitemap[0][] = [
   { url: `${BASE_URL}/arreglos-peluches-san-cristobal`, changeFrequency: "weekly", priority: 0.9 },
   { url: `${BASE_URL}/arreglos-peluches-rubio`, changeFrequency: "weekly", priority: 0.9 },
   { url: `${BASE_URL}/peluches-a-domicilio-rubio`, changeFrequency: "weekly", priority: 0.9 },
+  { url: `${BASE_URL}/regalos-24-diciembre`, changeFrequency: "daily", priority: 0.9 },
   { url: `${BASE_URL}/peluches-al-mayor-rubio`, changeFrequency: "weekly", priority: 0.9 },
   { url: `${BASE_URL}/cervicales`, changeFrequency: "daily", priority: 0.8 },
   { url: `${BASE_URL}/llaveros`, changeFrequency: "daily", priority: 0.8 },

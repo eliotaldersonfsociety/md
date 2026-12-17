@@ -271,7 +271,8 @@ export default function CategoryPage({ title, description, products, category, v
       }
       return product.price
     }
-    return variant.price || product.price
+    // Promo 24 dic: la talla de 1 metro se pinta con la fecha de corte de lib/promo-24-diciembre.ts
+    return promoPriceForVariant(variant.label, variant.price || product.price)
   }
 
 const getProductPriceUsd = (product: Product): number | undefined => {

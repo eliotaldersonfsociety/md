@@ -19,6 +19,55 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "que-regalar-24-diciembre-nino-nina",
+    title: "Qué regalar el 24 de diciembre a un niño y a una niña",
+    metaTitle: "Qué regalar el 24 de diciembre: ideas para niño y niña",
+    description: "Qué regalar el 24 de diciembre a un niño y a una niña: peluches de 1 metro en promoción a 80.000 COP hasta el 24, modelos por edad y envío a Colombia y Venezuela.",
+    faq: [
+      { q: "¿Qué regalar el 24 de diciembre a un niño?", a: "Un peluche de 1 metro es el regalo que se ve grande debajo del árbol y no necesita pilas. Para niños que juegan todo el día, el de 60 cm aguanta mejor el uso." },
+      { q: "¿Qué regalar el 24 de diciembre a una niña?", a: "Los peluches de orejas largas y las osas son los que más salen. La gata Mimi y la osa Mia vienen en 1 metro, que es el tamaño que más se pide para la noche del 24." },
+      { q: "¿Hasta cuándo está el peluche de 1 metro a 80.000?", a: "Solo hasta el 24 de diciembre. El 25 el precio vuelve a 115.000 pesos automáticamente." },
+      { q: "¿Se alcanza a pedir para el 24?", a: "Sí, si se pide con margen. El pedido se despacha el mismo día que se confirma el pago: en Colombia por Interrapidísimo o Servientrega, en Venezuela por MRW o Zoom." },
+      { q: "¿Se puede pagar contra entrega?", a: "En Táchira sí. En el resto de Colombia y Venezuela se paga antes de despachar, por Nequi, Daviplata, bolívares, dólares o Binance/USDT." },
+    ],
+    content: `
+      <p>El 24 de diciembre en Colombia y en Venezuela se abre el regalo a la medianoche. Y cuando el regalo es para un niño o una niña, hay una pregunta que se repite en todas las casas: qué comprar que de verdad le guste, que no se dañe a la semana y que se vea grande cuando lo abra.</p>
+      <p>El peluche cumple las tres. No necesita pilas, no tiene piezas que se pierdan y sigue en la cama en marzo. Lo que cambia es el modelo y el tamaño, y de eso trata esta guía.</p>
+
+      <h2>Qué regalar el 24 de diciembre a un niño</h2>
+      <p>Para los niños, lo que funciona son los peluches de animales que se puedan mover: dragones, toros, perros. Se llevan a la cama, se pelean y vuelven. Si el niño es de los que juega con el peluche todo el día, el tamaño de 60 cm es el que mejor aguanta, porque el de 1 metro se vuelve incómodo para cargar.</p>
+      <p>Si el regalo es el grande de la noche del 24, el de 1 metro es el que hace efecto: ocupa media cama y no hay otro paquete igual debajo del árbol.</p>
+
+      <h2>Qué regalar el 24 de diciembre a una niña</h2>
+      <p>En la fábrica los que más salen para niña son los de orejas largas y las osas: la gata Mimi, la osa Mia y la mona Lala. La diferencia con los de niño no es el color, es el modelo: orejas grandes, ojos brillantes y patas gordas.</p>
+      <p>La gata Mimi y la osa Mia también vienen en 1 metro. Es el tamaño que más piden los papás cuando el regalo tiene que verse desde lejos el 24 en la noche.</p>
+
+      <h2>El precio: promoción hasta el 24 de diciembre</h2>
+      <p>Hasta el 24 de diciembre el peluche de 1 metro está en 80.000 pesos. Después de esa fecha vuelve a 115.000, así que el que quiera el grande tiene que pedirlo antes. Los de 40 cm (45.000) y 60 cm (65.000) mantienen su precio.</p>
+      <p>Si entras desde Venezuela o desde otro país, el precio se muestra en dólares. En Colombia, en pesos.</p>
+
+      <h2>Cómo pedirlo y que llegue a tiempo</h2>
+      <p>El pedido se arma y se despacha el mismo día que se confirma el pago. En Colombia sale por Interrapidísimo o Servientrega; en Venezuela, por MRW o Zoom. El envío se cotiza según la ciudad y no va incluido en el precio del peluche.</p>
+      <p>Para Táchira hay pago contra entrega: se paga cuando el peluche llega. Es la forma que más piden allá, porque no hay que pagar por adelantado.</p>
+
+      <h2>Si el regalo tiene que ir presentado</h2>
+      <p>El peluche solo llega con su etiqueta. Si quieres que llegue con globo, papel y moño, se pide como arreglo: cuesta 10.000 pesos más que el peluche suelto y se arma en la fábrica. En Rubio y en San Cristóbal se arma en la sucursal y también se puede pagar contra entrega.</p>
+
+      <h2>Qué no regalar</h2>
+      <p>Peluches con piezas pequeñas pegadas para niños menores de tres años, peluches de marca licenciada comprados sin factura, y peluches que no se puedan lavar. Un peluche que no se lava termina guardado en un rincón, y ahí se pierde el regalo.</p>
+    `,
+    image: "/images/arreglos/peluches/22.webp",
+    category: "Navidad",
+    date: "2026-12-17",
+    author: "Fábrica de Peluches",
+    relatedProducts: [
+      { name: "Regalos para el 24 de diciembre", href: "/regalos-24-diciembre" },
+      { name: "Peluches de 1 metro", href: "/peluches-gigantes" },
+      { name: "Peluches", href: "/peluches" },
+      { name: "Navidad", href: "/navidad" },
+    ],
+  },
+  {
     slug: "cuanto-cuesta-un-peluche-2026",
     title: "Cuánto cuesta un peluche en 2026: precios por tamaño",
     metaTitle: "Cuánto cuesta un peluche en 2026: precios por tamaño",
