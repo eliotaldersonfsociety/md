@@ -13,6 +13,8 @@
 // Zona horaria: la fecha esta en hora de Colombia (-05), que es donde esta la
 // fabrica. En Venezuela (-04) el cambio ocurre a la 1:00 a.m. del 25.
 
+import { seedUsd } from "@/lib/money"
+
 export const PROMO_ONE_METER_COP = 80000
 
 /** Fin de la promo: 25 de diciembre de 2026, 00:00 hora de Colombia. */
@@ -51,4 +53,23 @@ export function promoPriceForVariant(label: string | undefined, cop: number, now
   // incluidos: no entran en la promo.
   if (cop !== ONE_METER_REGULAR_COP) return cop
   return oneMeterPriceCop(now)
+}
+
+/**
+ * Dolar del peluche de 1 metro en promo. Se calcula con la misma equivalencia de
+ * siembra que usa el resto de la tienda (50.000 = 12), la misma que pinta la
+ * pagina /regalos-24-diciembre: 80.000 -> 19. Si no hay promo, o la variante no
+ * es el peluche de 1 metro, devuelve el dolar guardado tal cual.
+ */
+export function promoUsdForVariant(
+  label: string | undefined,
+  cop: number,
+  usd: number | undefined,
+  now: Date = new Date(),
+): number | undefined {
+  const l = String(label || "")
+  const esMetro = /#4/.test(l) || /100\s*cm/i.test(l) || /1\s*metro/i.test(l)
+  if (!esMetro || cop !== ONE_METER_REGULAR_COP) return usd
+  if (!promoActive(now)) return usd
+  return seedUsd(PROMO_ONE_METER_COP)
 }

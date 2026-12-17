@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Select } from "@/components/ui/select"
 import { useCart } from "@/context/cart-context"
-import { promoPriceForVariant } from "@/lib/promo-24-diciembre"
+import { promoPriceForVariant, promoUsdForVariant } from "@/lib/promo-24-diciembre"
 import { useGeolocation, formatPriceCurrency } from "@/lib/geolocation"
 import { WhatsAppModal } from "@/components/whatsapp-modal"
 import { ProductExtra } from "@/components/product-extra"
@@ -89,7 +89,7 @@ export default function ProductPageClient({ product, relatedProducts, productSlu
       ? product.adultVariants
       : product.variants
 
-  const sizeOptions = (currentVariants || []).map((v) => ({ id: v.id, label: v.label, price: promoPriceForVariant(v.label, v.price), priceUsd: v.priceUsd, wholesalePrice: (v as any).wholesalePrice, wholesalePriceUsd: (v as any).wholesalePriceUsd, stock: v.stock }))
+  const sizeOptions = (currentVariants || []).map((v) => ({ id: v.id, label: v.label, price: promoPriceForVariant(v.label, v.price), priceUsd: promoUsdForVariant(v.label, v.price, v.priceUsd), wholesalePrice: (v as any).wholesalePrice, wholesalePriceUsd: (v as any).wholesalePriceUsd, stock: v.stock }))
   const activeVariant = sizeOptions.find(v => v.id === selectedVariant) || sizeOptions[0]
   // La ficha sigue el modo de compra: en mayorista muestra y cobra el precio al
   // por mayor, igual que la tienda. Asi lo que se ve es lo que se cobra.

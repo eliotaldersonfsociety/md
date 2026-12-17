@@ -17,7 +17,7 @@ import { buildProductSlug } from "@/lib/slugify"
 import { allProducts } from "@/lib/products-data"
 import { hasWrongMercadoLibreListing } from "@/lib/pricing"
 import { oneMeterInquiry } from "@/lib/pricing"
-import { promoPriceForVariant } from "@/lib/promo-24-diciembre"
+import { promoPriceForVariant, promoUsdForVariant } from "@/lib/promo-24-diciembre"
 import { JsonLd, itemListSchema, breadcrumbSchema } from "@/components/json-ld"
 
 const fallbackCategoryById = new Map<number, string>()
@@ -279,7 +279,7 @@ export default function CategoryPage({ title, description, products, category, v
 const getProductPriceUsd = (product: Product): number | undefined => {
       const variant = getSelectedVariant(product)
       if (!variant) return product.priceUsd
-      return variant.priceUsd ?? product.priceUsd
+      return promoUsdForVariant(variant.label, variant.price, variant.priceUsd ?? product.priceUsd)
     }
 
 const handleAddToCart = (product: Product) => {
