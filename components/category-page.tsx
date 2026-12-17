@@ -17,6 +17,7 @@ import { buildProductSlug } from "@/lib/slugify"
 import { allProducts } from "@/lib/products-data"
 import { hasWrongMercadoLibreListing } from "@/lib/pricing"
 import { oneMeterInquiry } from "@/lib/pricing"
+import { promoPriceForVariant } from "@/lib/promo-24-diciembre"
 import { JsonLd, itemListSchema, breadcrumbSchema } from "@/components/json-ld"
 
 const fallbackCategoryById = new Map<number, string>()
