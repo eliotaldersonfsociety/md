@@ -17,7 +17,218 @@ export interface BlogPost {
   }>
 }
 
+export interface BlogPost {
+  slug: string
+  title: string
+  /** Titulo para la etiqueta <title> cuando tiene que salir sin la marca del sitio. */
+  metaTitle?: string
+  description: string
+  /** Preguntas que ya estan respondidas en el texto, para el marcado FAQPage. */
+  faq?: Array<{ q: string; a: string }>
+  content: string
+  image: string
+  category: string
+  date: string
+  author: string
+  relatedProducts?: Array<{
+    name: string
+    href: string
+  }>
+}
+
 export const blogPosts: BlogPost[] = [
+  {
+    slug: "tallas-de-peluches-mediano-grande-1-metro",
+    title: "Tallas de peluches: qué es mediano, grande y 1 metro",
+    metaTitle: "Tallas de peluches: qué es mediano, grande y 1 metro",
+    description: "Cuánto mide de verdad un peluche mediano, uno grande y uno de 1 metro, cómo se miden y qué talla sirve para cada edad. Medidas reales de la fábrica.",
+    content: `
+      <p><strong>Mediano es 40 cm, grande es 60 cm y el gigante es 1 metro.</strong> Se miden de pie, de la punta de la cabeza a la planta de los pies, no sentados: un peluche de 60 cm sentado mide bastante menos y por eso mucha gente se lleva una sorpresa al recibirlo. En la fábrica solo se venden esos tres tamaños, y cada uno sirve para una cosa distinta.</p>
+
+      <h2>Las tres tallas, con lo que representan</h2>
+      <table style="width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem">
+        <thead>
+          <tr style="background:#f8f5f7;text-align:left">
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Talla</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Medida real</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Qué ocupa</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Precio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Pequeño / mediano</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">40 cm</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Una mochila, un escritorio, una mano</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">45.000 COP</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Grande</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">60 cm</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Una silla, la mitad de un sofá de dos puestos</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">65.000 COP</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Gigante</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">1 metro</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Media cama de una plaza, un asiento de carro</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">80.000 COP en promoción hasta el 24 de diciembre; después vuelve a 115.000</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Todos los modelos están en los tres tamaños. En <a href="/peluches">peluches</a> se ve cada uno con su precio y en <a href="/peluches-gigantes">peluches gigantes</a> están los de un metro.</p>
+
+      <h2>Cómo se mide un peluche</h2>
+      <p>De pie y de arriba a abajo: desde la coronilla hasta los pies apoyados. Si el peluche está sentado, la medida no vale, porque las piernas quedan dobladas y el número baja. Y si el peluche trae globo o está montado en un arreglo, el globo no cuenta: la talla es la del peluche.</p>
+
+      <h2>Qué talla para qué edad</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Recién nacido y hasta un año:</strong> 40 cm. Es el que cabe en la canastilla y el que se puede lavar seguido.</li>
+        <li><strong>De 2 a 5 años:</strong> 60 cm. Es el tamaño que pueden cargar y abrazar completo.</li>
+        <li><strong>De 6 años en adelante:</strong> el de un metro, que se queda en la cama y aguanta el uso.</li>
+        <li><strong>Para un adulto:</strong> 60 cm si es un detalle, un metro si es el regalo principal.</li>
+      </ul>
+      <p>Si dudas entre dos tallas, la grande casi nunca decepciona; la pequeña, a veces. Para elegir por ocasión y no por medida, el post de <a href="/blog/como-elegir-tamano-peluche-regalar">cómo elegir el tamaño de un peluche</a> va por el otro lado.</p>
+
+      <h2>Cómo elegir sin verlo</h2>
+      <p>Compara con algo que tengas a mano: 40 cm es más o menos el largo de un antebrazo, 60 cm llega a la altura de la cintura de un adulto y un metro es la mitad de una puerta. Con eso y la tabla de arriba no hace falta verlo para saber qué llega.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Un peluche de 60 cm es grande o mediano?</h3>
+      <p>En la fábrica 60 cm es la talla grande. Mediano se llama al de 40 cm y gigante al de un metro.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿La medida incluye las orejas?</h3>
+      <p>No. Se mide el cuerpo de pie, de la cabeza a los pies. Las orejas largas de los orejones van aparte y no suman a la talla.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Hay tallas más pequeñas?</h3>
+      <p>No en peluche. Para un detalle pequeño están los <a href="/llaveros">llaveros de peluche</a>, que son otro producto.</p>
+    `,
+    image: "/images/arreglos/peluches/5.webp",
+    category: "Precios y compras",
+    date: "2026-12-19",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Peluches", href: "/peluches" },
+      { name: "Peluches gigantes", href: "/peluches-gigantes" },
+      { name: "Llaveros", href: "/llaveros" },
+    ],
+  },
+  {
+    slug: "peluche-personalizado-con-foto-como-se-hace",
+    title: "Peluche personalizado con foto: cómo se hace y qué foto sirve",
+    metaTitle: "Peluche personalizado con foto: cómo se hace y qué foto sirve",
+    description: "Cómo se hace un peluche o cojín personalizado con foto, qué imagen sirve, cuánto cuesta (el cojín se cotiza aparte y el peluche llega hasta US$100) y cuánto tarda.",
+    content: `
+      <p><strong>Un cojín o un cervical con diseño propio se cotiza aparte, con la imagen a la vista, y un peluche personalizado llega hasta US$100.</strong> Se hace de a uno, con la foto o el diseño que mandes, y no se puede con marcas licenciadas. La foto que sirve es una sola persona o mascota, de frente, con la cara completa y buena luz; una foto de grupo o una captura de pantalla borrosa no se puede usar.</p>
+
+      <h2>Qué se puede personalizar</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Cojín con foto o diseño:</strong> se cotiza aparte, con la imagen a la vista. Es lo más pedido, porque la cara se ve grande y el cojín se usa.</li>
+        <li><strong>Cervical con diseño:</strong> se cotiza aparte, con la misma lógica que el cojín.</li>
+        <li><strong>Peluche personalizado:</strong> hasta US$100, según tamaño y trabajo. Es una pieza hecha para una sola persona.</li>
+        <li><strong>Nombre o frase bordada</strong> en un peluche del catálogo: es personalización simple y no cambia el precio del peluche.</li>
+      </ul>
+      <p>Los cojines con mensaje están en <a href="/cojines">cojines</a>, y el peluche personalizado se cotiza por <a href="/contacto">contacto</a>.</p>
+
+      <h2>Qué foto sirve y cuál no</h2>
+      <table style="width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem">
+        <thead>
+          <tr style="background:#f8f5f7;text-align:left">
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Sirve</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">No sirve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Una persona o una mascota, de frente</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Fotos de grupo: no se sabe qué cara va</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Cara completa, sin gafas de sol ni gorra</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Capturas de pantalla o fotos reenviadas por WhatsApp</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Luz de día, fondo simple</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Fotos oscuras, movidas o con filtros fuertes</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>La regla es simple: si en el celular la cara se ve nítida al hacer zoom, sirve. Si al hacer zoom se ve cuadrada, no.</p>
+
+      <h2>Qué no se puede hacer</h2>
+      <p>No se hacen personajes de marcas licenciadas (Disney, películas, equipos con escudo registrado) ni se copian diseños de otros. Tampoco se personaliza con fotos de menores sin que el pedido venga de un adulto responsable. Todo lo demás, sí.</p>
+
+      <h2>Cuánto tarda</h2>
+      <p>Un cojín personalizado se hace en pocos días; un peluche personalizado toma más, porque se arma de a uno. Si es para una fecha exacta, conviene pedirlo con dos semanas de margen y confirmar la fecha antes de pagar. El despacho se cotiza aparte según la ciudad: en <a href="/envios">envíos</a> están los tiempos.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede con la foto de una mascota?</h3>
+      <p>Sí, es de lo más pedido. Sirve una foto donde se le vea la cara completa, de frente y con buena luz.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Y con una foto borrosa?</h3>
+      <p>No queda bien: el diseño se imprime como está y la cara sale manchada. Si la única foto que tienes es mala, se puede hacer con el nombre en vez de la cara.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede con dos personas?</h3>
+      <p>En un cojín grande o en un diseño especial, sí, se cotiza aparte. En el cojín estándar va una cara, porque dos quedan muy pequeñas.</p>
+    `,
+    image: "/images/cojines/1.webp",
+    category: "Ideas de regalos",
+    date: "2026-12-19",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Cojines con mensaje", href: "/cojines" },
+      { name: "Contacto", href: "/contacto" },
+      { name: "Envíos", href: "/envios" },
+    ],
+  },
+  {
+    slug: "como-limpiar-un-peluche-sin-mojarlo",
+    title: "Cómo limpiar un peluche sin mojarlo (y cuándo sí lavarlo)",
+    metaTitle: "Cómo limpiar un peluche sin mojarlo (y cuándo sí lavarlo)",
+    description: "Cómo sacarle el polvo y las manchas a un peluche sin mojarlo, cómo dejar blanco el blanco sin amarillear y cuándo toca lavarlo de verdad.",
+    content: `
+      <p><strong>Para limpiar un peluche sin mojarlo se usa espuma seca o un paño apenas húmedo con jabón suave, se frota solo la mancha y se seca al aire.</strong> El polvo se va con un cepillo de cerdas suaves o con la aspiradora en potencia baja. El lavado completo se reserva para cuando el peluche huele, tiene una mancha grande o lleva meses sin lavarse.</p>
+
+      <h2>Polvo, el enemigo diario</h2>
+      <p>Un peluche parado en una repisa junta polvo en la superficie. Se sacude con la mano y se pasa un cepillo de cerdas suaves en el sentido del pelo. Si tienes aspiradora, con la boquilla de tapicería y potencia baja, sin apoyar la boca sobre la felpa. Una vez por semana alcanza.</p>
+
+      <h2>Manchas puntuales</h2>
+      <ol style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li>Humedecer un paño limpio con agua tibia y una gota de jabón suave, sin empaparlo.</li>
+        <li>Frotar solo la mancha, desde el borde hacia el centro, para que no se corra.</li>
+        <li>Pasar otro paño con agua limpia para quitar el jabón.</li>
+        <li>Secar con una toalla y dejar al aire, nunca al sol directo.</li>
+      </ol>
+      <p>Para manchas de grasa sirve un poco de maicena: se pone sobre la mancha, se deja media hora y se cepilla. Absorbe sin mojar la felpa.</p>
+
+      <h2>El blanco, sin amarillear</h2>
+      <p>El peluche blanco se amarillea por el sol y por el jabón que queda. Dos reglas: secarlo a la sombra y enjuagar bien. Si ya está amarillo, una pasta de bicarbonato con agua, aplicada solo en la zona, se deja diez minutos y se retira con un paño húmedo. Nada de cloro: quema la fibra y deja un amarillo peor.</p>
+
+      <h2>Cuándo toca lavarlo de verdad</h2>
+      <p>Cuando huele, cuando la mancha es grande o cuando lleva meses sin lavarse. El lavado completo está explicado paso a paso en <a href="/blog/como-cuidar-lavar-peluche">cómo cuidar y lavar un peluche</a>. La regla de oro es la misma en los dos casos: agua fría, jabón suave y secado a la sombra. Si vas a comprar uno nuevo y te importa que aguante lavadas, en <a href="/peluches">peluches</a> cada ficha dice el material y el tamaño.</p>
+
+      <h2>Lo que no se debe hacer</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li>Secadora caliente: el relleno se apelmaza y la felpa se quema.</li>
+        <li>Cloro o blanqueador: amarillea la fibra y no se puede recuperar.</li>
+        <li>Colgarlo de las orejas para secar: se deforma.</li>
+        <li>Guardarlo en bolsa cerrada húmedo: sale con olor a humedad.</li>
+      </ul>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede limpiar con toallitas de bebé?</h3>
+      <p>Sirven para una mancha fresca y pequeña, siempre que no tengan alcohol. No reemplazan el lavado.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Y uno de un metro?</h3>
+      <p>Igual, pero conviene hacerlo en el piso y con más paciencia: el de un metro no cabe en un lavamanos. Los tamaños y precios están en <a href="/peluches-gigantes">peluches gigantes</a>.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cada cuánto se lava un peluche?</h3>
+      <p>Cada dos o tres meses si está en una cama, y cada mes si lo usa un niño pequeño. Entre lavados, polvo y manchas puntuales.</p>
+    `,
+    image: "/images/arreglos/peluches/6.webp",
+    category: "Cuidado",
+    date: "2026-12-19",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Cómo cuidar y lavar un peluche", href: "/blog/como-cuidar-lavar-peluche" },
+      { name: "Peluches gigantes", href: "/peluches-gigantes" },
+      { name: "Peluches", href: "/peluches" },
+    ],
+  },
   {
     slug: "peluche-para-bebe-recien-nacido-cual-elegir",
     title: "Peluche para bebé recién nacido: cuál sí y cuál esperar",
@@ -42,17 +253,17 @@ export const blogPosts: BlogPost[] = [
         <tbody>
           <tr>
             <td style="padding:.6rem;border:1px solid #e5e1e4">40 cm</td>
-            <td style="padding:.6rem;border:1px solid #e5e1e4">45.000 COP / US$12</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">45.000 COP</td>
             <td style="padding:.6rem;border:1px solid #e5e1e4">Recién nacido: decoración, foto y primer peluche</td>
           </tr>
           <tr>
             <td style="padding:.6rem;border:1px solid #e5e1e4">60 cm</td>
-            <td style="padding:.6rem;border:1px solid #e5e1e4">65.000 COP / US$18</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">65.000 COP</td>
             <td style="padding:.6rem;border:1px solid #e5e1e4">Desde que gatea y lo puede abrazar</td>
           </tr>
           <tr>
             <td style="padding:.6rem;border:1px solid #e5e1e4">1 metro</td>
-            <td style="padding:.6rem;border:1px solid #e5e1e4">115.000 COP / US$30</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">80.000 COP en promoción hasta el 24 de diciembre; después vuelve a 115.000</td>
             <td style="padding:.6rem;border:1px solid #e5e1e4">Cuando ya camina; es el que se queda años en la cama</td>
           </tr>
         </tbody>
@@ -277,7 +488,7 @@ export const blogPosts: BlogPost[] = [
       <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
         <li><strong>El tamaño.</strong> Es lo que más pesa: 45.000, 65.000 o 115.000.</li>
         <li><strong>El relleno.</strong> Todos llevan relleno antialérgico; uno más firme aguanta mejor el uso diario.</li>
-        <li><strong>Si es personalizado.</strong> Un cojín con diseño propio cuesta US$35 y un peluche personalizado llega hasta US$100, porque se hace de a uno y no en serie.</li>
+        <li><strong>Si es personalizado.</strong> Un cojín con diseño propio se cotiza aparte, con la imagen a la vista, y un peluche personalizado llega hasta US$100, porque se hace de a uno y no en serie.</li>
         <li><strong>La cantidad.</strong> Al por mayor el precio baja: se trabaja desde 100 unidades, con lista propia en <a href="/ventas-al-mayor">ventas al mayor</a>.</li>
       </ul>
 
