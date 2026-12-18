@@ -443,17 +443,16 @@ export const blogPosts: BlogPost[] = [
     slug: "cuanto-cuesta-un-peluche-2026",
     title: "Cuánto cuesta un peluche en 2026: precios por tamaño",
     metaTitle: "Cuánto cuesta un peluche en 2026: precios por tamaño",
-    description: "Un peluche de 40 cm cuesta 45.000 pesos, el de 60 cm 65.000 y el de 1 metro 115.000. Precios reales 2026 en Colombia y su equivalente en dólares.",
+    description: "Un peluche de 40 cm cuesta 45.000 pesos, el de 60 cm 65.000 y el de 1 metro 115.000 (80.000 en la promoción de Navidad hasta el 24 de diciembre). Precios reales 2026, sin letra pequeña.",
     content: `
-      <p><strong>Un peluche de 40 cm cuesta 45.000 pesos, el de 60 cm cuesta 65.000 pesos y el de 1 metro cuesta 115.000 pesos.</strong> Esos son los tres precios que hay hoy en la fábrica, sin letra pequeña: el mismo peluche vale lo mismo en la ficha del producto, en la tarjeta del catálogo y en la factura. En Venezuela y fuera de Colombia se paga en dólares: 12, 18 y 30 respectivamente. Debajo está la tabla completa y por qué el de un metro cuesta lo que cuesta.</p>
+      <p><strong>Un peluche de 40 cm cuesta 45.000 pesos, el de 60 cm cuesta 65.000 pesos y el de 1 metro cuesta 115.000 pesos.</strong> Esos son los tres precios que hay hoy en la fábrica, sin letra pequeña: el mismo peluche vale lo mismo en la ficha del producto, en la tarjeta del catálogo y en la factura. El de un metro tiene además la promoción de Navidad: hasta el 24 de diciembre cuesta 80.000 pesos y el 25 vuelve solo a 115.000. En Venezuela y fuera de Colombia se paga en dólares, al valor que la web muestra en cada ficha según el país del visitante. Debajo está la tabla completa y por qué el de un metro cuesta lo que cuesta.</p>
 
-      <h2>Precios por tamaño, en pesos y en dólares</h2>
+      <h2>Precios por tamaño</h2>
       <table style="width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem">
         <thead>
           <tr style="background:#f8f5f7;text-align:left">
             <th style="padding:.6rem;border:1px solid #e5e1e4">Tamaño</th>
             <th style="padding:.6rem;border:1px solid #e5e1e4">Precio en pesos</th>
-            <th style="padding:.6rem;border:1px solid #e5e1e4">En dólares</th>
             <th style="padding:.6rem;border:1px solid #e5e1e4">Qué representa</th>
           </tr>
         </thead>
@@ -461,32 +460,30 @@ export const blogPosts: BlogPost[] = [
           <tr>
             <td style="padding:.6rem;border:1px solid #e5e1e4">40 cm</td>
             <td style="padding:.6rem;border:1px solid #e5e1e4"><strong>45.000 COP</strong></td>
-            <td style="padding:.6rem;border:1px solid #e5e1e4">US$12</td>
             <td style="padding:.6rem;border:1px solid #e5e1e4">El de escritorio y el de detalle: cabe en una mochila y se abraza con una mano</td>
           </tr>
           <tr>
             <td style="padding:.6rem;border:1px solid #e5e1e4">60 cm</td>
             <td style="padding:.6rem;border:1px solid #e5e1e4"><strong>65.000 COP</strong></td>
-            <td style="padding:.6rem;border:1px solid #e5e1e4">US$18</td>
             <td style="padding:.6rem;border:1px solid #e5e1e4">El regalo estándar: ocupa una silla y se ve grande sin estorbar</td>
           </tr>
           <tr>
             <td style="padding:.6rem;border:1px solid #e5e1e4">1 metro</td>
-            <td style="padding:.6rem;border:1px solid #e5e1e4"><strong>115.000 COP</strong></td>
-            <td style="padding:.6rem;border:1px solid #e5e1e4">US$30</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4"><strong>80.000 COP</strong> en promoción hasta el 24 de diciembre; después vuelve a 115.000</td>
             <td style="padding:.6rem;border:1px solid #e5e1e4">El gigante: ocupa media cama y es el que sale en las fotos</td>
           </tr>
         </tbody>
       </table>
+      <p>La promoción del metro y el precio del día están en <a href="/ofertas">ofertas</a>.</p>
       <p>Los tres tamaños están disponibles en todos los modelos de peluche. En <a href="/peluches">el catálogo de peluches</a> se ve cada modelo con su precio y en <a href="/peluches-gigantes">peluches gigantes</a> están los de un metro.</p>
 
-      <h2>Por qué el de 1 metro cuesta 115.000 y no el triple</h2>
+      <h2>Por qué el de un metro cuesta lo que cuesta</h2>
       <p>Porque el precio no crece con la altura sino con la tela y el relleno. Un peluche de un metro lleva cerca de dos veces y media la tela del de 60 cm, y el relleno sube en la misma proporción. Lo que no sube igual es el trabajo de armado: coser y rematar un modelo grande no lleva tres veces más tiempo que uno mediano.</p>
       <p>Hay una razón más, práctica: el de un metro no cabe en un bulto normal. Viaja como bulto propio, y eso encarece el despacho, no el peluche. Por eso el envío se cotiza aparte, según la ciudad, y se suma al total del pedido.</p>
 
       <h2>Qué cambia el precio de un peluche</h2>
       <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
-        <li><strong>El tamaño.</strong> Es lo que más pesa: 45.000, 65.000 o 115.000.</li>
+        <li><strong>El tamaño.</strong> Es lo que más pesa: 45.000, 65.000 o 115.000 (el metro, 80.000 mientras dure la promoción de Navidad).</li>
         <li><strong>El relleno.</strong> Todos llevan relleno antialérgico; uno más firme aguanta mejor el uso diario.</li>
         <li><strong>Si es personalizado.</strong> Un cojín con diseño propio se cotiza aparte, con la imagen a la vista, y un peluche personalizado llega hasta US$100, porque se hace de a uno y no en serie.</li>
         <li><strong>La cantidad.</strong> Al por mayor el precio baja: se trabaja desde 100 unidades, con lista propia en <a href="/ventas-al-mayor">ventas al mayor</a>.</li>
