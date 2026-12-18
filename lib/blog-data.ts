@@ -890,9 +890,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "nombres-para-peluches-tiernos",
-    title: "50 Nombres para Peluches Tiernos y Bonitos (Guía 2026)",
-    metaTitle: "50 Nombres para Peluches Tiernos y Bonitos (Guía 2026)",
-    description: "50 nombres para peluches tiernos con su significado, por tipo (oso, gato, conejo) y por personalidad. Guía rápida para elegir el nombre de tu peluche.",
+    title: "Nombres para Peluches y Osos: 50 Ideas con Significado",
+    metaTitle: "Nombres para Peluches y Osos: 50 Ideas con Significado",
+    description: "50 nombres para peluches y osos con su significado, agrupados por animal y por estilo, y una guía de cinco pasos para elegir el que va con su personalidad.",
     faq: [
       {
         q: "¿Cómo elijo el nombre de mi peluche?",
@@ -912,7 +912,7 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     content: `
-      <p>Elegir el nombre perfecto para un peluche puede ser todo un reto. Un buen nombre le da personalidad, carácter y un toque único a tu compañero de peluja. En esta guía encontrarás 50 nombres organizados por tipo de animal y estilo, para que elijas el que mejor se adapte a tu peluche.</p>
+      <p>Elegir el nombre de un peluche se vuelve fácil cuando ves las opciones juntas: aquí tienes 50 nombres para peluches y osos con su significado, ordenados por animal (oso, gato, conejo, perro) y por estilo (tiernos, divertidos, románticos). Si todavía no tienes el peluche, mira los <a href="/peluches">peluches disponibles</a>; si ya lo tienes en casa, al final está la guía de cinco pasos para escoger el nombre que le queda.</p>
 
       <h2>Nombres para Osos (Oso, Osa)</h2>
       <p>Los osos son uno de los peluches más populares. Su tamaño grande y su forma redonda los hacen ideales para abrazar. Aquí tienes nombres perfectos:</p>
