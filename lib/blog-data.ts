@@ -39,43 +39,49 @@ export interface BlogPost {
 export const blogPosts: BlogPost[] = [
   {
     slug: "peluche-hipoalergenico-para-bebe",
-    title: "Peluche hipoalergénico: qué significa y cuál elegir para bebé",
-    metaTitle: "Peluche hipoalergénico: qué significa y cuál elegir para bebé",
-    description: "Qué quiere decir hipoalergénico en un peluche, qué materiales usa la fábrica, qué talla elegir para un bebé y cómo lavarlo para que siga siéndolo.",
+    title: "Peluche hipoalergénico: qué significa y cómo elegir uno",
+    metaTitle: "Peluche hipoalergénico: qué significa y cómo elegir uno",
+    description: "Hipoalergénico no es una garantía médica: qué significa en un peluche, qué mirar en la tela y el relleno, y por qué ningún peluche va dentro de la cuna.",
     content: `
-      <p><strong>Un peluche hipoalergénico es el que usa materiales con menos probabilidad de provocar alergia: felpa suave por fuera y relleno antialérgico por dentro.</strong> No es un certificado médico ni una garantía, es una característica de los materiales. Todos los peluches de la fábrica se hacen con felpa ultrasónica blanda y relleno antialérgico, con costuras reforzadas, y se pueden lavar sin que pierdan la forma.</p>
+      <p><strong>Que un peluche sea hipoalergénico quiere decir que sus materiales tienen menos probabilidad de provocar alergia, no que tenga una certificación médica ni que sea seguro para dormir.</strong> Lo que sí se puede comprobar es la tela, el relleno y cómo se lava. Y hay una regla que va por encima de todo: en la cuna, el corral o el moisés no va nada blando. Ni peluches, ni cojines, ni cobijas o sábanas sueltas.</p>
 
-      <h2>Qué significa de verdad la palabra</h2>
-      <p>Hipoalergénico quiere decir "con menos alérgenos", no "libre de alergia". En un peluche lo que suele molestar es el polvo acumulado, el relleno de mala calidad y los tintes fuertes. Por eso importan tres cosas: la fibra del relleno, la tela de afuera y que se pueda lavar seguido. Un peluche caro que no se lava termina dando más alergia que uno sencillo que se lava cada mes.</p>
+      <h2>Qué significa la palabra, y qué no</h2>
+      <p>"Hipoalergénico" quiere decir "con menos alérgenos", no "libre de alergia". En un peluche lo que suele molestar es el polvo acumulado, el relleno de mala calidad y los tintes fuertes. Por eso importan tres cosas: la fibra del relleno, la tela de afuera y que se pueda lavar seguido. Un peluche caro que no se lava da más alergia que uno sencillo que se lava cada tanto.</p>
 
-      <h2>Lo que usa la fábrica</h2>
+      <h2>Qué dicen las fichas de la fábrica</h2>
       <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
         <li><strong>Felpa ultrasónica blanda</strong> por fuera, la misma en todas las tallas.</li>
-        <li><strong>Relleno antialérgico</strong> por dentro, el mismo en peluches y cojines.</li>
+        <li><strong>Relleno antialérgico</strong>, según las fichas del catálogo.</li>
         <li><strong>Costuras reforzadas</strong>, para que no se abra por donde entra el polvo.</li>
-        <li><strong>Lavable</strong> en agua fría y ciclo suave, sin perder la forma.</li>
+        <li><strong>Se lava</strong> en agua fría y ciclo suave, sin perder la forma.</li>
       </ul>
-      <p>Está en todas las fichas de <a href="/peluches">peluches</a>, sin excepción de modelo ni de tamaño.</p>
+      <p>No publicamos una ficha técnica ni una certificación del material. Si la necesitas para un pedido o para una institución, se pide a la fábrica y se entrega con el producto. Los modelos están en <a href="/peluches">peluches</a>.</p>
 
-      <h2>Qué talla para un bebé</h2>
-      <p>Para recién nacido, 40 cm: es el que cabe en la canastilla y el que se puede lavar seguido sin drama. El de 60 cm llega cuando el niño ya puede cargarlo, más o menos a los dos años. El de un metro es para la cama grande, no para la cuna. Si es un regalo de nacimiento, en <a href="/baby-shower">regalos para baby shower</a> están los modelos con su precio.</p>
+      <h2>Dónde va el peluche y dónde no</h2>
+      <p>Fuera del espacio donde duerme el bebé. La recomendación de pediatras y del ICBF es que la cuna, el corral y el moisés estén vacíos: colchón firme y sábana ajustada, nada más. Un peluche, un cojín o una cobija suelta ahí adentro son riesgo de asfixia, y no hay edad ni tamaño que lo haga seguro.</p>
+      <p>El peluche se le da al bebé para jugar, con un adulto presente y despierto, y al terminar el rato se saca y se guarda fuera de la cuna. Para la foto y para la habitación, sí; dentro mientras duerme, nunca.</p>
 
-      <h2>El lavado es lo que lo mantiene hipoalergénico</h2>
-      <p>Un peluche que no se lava junta ácaros y polvo, y ahí se pierde la ventaja del relleno antialérgico. La regla es agua fría, jabón suave y secado a la sombra; el paso a paso está en <a href="/blog/como-cuidar-lavar-peluche">cómo cuidar y lavar un peluche</a>. Cada dos o tres meses alcanza, y cada mes si duerme en la cuna de un bebé.</p>
+      <h2>Qué talla para jugar</h2>
+      <p>Para un bebé, 40 cm: se sostiene con una mano y el adulto lo maneja fácil. El de 60 cm y el de un metro son para cuando el niño ya camina y juega en el piso. Si es un regalo de nacimiento, en <a href="/baby-shower">regalos para baby shower</a> están los modelos con su precio.</p>
+
+      <h2>Cómo se lava</h2>
+      <p>Agua fría, jabón suave y secado a la sombra; el paso a paso está en <a href="/blog/como-cuidar-lavar-peluche">cómo cuidar y lavar un peluche</a>. Se lava cuando se ensucia o cada dos o tres meses, y siempre antes de dárselo a un bebé.</p>
 
       <h2>Qué evitar</h2>
       <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
-        <li>Ojos de plástico pegados: se desprenden. Los de la fábrica van bordados o cosidos.</li>
-        <li>Pelusa larga que suelta hilos: se inhala y se enreda en los dedos.</li>
+        <li>Ojos de plástico pegados: se desprenden y son un riesgo si el bebé los lleva a la boca.</li>
+        <li>Pelusa larga que suelta hilos: se enreda en los dedos.</li>
         <li>Perfume o aerosol sobre el peluche: es lo que más alergia da.</li>
         <li>Guardarlo húmedo en una bolsa: sale con olor y con hongos.</li>
       </ul>
 
       <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede dejar un peluche en la cuna?</h3>
+      <p>No. En la cuna, el corral o el moisés no va nada blando: ni peluches, ni cojines, ni cobijas o sábanas sueltas. Es un riesgo de asfixia durante todo el primer año, y no cambia cuando el bebé aprende a voltearse.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Desde qué edad se le puede dar?</h3>
+      <p>Para jugar, cuando ya sostiene la cabeza y siempre con un adulto al lado; después se guarda fuera del lugar donde duerme. No hay una edad en la que un peluche pueda quedarse dentro de la cuna.</p>
       <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Todos los peluches de la fábrica son hipoalergénicos?</h3>
-      <p>Sí, todos: felpa ultrasónica y relleno antialérgico en las tres tallas. Lo que cambia es el modelo y el tamaño, no el material.</p>
-      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Desde qué edad se le puede dar a un bebé?</h3>
-      <p>Desde el primer mes se puede tener en la habitación, pero dentro de la cuna conviene esperar a que el bebé se voltee solo, por la recomendación general de sueño seguro. Para la cuna, lo más seguro es un cojín pequeño o una manta.</p>
+      <p>Las fichas del catálogo indican relleno antialérgico y felpa ultrasónica en las tres tallas. No publicamos una certificación del material; si la necesitas, se pide a la fábrica.</p>
       <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede lavar en lavadora?</h3>
       <p>Sí, en ciclo suave y con agua fría, dentro de una funda para que no se raspe. Se seca a la sombra, nunca en secadora caliente. Los tiempos de envío están en <a href="/envios">envíos</a>.</p>
     `,
