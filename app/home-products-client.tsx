@@ -206,11 +206,11 @@ export default function HomeProductsClient({ initialProducts, vercelCountry }: {
   const catalogFiles: Record<"colombia" | "venezuela", string[]> = {
     colombia: [
       "/catalogo/colombia/Catalogo-Cojines-2026.pdf",
-      "/catalogos/colombia/Catalogo-Peluches-2026.pdf",
+      "/catalogo/colombia/Catalogo-Peluches-2026.pdf",
     ],
     venezuela: [
-      "/catalogos/venezuela/Catalogo-Cojines-2026.pdf",
-      "/catalogos/venezuela/Catalogo-Peluches-2026.pdf",
+      "/catalogo/venezuela/Catalogo-Cojines-2026.pdf",
+      "/catalogo/venezuela/Catalogo-Peluches-2026.pdf",
     ],
   }
 
