@@ -38,6 +38,360 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "peluche-hipoalergenico-para-bebe",
+    title: "Peluche hipoalergénico: qué significa y cuál elegir para bebé",
+    metaTitle: "Peluche hipoalergénico: qué significa y cuál elegir para bebé",
+    description: "Qué quiere decir hipoalergénico en un peluche, qué materiales usa la fábrica, qué talla elegir para un bebé y cómo lavarlo para que siga siéndolo.",
+    content: `
+      <p><strong>Un peluche hipoalergénico es el que usa materiales con menos probabilidad de provocar alergia: felpa suave por fuera y relleno antialérgico por dentro.</strong> No es un certificado médico ni una garantía, es una característica de los materiales. Todos los peluches de la fábrica se hacen con felpa ultrasónica blanda y relleno antialérgico, con costuras reforzadas, y se pueden lavar sin que pierdan la forma.</p>
+
+      <h2>Qué significa de verdad la palabra</h2>
+      <p>Hipoalergénico quiere decir "con menos alérgenos", no "libre de alergia". En un peluche lo que suele molestar es el polvo acumulado, el relleno de mala calidad y los tintes fuertes. Por eso importan tres cosas: la fibra del relleno, la tela de afuera y que se pueda lavar seguido. Un peluche caro que no se lava termina dando más alergia que uno sencillo que se lava cada mes.</p>
+
+      <h2>Lo que usa la fábrica</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Felpa ultrasónica blanda</strong> por fuera, la misma en todas las tallas.</li>
+        <li><strong>Relleno antialérgico</strong> por dentro, el mismo en peluches y cojines.</li>
+        <li><strong>Costuras reforzadas</strong>, para que no se abra por donde entra el polvo.</li>
+        <li><strong>Lavable</strong> en agua fría y ciclo suave, sin perder la forma.</li>
+      </ul>
+      <p>Está en todas las fichas de <a href="/peluches">peluches</a>, sin excepción de modelo ni de tamaño.</p>
+
+      <h2>Qué talla para un bebé</h2>
+      <p>Para recién nacido, 40 cm: es el que cabe en la canastilla y el que se puede lavar seguido sin drama. El de 60 cm llega cuando el niño ya puede cargarlo, más o menos a los dos años. El de un metro es para la cama grande, no para la cuna. Si es un regalo de nacimiento, en <a href="/baby-shower">regalos para baby shower</a> están los modelos con su precio.</p>
+
+      <h2>El lavado es lo que lo mantiene hipoalergénico</h2>
+      <p>Un peluche que no se lava junta ácaros y polvo, y ahí se pierde la ventaja del relleno antialérgico. La regla es agua fría, jabón suave y secado a la sombra; el paso a paso está en <a href="/blog/como-cuidar-lavar-peluche">cómo cuidar y lavar un peluche</a>. Cada dos o tres meses alcanza, y cada mes si duerme en la cuna de un bebé.</p>
+
+      <h2>Qué evitar</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li>Ojos de plástico pegados: se desprenden. Los de la fábrica van bordados o cosidos.</li>
+        <li>Pelusa larga que suelta hilos: se inhala y se enreda en los dedos.</li>
+        <li>Perfume o aerosol sobre el peluche: es lo que más alergia da.</li>
+        <li>Guardarlo húmedo en una bolsa: sale con olor y con hongos.</li>
+      </ul>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Todos los peluches de la fábrica son hipoalergénicos?</h3>
+      <p>Sí, todos: felpa ultrasónica y relleno antialérgico en las tres tallas. Lo que cambia es el modelo y el tamaño, no el material.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Desde qué edad se le puede dar a un bebé?</h3>
+      <p>Desde el primer mes se puede tener en la habitación, pero dentro de la cuna conviene esperar a que el bebé se voltee solo, por la recomendación general de sueño seguro. Para la cuna, lo más seguro es un cojín pequeño o una manta.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede lavar en lavadora?</h3>
+      <p>Sí, en ciclo suave y con agua fría, dentro de una funda para que no se raspe. Se seca a la sombra, nunca en secadora caliente. Los tiempos de envío están en <a href="/envios">envíos</a>.</p>
+    `,
+    image: "/images/peluches/2.webp",
+    category: "Cuidado",
+    date: "2026-12-21",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Peluches", href: "/peluches" },
+      { name: "Regalos para baby shower", href: "/baby-shower" },
+      { name: "Cómo cuidar y lavar un peluche", href: "/blog/como-cuidar-lavar-peluche" },
+    ],
+  },
+  {
+    slug: "cojin-personalizado-con-foto-o-nombre",
+    title: "Cojín personalizado con foto o nombre: cómo se pide",
+    metaTitle: "Cojín personalizado con foto o nombre: cómo se pide",
+    description: "Qué se puede poner en un cojín personalizado (foto, nombre, inicial o mascota), qué imagen sirve y cómo se cotiza. El de catálogo de 35 cm vale 25.000.",
+    content: `
+      <p><strong>Un cojín personalizado se pide con la imagen o el texto por WhatsApp o por la página de contacto, y se cotiza según lo que lleve.</strong> El cojín de catálogo, cuadrado de 35 cm, cuesta 25.000 pesos y llega relleno; el que lleva una foto, un nombre o la cara de una mascota se cotiza aparte, con la imagen a la vista, para que veas cómo queda antes de imprimir.</p>
+
+      <h2>Qué se puede poner</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Una foto:</strong> de una persona o de una mascota, mientras se vea la cara completa.</li>
+        <li><strong>Un nombre o una fecha:</strong> el clásico para cumpleaños y aniversarios.</li>
+        <li><strong>Una inicial:</strong> discreto y fácil de acertar cuando no sabes qué le gusta.</li>
+        <li><strong>Un mensaje corto:</strong> una frase que quepa y se lea en 35 cm.</li>
+      </ul>
+      <p>Los diseños que ya están hechos, sin personalizar, son los de <a href="/cojines-capibara">cojín de capibara</a>: tres modelos a 25.000, con el capibara estampado en la tela.</p>
+
+      <h2>Qué foto sirve y cuál no</h2>
+      <table style="width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem">
+        <thead>
+          <tr style="background:#f8f5f7;text-align:left">
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Sirve</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">No sirve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Una cara, de frente y con luz natural</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Capturas de pantalla reenviadas por WhatsApp</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">La cara completa, sin gafas de sol</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Fotos de grupo: no se sabe qué cara va</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Fondo simple y sin filtros fuertes</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Fotos oscuras o movidas</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>La prueba es simple: si en el celular la cara se ve nítida al hacer zoom, sirve. Si al hacer zoom se ve cuadrada, el estampado va a salir manchado.</p>
+
+      <h2>Cuánto cuesta</h2>
+      <p>El cojín cuadrado de 35 cm, con un diseño de catálogo, cuesta 25.000 pesos y va relleno. El personalizado con foto o con nombre se cotiza aparte según lo que lleve, y por eso no hay una cifra fija publicada: se mira la imagen, se confirma el trabajo y se pasa el valor. Los cojines que ya están hechos se ven en <a href="/cojines">cojines</a>.</p>
+
+      <h2>Cómo se pide</h2>
+      <ol style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li>Eliges qué va: foto, nombre, inicial o mensaje.</li>
+        <li>Envías la imagen o el texto por <a href="/contacto">contacto</a>, con la ciudad de entrega.</li>
+        <li>Se confirma cómo queda y el valor, antes de imprimir.</li>
+        <li>Se despacha y el envío se cotiza por ciudad, aparte del cojín.</li>
+      </ol>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuánto cuesta el cojín personalizado?</h3>
+      <p>Depende de lo que lleve. Se cotiza con la imagen a la vista y se confirma antes de imprimir; no se publica una cifra fija para no cobrar de más ni de menos.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede con la foto de una mascota?</h3>
+      <p>Sí, es de lo más pedido. Sirve una foto donde se le vea la cara completa, de frente y con buena luz.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuánto tarda?</h3>
+      <p>El cojín de catálogo sale de inmediato; el personalizado toma unos días de trabajo. Si es para una fecha exacta, conviene pedirlo con dos semanas de margen y confirmar la fecha al cotizar. Los tiempos de envío están en <a href="/envios">envíos</a>.</p>
+    `,
+    image: "/images/cojines/capibara-cria.webp",
+    category: "Ideas de regalos",
+    date: "2026-12-21",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Cojines", href: "/cojines" },
+      { name: "Cojín de capibara", href: "/cojines-capibara" },
+      { name: "Contacto", href: "/contacto" },
+    ],
+  },
+  {
+    slug: "peluches-al-por-mayor-colombia",
+    title: "Peluches al por mayor en Colombia: mínimo y cómo surtir",
+    metaTitle: "Peluches al por mayor en Colombia: mínimo y cómo surtir",
+    description: "Cómo comprar peluches al por mayor en Colombia: mínimo de 100 unidades, cómo se pide la lista, qué modelos rotan y cómo llega el pedido desde Cúcuta.",
+    content: `
+      <p><strong>El pedido al por mayor arranca en 100 unidades y se pide la lista de precios por WhatsApp; la cotización llega en menos de 24 horas.</strong> Se puede mezclar modelos y tamaños, y el despacho sale de la fábrica en Cúcuta a cualquier ciudad de Colombia. El precio final no se publica en la web: se confirma con la lista, según las cantidades.</p>
+
+      <h2>Cómo funciona el precio al mayor</h2>
+      <p>La web de <a href="/ventas-al-mayor">ventas al mayor</a> explica el esquema: mínimo de 100 unidades, cotización en menos de 24 horas y descuentos que se aplican sobre el precio de la web. La página de <a href="/peluches-sin-relleno">peluches sin relleno</a> lo aterriza para varias unidades iguales: 20 % menos sobre el precio publicado. El número exacto se confirma con la lista, porque depende de la mezcla y del volumen.</p>
+
+      <h2>Qué rotar primero</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Clásicos de 40 cm:</strong> gato, perro, conejo y mono. Es lo que se vende solo y lo que menos devuelve.</li>
+        <li><strong>Orejones:</strong> los de orejas largas, que se ven en la foto y sirven para niño y niña.</li>
+        <li><strong>Un gigante por vitrina:</strong> el de un metro no se vende todos los días, pero hace que la tienda se vea.</li>
+        <li><strong>Cojines y llaveros:</strong> ticket bajo, rotación alta, buenos para la caja.</li>
+      </ul>
+      <p>En <a href="/peluches-gigantes">peluches gigantes</a> están los 22 modelos que también se piden en 40 y 60 cm.</p>
+
+      <h2>Sin relleno: la forma de bajar el costo</h2>
+      <p>El mismo peluche, cosido y terminado pero sin relleno, sale más barato y ocupa la mitad en la caja. En 40 cm cuesta 42.000 y en 60 cm 60.000, frente a 45.000 y 65.000 con relleno. Para un evento o para vender y rellenar en casa, es la opción que abarata el transporte.</p>
+
+      <h2>Cómo llega el pedido</h2>
+      <p>Desde Cúcuta: 2 a 3 días hábiles en la ciudad y 3 a 5 al resto de Colombia por Interrapidísimo o Servientrega. El envío se cotiza según la ciudad y se suma al total. Los tiempos y las transportadoras están en <a href="/envios">envíos</a>.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Hay mínimo de compra?</h3>
+      <p>Sí, 100 unidades para el precio al mayor. Por debajo de eso se paga precio de detal, que es el que muestra la web.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se pueden mezclar modelos y tamaños?</h3>
+      <p>Sí, el pedido se arma con la mezcla que necesites; la lista se cotiza según esa mezcla y las cantidades.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede pedir sin relleno?</h3>
+      <p>Sí, en las tres tallas: 42.000 el de 40 cm y 60.000 el de 60 cm. El de un metro también se hace sin relleno, y va plano: ocupa menos y pesa menos.</p>
+    `,
+    image: "/images/peluches/10.webp",
+    category: "Al por mayor",
+    date: "2026-12-21",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Ventas al mayor", href: "/ventas-al-mayor" },
+      { name: "Peluches sin relleno", href: "/peluches-sin-relleno" },
+      { name: "Envíos", href: "/envios" },
+    ],
+  },
+
+  {
+    slug: "peluche-de-1-metro-precio-medidas-envio",
+    title: "Peluche de 1 metro: precio, medidas y cómo se envía",
+    metaTitle: "Peluche de 1 metro: precio, medidas y cómo se envía",
+    description: "Un peluche de 1 metro cuesta 80.000 pesos en la promo de Navidad, hasta el 24 de diciembre. Cómo se mide, qué modelos hay y cómo se cotiza el envío.",
+    content: `
+      <p><strong>Un peluche de 1 metro cuesta 80.000 pesos mientras dure la promoción de Navidad, que va hasta el 24 de diciembre; después vuelve a 115.000.</strong> Se mide de pie, de la punta de la cabeza a la planta de los pies, y llega a la altura de la cintura de un adulto. Hay 22 modelos en ese tamaño y el envío se cotiza aparte, según la ciudad.</p>
+
+      <h2>Los tres precios, de un vistazo</h2>
+      <table style="width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem">
+        <thead>
+          <tr style="background:#f8f5f7;text-align:left">
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Talla</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Medida de pie</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Precio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Mediano</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">40 cm</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">45.000 COP</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Grande</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">60 cm</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">65.000 COP</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Gigante</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">1 metro</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">80.000 COP en promoción hasta el 24 de diciembre; después vuelve a 115.000</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>Los 22 modelos de un metro están en <a href="/peluches-gigantes">peluches gigantes</a>. Los mismos modelos se piden en 40 y 60 cm desde <a href="/peluches">peluches</a>, y la promo del metro está explicada en <a href="/ofertas">ofertas</a>.</p>
+
+      <h2>Por qué el de un metro cuesta lo que cuesta</h2>
+      <p>La diferencia con el de 40 cm no es el personaje: es el material. Un peluche de un metro lleva varias veces la tela y el relleno de uno mediano. Por eso el mismo modelo vale 45.000 en 40 cm y 115.000 en un metro, y por eso la promo del metro es la que más se nota: mientras dura, la diferencia con el de 60 cm baja a 15.000 pesos.</p>
+
+      <h2>Cómo se envía uno de un metro</h2>
+      <p>El envío se cotiza según la ciudad y se suma al total. La fábrica está en Cúcuta, así que los tiempos salen de ahí: Cúcuta en 2 a 3 días hábiles, el resto de Colombia en 3 a 5 por Interrapidísimo o Servientrega, y Venezuela en 5 a 10 por MRW. Está todo en <a href="/envios">envíos</a>.</p>
+
+      <h2>Cómo se lava un peluche de un metro</h2>
+      <p>No cabe en un lavamanos, así que se lava en tina o en lavadora de carga superior, en ciclo suave y con agua fría, y se seca a la sombra. El paso a paso completo está en <a href="/blog/como-cuidar-lavar-peluche">cómo cuidar y lavar un peluche</a>.</p>
+
+      <h2>Cuándo conviene el de 60 cm en vez del de un metro</h2>
+      <p>Si el regalo es para un niño de menos de seis años, el de 60 cm rinde más: se puede cargar, cabe en la cama y se lava más fácil. El de un metro tiene sentido cuando es el regalo principal, cuando va a quedar de adorno en un sofá o cuando la persona ya tiene dónde ponerlo.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuánto pesa un peluche de 1 metro?</h3>
+      <p>No publicamos un peso único, porque el relleno cambia de un modelo a otro. Lo que define el valor del despacho es la ciudad, no el peso, y se confirma al cotizar el envío.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿La promo del metro aplica a todos los modelos?</h3>
+      <p>Sí, a los peluches de un metro del catálogo. Los de 40 y 60 cm mantienen su precio, y la promo va solo hasta el 24 de diciembre.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede enviar a Venezuela?</h3>
+      <p>Sí, por MRW, en 5 a 10 días hábiles según la ciudad. El valor se cotiza igual que en Colombia, por ciudad, y se suma al total.</p>
+    `,
+    image: "/images/peluches/1.webp",
+    category: "Precios y compras",
+    date: "2026-12-20",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Peluches gigantes", href: "/peluches-gigantes" },
+      { name: "Peluches", href: "/peluches" },
+      { name: "Envíos", href: "/envios" },
+    ],
+  },
+  {
+    slug: "cuantos-peluches-para-un-baby-shower",
+    title: "Cuántos peluches necesita un baby shower y cuánto cuestan",
+    metaTitle: "Cuántos peluches necesita un baby shower y cuánto cuestan",
+    description: "Cuántos peluches calcular para un baby shower según el número de invitados, qué pieza va en cada mesa y los precios reales de cada una, de 25.000 a 68.000.",
+    content: `
+      <p><strong>Calcula un peluche por invitado si quieres que cada uno se lleve un recuerdo, y suma tres piezas más: una de un metro para la mesa principal, una para la mamá y una de reserva.</strong> Para 30 invitados eso son 33 piezas. Si el presupuesto no alcanza para todas, el recuerdo se cambia por llavero y el peluche se reserva para la mesa de honor y para la mamá.</p>
+
+      <h2>Cuántos y para qué</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Recuerdo por invitado:</strong> uno por persona. Es la cuenta que manda el presupuesto.</li>
+        <li><strong>Mesa principal:</strong> uno de un metro, que se ve desde la puerta.</li>
+        <li><strong>Regalo a la mamá:</strong> uno aparte del recuerdo, del personaje que ella eligió.</li>
+        <li><strong>Reserva:</strong> uno más por si llega alguien sin contar o se daña una pieza.</li>
+      </ul>
+      <p>Para un shower de 15 a 20 personas alcanza con los recuerdos más la mesa principal. De 40 en adelante conviene mirar el precio al mayor, que arranca en 100 unidades en <a href="/ventas-al-mayor">ventas al mayor</a>.</p>
+
+      <h2>Precios reales por pieza</h2>
+      <table style="width:100%;border-collapse:collapse;margin:1.2rem 0;font-size:.95rem">
+        <thead>
+          <tr style="background:#f8f5f7;text-align:left">
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Pieza</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Para qué sirve</th>
+            <th style="padding:.6rem;border:1px solid #e5e1e4">Precio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Llavero surtido</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Recuerdo económico por invitado</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">30.000 COP</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Cojín de capibara, 35 cm</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Detalle para la mamá o la madrina</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">25.000 COP</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Peluche de 40 cm</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Recuerdo principal, uno por invitado</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">desde 45.000 COP</td>
+          </tr>
+          <tr>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Peluche de un metro</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">Centro de la mesa principal</td>
+            <td style="padding:.6rem;border:1px solid #e5e1e4">80.000 COP en promoción hasta el 24 de diciembre; después vuelve a 115.000</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>En la página de <a href="/baby-shower">regalos para baby shower</a> cada modelo muestra su precio; los peluches van de 45.000 a 68.000 pesos según el modelo y la talla. Los llaveros están en <a href="/llaveros">llaveros</a>.</p>
+
+      <h2>Qué combina bien con qué</h2>
+      <p>Un peluche de 40 cm por invitado y un <a href="/cojines-capibara">cojín de capibara</a> para la mamá es la combinación más pedida: el peluche se ve en la foto y el cojín se queda en la cama. Si el shower es de niña, los orejones de orejas largas funcionan mejor que los clásicos; si es de niño, el perro y el mono.</p>
+
+      <h2>El envío no va incluido</h2>
+      <p>El despacho se cotiza por ciudad y se suma al total: Cúcuta en 2 a 3 días hábiles, el resto de Colombia en 3 a 5, Venezuela en 5 a 10. Si el shower tiene fecha fija, conviene pedir con dos semanas de margen. Los tiempos están en <a href="/envios">envíos</a>.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuántos peluches por mesa?</h3>
+      <p>Uno grande en la mesa principal y, si las mesas son de ocho o diez personas, un peluche pequeño al centro de cada una. Los recuerdos se entregan al final, no se ponen en la mesa.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Hay precio por cantidad?</h3>
+      <p>Sí, el precio al mayor arranca en 100 unidades y se pide la lista por WhatsApp. Por debajo de esa cantidad se paga precio de detal.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se pueden personalizar?</h3>
+      <p>Sí. El cojín con foto o diseño propio y el peluche personalizado se cotizan aparte, con la imagen a la vista, y por eso no se publica una cifra fija. Para un recuerdo con el nombre del bebé en todos, se cotiza como pedido especial.</p>
+    `,
+    image: "/images/peluches/3.webp",
+    category: "Ideas de regalos",
+    date: "2026-12-20",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Regalos para baby shower", href: "/baby-shower" },
+      { name: "Llaveros", href: "/llaveros" },
+      { name: "Ventas al mayor", href: "/ventas-al-mayor" },
+    ],
+  },
+  {
+    slug: "peluches-de-moda-2026-que-se-vende",
+    title: "Peluches de moda en 2026: qué se vende y qué no pasa",
+    metaTitle: "Peluches de moda en 2026: qué se vende y qué no pasa",
+    description: "El capibara manda en las búsquedas de 2026, los orejones siguen firmes y los clásicos no bajan. Qué mirar antes de comprar el peluche del momento.",
+    content: `
+      <p><strong>El capibara es el peluche del momento y los orejones son los que no han bajado.</strong> El capibara se vende sobre todo como cojín de 35 cm a 25.000 pesos, en tres diseños; los orejones, de orejas largas, se piden desde 45.000. Los clásicos de siempre (gato, perro, conejo y mono) siguen siendo la mayoría de los pedidos, y esos no pasan de moda.</p>
+
+      <h2>El capibara</h2>
+      <p>Es el animal que se volvió personaje: el roedor más grande del mundo, con cara de no estar haciendo nada. En la fábrica se hace como <a href="/cojines-capibara">cojín de capibara</a> de 35 cm, con el dibujo estampado en la tela, en tres diseños: el capibara en una tina de madera, el que lleva un patito en el lomo y el que va con su cría. Cuesta 25.000 pesos, llega relleno y la tela es hipoalergénica y lavable.</p>
+
+      <h2>Los orejones</h2>
+      <p>Los de orejas largas, gato, conejo y perro, son el otro grupo que se mueve solo. Se piden en <a href="/peluches-orejones">peluches orejones</a> en cuatro modelos, desde 45.000 en 40 cm, y en las tres tallas. Gustan porque la oreja larga se ve en la foto y porque sirven tanto para niño como para niña.</p>
+
+      <h2>Los clásicos que no pasan de moda</h2>
+      <p>Gato, perro, conejo y mono son la base del catálogo. Se venden en las tres tallas (40 cm, 60 cm y un metro) y son los que menos devoluciones dan, porque nadie discute un peluche de gato. Si dudas, el clásico es la apuesta segura: está en <a href="/peluches">peluches</a>.</p>
+
+      <h2>Cómo elegir moda sin equivocarse</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Primero la talla, después el personaje.</strong> Un peluche que no se puede abrazar se queda en la repisa.</li>
+        <li><strong>El personaje de moda dura una temporada.</strong> Si es para un niño, pregúntale antes: él sabe cuál está de moda en su colegio.</li>
+        <li><strong>Los cojines y llaveros entran más fácil que un peluche grande.</strong> Son el detalle de moda sin gastar en la pieza grande.</li>
+        <li><strong>Mira la tela.</strong> Felpa ultrasónica y relleno antialérgico aguantan lavadas; lo demás se apelmaza.</li>
+      </ul>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿El capibara es de alguna marca?</h3>
+      <p>No. El capibara es un animal, no un personaje licenciado: lo dibujamos nosotros y lo estampamos en el cojín, en tres diseños propios.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuál es el peluche del año?</h3>
+      <p>El capibara es el que más se está buscando en 2026. Detrás van los orejones y, sin moverse, los clásicos de gato y perro.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuál no pasa de moda?</h3>
+      <p>El gato y el perro. Cambian los nombres, pero son los que siempre se piden. Los cojines con mensaje son el otro que no falla: están en <a href="/cojines">cojines</a>.</p>
+    `,
+    image: "/images/cojines/capibara-tina.webp",
+    category: "Peluches",
+    date: "2026-12-20",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Cojín de capibara", href: "/cojines-capibara" },
+      { name: "Peluches orejones", href: "/peluches-orejones" },
+      { name: "Peluches", href: "/peluches" },
+    ],
+  },
+
+  {
     slug: "tallas-de-peluches-mediano-grande-1-metro",
     title: "Tallas de peluches: qué es mediano, grande y 1 metro",
     metaTitle: "Tallas de peluches: qué es mediano, grande y 1 metro",
