@@ -38,6 +38,202 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: "que-peluche-regalar-a-una-mujer",
+    title: "Qué peluche regalarle a una mujer (y cuál evitar)",
+    metaTitle: "Qué peluche regalarle a una mujer (y cuál evitar)",
+    description: "Qué peluche regalarle a una mujer según la ocasión: el de 60 cm casi siempre funciona. Tamaños, modelos y precios reales, y qué evitar para no fallar.",
+    faq: [
+      { q: "¿Qué peluche le regalo a mi novia?", a: "El de 60 cm, que cuesta 65.000 pesos. Se abraza con los dos brazos, decora la cama sin ocuparla toda y no es tan grande como para que estorbe. Si la ocasión es grande, el de un metro, que hasta el 24 de diciembre está en 80.000 y después vuelve a 115.000." },
+      { q: "¿Y a una amiga?", a: "El de 40 cm, de 45.000 pesos, o un cojín. Un peluche de un metro entre amigos suele quedar como un bulto que no sabe dónde poner." },
+      { q: "¿Y a mi mamá?", a: "Un cojín de 35 cm con capibara, de 25.000 pesos, o un peluche de 40 cm. A esa edad el regalo se usa más si decora que si abraza." },
+      { q: "¿Sirve un peluche de un metro para pedir matrimonio o aniversario?", a: "Sí, es el tamaño que se usa para eso, sobre todo acompañado de un arreglo con globo metálico. El arreglo con peluche de un metro cuesta 125.000." },
+    ],
+    content: `
+      <p><strong>El peluche que casi siempre funciona para regalarle a una mujer es el de 60 cm: cuesta 65.000 pesos, se abraza con los dos brazos y no ocupa media cama.</strong> El de 40 cm (45.000) sirve para una amiga o para un detalle chico, y el de un metro (80.000 hasta el 24 de diciembre, después 115.000) es para una ocasión grande. El error no está en el modelo, está en el tamaño: se regala el gigante por impresionar y termina guardado en un clóset.</p>
+
+      <h2>Por qué el tamaño pesa más que el personaje</h2>
+      <p>Un peluche es un objeto que ocupa espacio. Si ella vive en un apartamento pequeño, comparte cuarto o se muda seguido, el de un metro se vuelve un problema a los tres días. Si tiene hijos, perro o gato, el peluche claro y peludo termina sucio en una semana. Pensar en dónde va a vivir el peluche antes de pensar en el animal es lo que separa un regalo que se queda de uno que se guarda.</p>
+
+      <h2>Modelos que funcionan</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Orejones:</strong> son los de orejas largas y caídas, los que más se regalan. Están en <a href="/peluches-orejones">peluches orejones</a>, desde 45.000.</li>
+        <li><strong>Gatos y conejos:</strong> Mimi, Lala y Dodo son los modelos que más salen para regalo. Se ven en <a href="/peluches">el catálogo de peluches</a>.</li>
+        <li><strong>Capibara en cojín:</strong> el cojín cuadrado de 35 cm con capibara estampado cuesta 25.000 y es el regalo que menos espacio pide. Está en <a href="/cojines-capibara">cojines capibara</a>.</li>
+      </ul>
+
+      <h2>Qué talla según la ocasión</h2>
+      <table style="width:100%;border-collapse:collapse;margin:1rem 0">
+        <thead><tr style="background:#f5f0fa;text-align:left"><th style="padding:.6rem;border:1px solid #e2d9ee">Ocasión</th><th style="padding:.6rem;border:1px solid #e2d9ee">Tamaño</th><th style="padding:.6rem;border:1px solid #e2d9ee">Precio</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:.6rem;border:1px solid #e2d9ee">Compañera de trabajo, amiga, detalle</td><td style="padding:.6rem;border:1px solid #e2d9ee">40 cm</td><td style="padding:.6rem;border:1px solid #e2d9ee">45.000</td></tr>
+          <tr><td style="padding:.6rem;border:1px solid #e2d9ee">Novia, esposa, cumpleaños</td><td style="padding:.6rem;border:1px solid #e2d9ee">60 cm</td><td style="padding:.6rem;border:1px solid #e2d9ee">65.000</td></tr>
+          <tr><td style="padding:.6rem;border:1px solid #e2d9ee">Aniversario, pedida, sorpresa grande</td><td style="padding:.6rem;border:1px solid #e2d9ee">1 metro</td><td style="padding:.6rem;border:1px solid #e2d9ee">80.000 en promo, después 115.000</td></tr>
+        </tbody>
+      </table>
+      <p>La promo del metro es de Navidad y va hasta el 24 de diciembre; los de 40 y 60 cm mantienen su precio. Los detalles están en <a href="/ofertas">ofertas</a>.</p>
+
+      <h2>Qué acompañar</h2>
+      <p>Un peluche solo es un peluche; con algo al lado se vuelve un regalo. Lo más pedido es el arreglo armado: el peluche con globo metálico, papel de regalo, moño y cinta, que cuesta 55.000 con el de 40 cm, 75.000 con el de 60 cm y 125.000 con el de un metro. Se pide en <a href="/arreglos">arreglos de peluche</a> y el globo lleva el mensaje que se quiera.</p>
+      <p>Si prefieres armarlo tú, una tarjeta escrita a mano pesa más que el globo, y si quieres ponerle nombre propio, en <a href="/blog/nombres-para-peluches-tiernos">nombres para peluches tiernos</a> hay una lista para escoger.</p>
+
+      <h2>Qué evitar</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li>El peluche de un metro regalado por compromiso: se nota y estorba.</li>
+        <li>Peluches con perfume o aerosol: es lo que más alergia da y el olor no se va.</li>
+        <li>Blancos y de felpa larga para quien tiene mascota o bebé.</li>
+        <li>Elegir por el personaje de moda sin fijarse si a ella le gusta.</li>
+      </ul>
+
+      <h2>Precio y envío</h2>
+      <p>Los precios son los de la tienda, en pesos colombianos. El envío se cotiza según la ciudad y se suma al total: Cúcuta en 2 a 3 días hábiles y el resto de Colombia en 3 a 5. Está explicado en <a href="/envios">envíos</a>.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuál le regalo a mi novia?</h3>
+      <p>El de 60 cm, 65.000 pesos. Si es un aniversario o una pedida, el de un metro con arreglo.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuál para una amiga?</h3>
+      <p>El de 40 cm, 45.000, o el cojín de capibara de 25.000. Un peluche de un metro entre amigos suele quedar como un bulto.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Y para una mamá?</h3>
+      <p>Un cojín de 35 cm o un peluche de 40 cm. Es un regalo que se usa más si decora que si abraza.</p>
+    `,
+    image: "/images/peluches/1.webp",
+    category: "Ideas de regalos",
+    date: "2026-12-22",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Peluches", href: "/peluches" },
+      { name: "Peluches orejones", href: "/peluches-orejones" },
+      { name: "Cojines capibara", href: "/cojines-capibara" },
+      { name: "Arreglos de peluche", href: "/arreglos" },
+    ],
+  },
+  {
+    slug: "peluche-para-dormir-tamano-y-material",
+    title: "Peluche para dormir: qué tamaño sirve y cuál no",
+    metaTitle: "Peluche para dormir: qué tamaño sirve y cuál no",
+    description: "Para dormir abrazado sirve el de 60 cm; el de un metro es para la cama y el de 40 cm se queda corto. Material, lavado y por qué ninguno va en la cuna.",
+    faq: [
+      { q: "¿Qué tamaño de peluche es mejor para dormir?", a: "Para un adulto que duerme abrazado, el de 60 cm, que cuesta 65.000 pesos: llena los brazos sin ahogar ni ocupar media cama. El de un metro sirve para la cama, como respaldo o adorno, pero abrazado toda la noche da calor y pesa." },
+      { q: "¿Se le puede dar un peluche a un bebé para dormir?", a: "No. En la cuna, el corral o el moisés no va nada blando: ni peluches, ni cojines, ni cobijas sueltas. Es riesgo de asfixia durante todo el primer año y no cambia cuando el bebé aprende a voltearse. El peluche es para jugar con un adulto presente y después se guarda fuera." },
+      { q: "¿Se puede lavar seguido un peluche de cama?", a: "Sí. Agua fría, ciclo suave y secado a la sombra. Si duerme contigo, lávalo cada dos o tres meses, y antes si tienes mascota o alergia." },
+    ],
+    content: `
+      <p><strong>Para dormir abrazado, el peluche que sirve es el de 60 cm: cuesta 65.000 pesos, llena los brazos y no ocupa media cama.</strong> El de un metro (80.000 hasta el 24 de diciembre, después 115.000) es para la cama, como respaldo o adorno, no para abrazarlo toda la noche. Y el de 40 cm (45.000) se queda corto: se pierde entre las cobijas. Si es para un bebé, ninguno va dentro de la cuna.</p>
+
+      <h2>Qué hace que un peluche sirva para dormir</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>Tamaño:</strong> que llene los brazos sin pasar del ancho de la cama.</li>
+        <li><strong>Relleno:</strong> firme pero blando, para que no se aplaste en una semana.</li>
+        <li><strong>Tela:</strong> felpa corta, que no suelte pelusa ni raspe la cara.</li>
+        <li><strong>Costuras:</strong> reforzadas, porque un peluche de cama se lava muchas veces.</li>
+        <li><strong>Sin partes duras:</strong> nada de ojos de plástico pegados ni pilas cerca de la almohada.</li>
+      </ul>
+
+      <h2>60 cm o un metro, según cómo duermas</h2>
+      <p>El de 60 cm es el que se abraza: pesa poco, se acomoda entre el pecho y el brazo y no da calor de más. El de un metro es otra cosa: se apoya contra la cabecera, hace de respaldo para leer o ver televisión y llena la cama de una habitación individual. Abrazado toda la noche suele terminar en el piso.</p>
+      <p>El de 40 cm se queda corto para dormir, pero es el que se lleva de viaje y el que sí cabe en una maleta. Está en <a href="/peluches">el catálogo</a>, y los de un metro en <a href="/peluches-gigantes">peluches gigantes</a>.</p>
+
+      <h2>Si es para un niño</h2>
+      <p>Durante el primer año, nada blando dentro de la cuna, el corral o el moisés: colchón firme y sábana ajustada, nada más. El peluche se le da para jugar con un adulto despierto al lado, y después se saca. Cuando ya es más grande y duerme en cama, el de 40 cm es el primero que se le da, y el de 60 cm llega cuando ya lo levanta solo.</p>
+      <p>Si el regalo es para un recién nacido, en <a href="/blog/peluche-para-bebe-recien-nacido-cual-elegir">peluche para bebé recién nacido</a> está el detalle de qué talla sirve para qué edad.</p>
+
+      <h2>Cómo lavarlo seguido</h2>
+      <p>Un peluche de cama acumula sudor, polvo y pelo de mascota. Agua fría, jabón suave, ciclo delicado y secado a la sombra; el paso a paso está en <a href="/blog/como-cuidar-lavar-peluche">cómo cuidar y lavar un peluche</a>. Si no quieres meterlo a la lavadora, en <a href="/blog/como-limpiar-un-peluche-sin-mojarlo">cómo limpiar un peluche sin mojarlo</a> está el método en seco.</p>
+
+      <h2>Qué evitar</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li>Peluches con pilas o que dan palmadas: no son de esta fábrica y no son para la cama.</li>
+        <li>Poner un cojín o una cobija dentro de la cuna "para que no se golpee".</li>
+        <li>Elegir el de un metro por el gusto de impresionar: en cama individual no cabe.</li>
+        <li>Rociarlo con perfume o ambientador antes de dormir.</li>
+      </ul>
+
+      <h2>Precio y envío</h2>
+      <p>40 cm 45.000, 60 cm 65.000 y un metro 80.000 mientras dure la promo de Navidad, que termina el 24 de diciembre; después vuelve a 115.000. El envío se cotiza por ciudad y se suma al total, con los tiempos en <a href="/envios">envíos</a>.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuál le sirve a un adulto?</h3>
+      <p>El de 60 cm, 65.000 pesos. Es el que se abraza sin dar calor de más ni ocupar la cama entera.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Cuál para un niño?</h3>
+      <p>El de 40 cm cuando empieza a dormir en cama; el de 60 cm cuando ya lo levanta solo. En la cuna, ninguno.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede lavar seguido?</h3>
+      <p>Sí, en agua fría y ciclo suave, cada dos o tres meses si duerme contigo.</p>
+    `,
+    image: "/images/peluches/3.webp",
+    category: "Peluches",
+    date: "2026-12-22",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Peluches gigantes", href: "/peluches-gigantes" },
+      { name: "Peluches", href: "/peluches" },
+      { name: "Cojines", href: "/cojines" },
+      { name: "Cómo cuidar y lavar un peluche", href: "/blog/como-cuidar-lavar-peluche" },
+    ],
+  },
+  {
+    slug: "arreglo-de-peluche-con-flores",
+    title: "Arreglo de peluche con flores: qué lleva y cuánto cuesta",
+    metaTitle: "Arreglo de peluche con flores: qué lleva y cuánto cuesta",
+    description: "El arreglo de peluche cuesta 55.000 con 40 cm, 75.000 con 60 cm y 125.000 con un metro, con globo, papel y moño. Qué lleva y cómo se combina con flores.",
+    faq: [
+      { q: "¿Cuánto cuesta un arreglo de peluche?", a: "55.000 pesos con peluche de 40 cm, 75.000 con el de 60 cm y 125.000 con el de un metro. El precio incluye el globo metálico, el papel de regalo, el moño y la cinta." },
+      { q: "¿Las flores vienen incluidas?", a: "No. El arreglo de la fábrica lleva peluche, globo metálico, papel, moño y cinta. Las flores frescas se compran aparte y se suman al regalo; si quieres las dos cosas juntas, conviene pedirlas el mismo día y avisar que van juntas." },
+      { q: "¿El globo llega inflado?", a: "En entregas locales va inflado. En envíos por transportadora va desinflado dentro del paquete y se infla al recibirlo, porque un globo inflado se revienta en el viaje." },
+    ],
+    content: `
+      <p><strong>El arreglo de peluche cuesta 55.000 pesos con el peluche de 40 cm, 75.000 con el de 60 cm y 125.000 con el de un metro.</strong> Lleva globo metálico con el mensaje que pidas, papel de regalo, moño y cinta, armado en la fábrica. Flores frescas no van incluidas: si las quieres, se compran aparte y se entregan el mismo día.</p>
+
+      <h2>Qué lleva exactamente</h2>
+      <ul style="margin:1rem 0 1rem 1.2rem;line-height:1.8">
+        <li><strong>El peluche</strong> del tamaño que elijas, de 40 cm, 60 cm o un metro.</li>
+        <li><strong>Globo metálico</strong> con el mensaje: te amo, feliz cumpleaños, felicitaciones o el número de la edad.</li>
+        <li><strong>Papel de regalo</strong> envolviendo el peluche.</li>
+        <li><strong>Moño y cinta</strong>, que es lo que hace que se vea armado y no solo envuelto.</li>
+      </ul>
+      <p>Está todo explicado, con los tres precios, en <a href="/arreglos">arreglos de peluche</a>.</p>
+
+      <h2>Y las flores</h2>
+      <p>El arreglo de la fábrica no lleva flores frescas. Cuando alguien pide "peluche con flores" lo que quiere es que el regalo se vea completo, y eso se consigue comprando las dos cosas y entregándolas juntas: un ramo pequeño al lado del peluche armado se ve mejor que flores metidas dentro del mismo paquete, donde se maltratan.</p>
+      <p>Si el regalo va a viajar, las flores frescas no aguantan bien una transportadora. En ese caso conviene el arreglo con globo, que llega entero, y dejar las flores para una entrega en la misma ciudad.</p>
+
+      <h2>Precio por tamaño</h2>
+      <table style="width:100%;border-collapse:collapse;margin:1rem 0">
+        <thead><tr style="background:#f5f0fa;text-align:left"><th style="padding:.6rem;border:1px solid #e2d9ee">Peluche</th><th style="padding:.6rem;border:1px solid #e2d9ee">Arreglo</th><th style="padding:.6rem;border:1px solid #e2d9ee">Para qué ocasión</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:.6rem;border:1px solid #e2d9ee">40 cm</td><td style="padding:.6rem;border:1px solid #e2d9ee">55.000</td><td style="padding:.6rem;border:1px solid #e2d9ee">Amiga, compañera, detalle de oficina</td></tr>
+          <tr><td style="padding:.6rem;border:1px solid #e2d9ee">60 cm</td><td style="padding:.6rem;border:1px solid #e2d9ee">75.000</td><td style="padding:.6rem;border:1px solid #e2d9ee">Cumpleaños, novia, día de la madre</td></tr>
+          <tr><td style="padding:.6rem;border:1px solid #e2d9ee">1 metro</td><td style="padding:.6rem;border:1px solid #e2d9ee">125.000</td><td style="padding:.6rem;border:1px solid #e2d9ee">Aniversario, graduación, pedida</td></tr>
+        </tbody>
+      </table>
+      <p>El peluche suelto tiene su propio precio y la promo del metro no aplica al arreglo, porque el arreglo ya lleva el globo y el armado. Los precios de la tienda están en <a href="/ofertas">ofertas</a>.</p>
+
+      <h2>Cómo viaja el globo</h2>
+      <p>En Rubio y San Cristóbal el arreglo se arma en la sucursal y se entrega inflado, con pago contra entrega. Fuera del Táchira viaja por transportadora con el globo desinflado dentro del paquete: se infla al recibirlo y así llega entero. Un globo inflado dentro de una caja se revienta en el camino, y lo que llega es un arreglo roto.</p>
+
+      <h2>Armarlo en casa o pedirlo hecho</h2>
+      <p>Comprar el peluche suelto y armarlo tú sale más barato si ya tienes globo, papel y cinta en casa. El arreglo cuesta 10.000 pesos más que el peluche solo a precio normal: 55.000 contra 45.000, 75.000 contra 65.000 y 125.000 contra 115.000. Con la promo del metro la diferencia es mayor, porque el arreglo no entra en la promoción: 125.000 contra 80.000. A cambio llega listo para entregar, con el globo con mensaje y el moño puesto.</p>
+
+      <h2>Envío</h2>
+      <p>El arreglo se despacha desde Cúcuta a todo Colombia: 2 a 3 días hábiles a Cúcuta y 3 a 5 al resto del país. A Venezuela, 5 a 10 días por MRW. El flete se cotiza según la ciudad y se suma al total; los tiempos están en <a href="/envios">envíos</a>.</p>
+
+      <h2>Preguntas frecuentes</h2>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿El globo viene inflado?</h3>
+      <p>En entrega local sí. Por transportadora va desinflado y se infla al recibirlo.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Se puede pagar contra entrega?</h3>
+      <p>Sí, en el estado Táchira. Para el resto de Colombia y Venezuela el pago se coordina al hacer el pedido.</p>
+      <h3 style="font-size:1.15rem;font-weight:600;margin:1.4rem 0 .4rem">¿Puedo poner flores dentro del arreglo?</h3>
+      <p>Se puede, pero no aguantan el viaje. Lo que mejor funciona es pedir el arreglo con globo y las flores aparte, para entregar las dos cosas el mismo día.</p>
+    `,
+    image: "/images/peluches/2.webp",
+    category: "Cumpleaños y celebraciones",
+    date: "2026-12-22",
+    author: "Fábrica de Peluches Mundo Disney",
+    relatedProducts: [
+      { name: "Arreglos de peluche", href: "/arreglos" },
+      { name: "Ofertas", href: "/ofertas" },
+      { name: "Envíos", href: "/envios" },
+    ],
+  },
+  {
     slug: "peluche-hipoalergenico-para-bebe",
     title: "Peluche hipoalergénico: qué significa y cómo elegir uno",
     metaTitle: "Peluche hipoalergénico: qué significa y cómo elegir uno",
