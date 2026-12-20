@@ -29,6 +29,8 @@ const STATIC_ROUTES: MetadataRoute.Sitemap[0][] = [
   { url: `${BASE_URL}/cojines-personalizados`, changeFrequency: "weekly", priority: 0.9 },
   { url: `${BASE_URL}/peluches-sin-relleno`, changeFrequency: "weekly", priority: 0.9 },
   { url: `${BASE_URL}/peluches-a-venezuela`, changeFrequency: "weekly", priority: 0.9 },
+  { url: `${BASE_URL}/regalos-para-amigo-secreto`, changeFrequency: "weekly", priority: 0.9 },
+  { url: `${BASE_URL}/peluches-para-bebes`, changeFrequency: "weekly", priority: 0.9 },
   { url: `${BASE_URL}/cervicales`, changeFrequency: "daily", priority: 0.8 },
   { url: `${BASE_URL}/llaveros`, changeFrequency: "daily", priority: 0.8 },
   { url: `${BASE_URL}/latas`, changeFrequency: "daily", priority: 0.8 },
